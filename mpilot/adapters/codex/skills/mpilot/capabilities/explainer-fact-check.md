@@ -61,5 +61,5 @@ Resolve `<package_root>` with the `package_root` returned beside these instructi
 - Relations:
   - `interactive-explainer` (same source, upstream, wired 2026-11-29): reads `explainer_file` and `explainer_claims`; the author's claims are never support.
   - `html-explanation` (complementary across sources, upstream, wired 2026-11-29): reads `explanation_file`; order explanation, then check; one read.
-  - `text-humanize` and `paper-search` (beside): no prose rewriting here; scholarly retrieval follows the session rule.
+  - `paper-search` (beside): scholarly retrieval follows the session rule.
   - Evidence: the `Source:` and `Harmonized by:` records of this section and of each neighbour named here, with the bodies' boundary lines; the study of 2026-11-29 read every pair of sources from those records and reopened source files only where Antigravity or a new link touched them.

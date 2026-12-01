@@ -91,11 +91,6 @@ and development tooling and are not shipped in the application.
   Copyright (c) 2025 Jesse Vincent
   Modified and merged into MPilot.
 
-- text-humanizer — MIT (see LICENSES/text-humanizer.txt)
-  Copyright (c) 2025 Alfio
-  Modified and merged into MPilot.
-  Third-party notices for material included in this source: scripts/text-humanizer/skills/humanize/references/upstream-license.txt
-
 Runtime Dependencies (Not Bundled):
   - GenOffice desktop app with its genoffice command line (>=0.9.0): Apache-2.0 (external application, not bundled by Muro; installed at runtime from the official releases when missing)
   - uv, or Python 3.11+ (standard library; optional truststore) (): External runtime, not bundled by Muro; installed at runtime from astral.sh when missing and wanted

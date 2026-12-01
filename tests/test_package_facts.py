@@ -1,4 +1,4 @@
-"""Facts of the real MPilot package (core engineering, docs, plans, Office, explainers, papers, prose, costs)."""
+"""Facts of the real MPilot package (core engineering, docs, plans, Office, explainers, papers, costs)."""
 import json
 import re
 import shutil
@@ -119,7 +119,6 @@ def test_manifest_declares_a_mode_for_every_source():
         "egm": ("release", "v0.1.1"),
         "superpowers": ("release", "v7.0.2"),
         "explain-this": ("head", None),
-        "text-humanizer": ("head", None),
     }
 
 
@@ -193,10 +192,10 @@ def test_the_eval_gold_is_valid_with_at_least_ten_cases_and_a_no_match():
     assert any(c["expect"]["status"] == "no_match" for c in cases["cases"])
 
 
-def test_the_router_holds_20_rows_and_parses_under_the_text_cap():
+def test_the_router_holds_19_rows_and_parses_under_the_text_cap():
     text = (MPILOT / "ROUTER.md").read_text(encoding="utf-8")
     rows = [line for line in text.splitlines() if line.startswith("| ") and not line.startswith("| id ")]
-    assert len(rows) == 20 == len(parse_router(MPILOT / "ROUTER.md"))
+    assert len(rows) == 19 == len(parse_router(MPILOT / "ROUTER.md"))
 
 
 def test_no_capability_body_hardcodes_the_dot_muro_state_folder():
@@ -244,7 +243,7 @@ def test_the_focused_plan_of_the_whole_catalog_fits_inline_on_the_host(tmp_path)
     data = json.loads(out)
     assert data["classification_path"].endswith(str(Path(".mpilot") / "classification.json"))
     entries = {e["id"]: e for e in json.loads(full)["catalog"]}
-    assert len(entries) == 20
+    assert len(entries) == 19
     authored = json.loads((MPILOT / "entries.json").read_text(encoding="utf-8"))["entries"]
     groups = [e for e in data["catalog"] if "id" not in e]
     assert len(groups) == len(authored) - 1

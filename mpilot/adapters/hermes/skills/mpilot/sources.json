@@ -5,7 +5,7 @@
     "command": "mpilot",
     "version": "0.0.1",
     "language": "it",
-    "description": "Use when creating, editing or converting Office (Word, Excel, PowerPoint) and PDF files; implementing or reviewing changes, specs and handoffs, repo audits, shortcut debt or the Ponytail method; idea briefs, design documents, fresh reviews, contract READMEs, design drift reports; implementation plans executed under TDD; explaining a paper, article or concept as HTML, making and fact-checking explainers; humanizing prose; paper search; steering TokenEconomizer.",
+    "description": "Use when creating, editing or converting Office (Word, Excel, PowerPoint) and PDF files; implementing or reviewing changes, specs and handoffs, repo audits, shortcut debt or the Ponytail method; idea briefs, design documents, fresh reviews, contract READMEs, design drift reports; implementation plans executed under TDD; explaining a paper, article or concept as HTML, making and fact-checking explainers; paper search; steering TokenEconomizer.",
     "replaces": [
       "genoffice",
       "creating-explainers",
@@ -31,9 +31,7 @@
       "egm-drift-report",
       "writing-plans",
       "executing-plans",
-      "subagent-driven-development",
-      "text-humanizer",
-      "humanize"
+      "subagent-driven-development"
     ]
   },
   "stack": {
@@ -663,48 +661,6 @@
         "skills/brainstorming/SKILL.md",
         "hooks/hooks.json",
         "README.md"
-      ]
-    },
-    {
-      "id": "text-humanizer",
-      "repo_url": "https://github.com/acaprino/text-humanizer",
-      "commit": "c4d8276cd0c7dea91a60c9ba49431785d07aea1c",
-      "pin": "head",
-      "license": "MIT",
-      "copyright": "Copyright (c) 2025 Alfio (root LICENSE; portions of the pattern catalog derive from blader/humanizer, MIT, Copyright (c) 2025 Siqi Chen, whose license is skills/humanize/references/upstream-license.txt)",
-      "notice_paths": [
-        "skills/humanize/references/upstream-license.txt"
-      ],
-      "selected_paths": [
-        "skills/humanize/SKILL.md",
-        "skills/humanize/references/rules.md",
-        "skills/humanize/references/italiano.md",
-        "skills/humanize/references/pattern-catalog.md",
-        "skills/humanize/references/upstream-license.txt",
-        "agents/text-humanizer.md",
-        "README.md",
-        ".claude-plugin/plugin.json"
-      ],
-      "excluded_paths": [
-        "evals/**",
-        ".claude-plugin/marketplace.json",
-        ".gitignore"
-      ],
-      "omissions": [
-        {
-          "paths": [
-            "evals/**"
-          ],
-          "reason": "The source's own evaluation cases and their grader, described in README.md. The capability humanizes text and does not run the source's evals."
-        }
-      ],
-      "runtime_deps": [],
-      "intake": {
-        "goal": "Intake of 2026-11-17, owner request. Absorb the owner's own text-humanizer plugin (version 2.0.0): the humanize skill, its read-only editor agent and the three references (rules, Italian profile, pattern catalog) as one on-demand capability that makes existing prose read as written by a person without inventing content, with the report and the write-back on the user's choice. Nothing is session-wide: the rules edit a text the user brings, they are not a style for the package's own replies. The upstream has no release or tag, so the pin follows its head. The slash command and its trigger lines are routing and are not carried; the editor runs as a subagent with the packaged agent file, or inline by the source's own fallback. The upstream license of the catalog's origin (blader/humanizer, MIT) ships with the references and is declared as a third-party notice. Leave out the evals and their grader and the marketplace manifest; the README and the plugin manifest are read as evidence."
-      },
-      "intake_only_paths": [
-        "README.md",
-        ".claude-plugin/plugin.json"
       ]
     }
   ]

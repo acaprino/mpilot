@@ -25,7 +25,6 @@ Merges and edges need source-grounded reasons. GUIDE.html illustrates, never cla
 | design-drift | design-drift-report | — | — | drift_report | docs.design-drift |
 | impl-plan | implementation-plan-authoring | — | — | implementation_plan | plans.impl-plan-writing |
 | plan-execution | plan-execution | — | — | plan_execution_report | plans.plan-execution |
-| text-humanize | prose-humanization | — | — | humanize_report | writing.humanize-prose |
 
 ## Runtime contract
 
@@ -58,5 +57,6 @@ Merges and edges need source-grounded reasons. GUIDE.html illustrates, never cla
 - 2026-11-29, Antigravity CLI (`agy`) is a host of the release (factory ADR-0039), with no package wiring. TokenEconomizer has no such host: token-economy reports on one of the four agents it knows and registers nothing there. Details in the bodies of token-economy, plan-execution, concept-brief, fresh-review.
 - Links across sources wired 2026-11-29, all `reads`: work-map `spec` to impl-plan (wayfinder, superpowers); `implementation_plan` to fresh-review (superpowers, egm); `literature_findings` to interactive-explainer (open-paper-skills, explain-this); `explanation_file` to explainer-fact-check (open-paper-skills, explain-this).
 - Links across sources refused 2026-11-29: text-humanize after the document authors (it would rewrite approved text); a recorded look into office-deck (genoffice theming not studied); spec or plan into engineering-review (the source reviews a diff). Alone after the study: genoffice, tokeneconomizer, text-humanizer. Each capability holds its Relations lines.
-- 2026-11-30, owner decision: all Design/UX/UI capabilities (9 sources, 7 entries) are split out into a dedicated Muro plugin (`muiux`), and `html-deck` is removed (moving to `mxplain`). MPilot keeps the 20 core capabilities (engineering, docs, plans, Office, explainers, papers, prose, token economy) and the permanent session policy (`i-have-adhd`, `recap-adhd.md`, Ponytail with a generic UI/design boundary, scholarly source rule).
+- 2026-11-30, owner decision: all Design/UX/UI capabilities (9 sources, 7 entries) are split out into a dedicated Muro plugin (`muiux`), and `html-deck` is removed (moving to `mxplain`). MPilot keeps the core capabilities (engineering, docs, plans, Office, explainers, papers, token economy) and the permanent session policy (`i-have-adhd`, `recap-adhd.md`, Ponytail with a generic UI/design boundary, scholarly source rule).
+- 2026-12-01, owner decision: `text-humanizer` (`text-humanize`, `mpilot-writing`) is removed from MPilot and moved into `mxplain` (and its own standalone Muro project). MPilot keeps 19 capabilities across 9 entries from 9 pinned sources.
 <!-- Dependencies are judged at runtime (ADR-0007). Open gaps: EGM's Claude reviewer adapters (omitClaudeMd, read-only tools) are not carried. -->

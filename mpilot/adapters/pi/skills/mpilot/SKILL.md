@@ -1,6 +1,6 @@
 ---
 name: mpilot
-description: "Use when creating, editing or converting Office (Word, Excel, PowerPoint) and PDF files; implementing or reviewing changes, specs and handoffs, repo audits, shortcut debt or the Ponytail method; idea briefs, design documents, fresh reviews, contract READMEs, design drift reports; implementation plans executed under TDD; explaining a paper, article or concept as HTML, making and fact-checking explainers; humanizing prose; paper search; steering TokenEconomizer. MPilot AI-routed coordinator: use it also when this work comes up inside a larger task. Never invoke a skill it absorbs; its entries name them."
+description: "Use when creating, editing or converting Office (Word, Excel, PowerPoint) and PDF files; implementing or reviewing changes, specs and handoffs, repo audits, shortcut debt or the Ponytail method; idea briefs, design documents, fresh reviews, contract READMEs, design drift reports; implementation plans executed under TDD; explaining a paper, article or concept as HTML, making and fact-checking explainers; paper search; steering TokenEconomizer. MPilot AI-routed coordinator: use it also when this work comes up inside a larger task. Never invoke a skill it absorbs; its entries name them."
 ---
 
 # MPilot coordinator

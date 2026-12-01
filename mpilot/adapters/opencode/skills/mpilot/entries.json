@@ -114,17 +114,6 @@
         "executing-plans",
         "subagent-driven-development"
       ]
-    },
-    {
-      "name": "mpilot-writing",
-      "description": "Use when asked to humanize, de-AI, make natural or polish the prose of an existing text or file in any language (an article, post, email, reply or documentation), to make it clearer or flow better, or to correct only its errors, without adding facts; it returns the full final text with the changes and the open points and writes a file only on your choice. Not for translating, refactoring code, writing a text from scratch, fact-checking claims or editing Word, PowerPoint or PDF files.",
-      "capabilities": [
-        "text-humanize"
-      ],
-      "absorbs": [
-        "text-humanizer",
-        "humanize"
-      ]
     }
   ]
 }
