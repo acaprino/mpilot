@@ -1,0 +1,130 @@
+{
+  "entries": [
+    {
+      "name": "mpilot-office",
+      "description": "Use when producing a real PowerPoint deck, Word document, Excel workbook or PDF file from a brief, notes or data, or when reading, extracting from, editing, filling, converting or redlining an existing Word, Excel, PowerPoint or PDF file. Not for text wanted only in the chat or as Markdown.",
+      "capabilities": [
+        "office-deck",
+        "office-authoring",
+        "office-files"
+      ],
+      "absorbs": [
+        "genoffice"
+      ]
+    },
+    {
+      "name": "mpilot-explainer",
+      "description": "Use when the user asks to explain, break down or deeply understand a research paper, blog post, article, documentation or hard concept: the answer is a rich single-file HTML page with background, intuition, walkthrough and a quiz, even when HTML is not asked for. Also when turning a paper, article, transcript, topic or one mechanism of a codebase into an interactive HTML explainer with figures the reader can operate, or when fact-checking an existing explainer or article claim by claim against its sources or code. Not for a quick answer or a short summary wanted in the chat.",
+      "capabilities": [
+        "html-explanation",
+        "interactive-explainer",
+        "explainer-fact-check"
+      ],
+      "absorbs": [
+        "explain-anything-html",
+        "creating-explainers",
+        "explaining-codebases",
+        "fact-checking-explainers"
+      ]
+    },
+    {
+      "name": "mpilot-engineering",
+      "description": "Use when implementing a software change, fixing a bug, or coordinating a larger change: agreeing the destination, resolving open decisions, writing a spec, slicing vertical tickets, then building and reviewing with test evidence. A clear small change is implemented directly. Not for a report-only code review or a shortcut inventory.",
+      "capabilities": [
+        "work-map"
+      ],
+      "absorbs": [
+        "ponytail"
+      ]
+    },
+    {
+      "name": "mpilot-papers",
+      "description": "Use when finding research papers, related work, prior art or the code for a method across scholarly sources, or reading a paper from its arXiv id, DOI, OpenAlex id or PubMed id. Not for a web search on a non-academic subject.",
+      "capabilities": [
+        "paper-search"
+      ],
+      "absorbs": [
+        "paper-search"
+      ]
+    },
+    {
+      "name": "mpilot-token-economy",
+      "description": "Use when the user asks what TokenEconomizer learned or saved in this repository or what their agent sessions cost, wants to see or change its repository facts (micro-skills), its tool pruning deny list or its loop guard, to give pruned tools back, to change its settings, or to turn its automatic mode on or off for a project. Not for questions about model pricing or for shrinking a prompt by hand.",
+      "capabilities": [
+        "token-economy"
+      ],
+      "absorbs": [
+        "tokeneconomizer"
+      ]
+    },
+    {
+      "name": "mpilot-code-review",
+      "description": "Use when reviewing code changes for correctness, reliability and unnecessary complexity, auditing the whole repository beyond the diff, or listing deliberate shortcut comments with their limits and upgrade triggers. Reports findings; applies no fixes unless implementation is also requested. Not for visual design reviews, research fact-checking or agent session cost reports.",
+      "capabilities": [
+        "engineering-review",
+        "engineering-debt"
+      ],
+      "absorbs": [
+        "ponytail-review",
+        "ponytail-audit",
+        "ponytail-debt"
+      ]
+    },
+    {
+      "name": "mpilot-working-method",
+      "description": "Use when asking how the absorbed Ponytail working method works, what its lite, full and ultra preferences mean, or what its published benchmark measured and what its limits are. Not for measuring current repository savings, changing a persistent source-plugin mode or reviewing code.",
+      "capabilities": [
+        "engineering-guidance"
+      ],
+      "absorbs": [
+        "ponytail-help",
+        "ponytail-gain"
+      ]
+    },
+    {
+      "name": "mpilot-design-docs",
+      "description": "Use when turning a raw idea into a stress-tested concept brief, drafting a technical design document or RFC section by section with the author, having a design document, plan or proposal reviewed by fresh reviewers that never saw the conversation and resolving their findings, documenting an existing codebase with a contract README per directory, or reporting where the code drifted from its design documents. Not for implementing the change, reviewing code for bugs, or making Word, PDF or slide files.",
+      "capabilities": [
+        "concept-brief",
+        "design-doc",
+        "fresh-review",
+        "codebase-contracts",
+        "design-drift"
+      ],
+      "absorbs": [
+        "egm",
+        "egm-brainstorm",
+        "egm-draft",
+        "egm-review",
+        "egm-review-loop",
+        "egm-resolve",
+        "egm-bootstrap",
+        "egm-drift-report"
+      ]
+    },
+    {
+      "name": "mpilot-implementation",
+      "description": "Use when turning an approved spec or design document into an executable implementation plan — bite-sized tasks with exact files, signatures and failing-test-first steps — or when executing such a plan task by task without pausing, inline or with a fresh implementer and reviewer per task, under TDD with a progress ledger, a fresh whole-branch review at the end and the integration choice left to you. Not for writing the design document or brief, reviewing a document or a branch on its own, or implementation work that follows no plan document.",
+      "capabilities": [
+        "impl-plan",
+        "plan-execution"
+      ],
+      "absorbs": [
+        "writing-plans",
+        "executing-plans",
+        "subagent-driven-development"
+      ]
+    },
+    {
+      "name": "mpilot-writing",
+      "description": "Use when asked to humanize, de-AI, make natural or polish the prose of an existing text or file in any language (an article, post, email, reply or documentation), to make it clearer or flow better, or to correct only its errors, without adding facts; it returns the full final text with the changes and the open points and writes a file only on your choice. Not for translating, refactoring code, writing a text from scratch, fact-checking claims or editing Word, PowerPoint or PDF files.",
+      "capabilities": [
+        "text-humanize"
+      ],
+      "absorbs": [
+        "text-humanizer",
+        "humanize"
+      ]
+    }
+  ]
+}
