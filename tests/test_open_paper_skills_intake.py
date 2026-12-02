@@ -15,7 +15,7 @@ from muro.runtime import Coordinator
 from routing_helpers import ROOT, copy_delivery, decision
 
 from project_dir import PACKAGE  # the project file, unpacked
-COMMIT = "9d1beb7107720371ba05484ade2c1e4e5b0cab6a"
+COMMIT = "ece1b2946bc406353cbbab93e74be685b281b9aa"
 HELPERS = "<package_root>/scripts/open-paper-skills/skills"
 KEPT = {
     "paper-search": ("literature-search", ["research.literature-search", "research.paper-reading"]),
