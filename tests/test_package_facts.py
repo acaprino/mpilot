@@ -1,4 +1,4 @@
-"""Facts of the real MPilot package (core engineering, docs, plans, Office, explainers, papers, costs)."""
+"""Facts of the real MPilot package (core engineering, docs, plans, Office, papers, costs)."""
 import json
 import re
 import shutil
@@ -68,7 +68,7 @@ def test_the_built_skills_name_the_originals_and_keep_the_umbrella_text_whole(tm
     caps = parse_capabilities(MPILOT / "capabilities")
     umbrella = frontmatter_description(_skill(manifest["plugin"], "claude-code", capabilities=caps, entries=entries))
     assert len(umbrella) <= 1024
-    assert manifest["plugin"]["description"].replace(":", ";").rstrip(".") in umbrella
+    assert manifest["plugin"]["description"].removeprefix("Use when ").replace(":", ";").rstrip(".") in umbrella
     assert umbrella.endswith("Never invoke a skill it absorbs; its entries name them.")
     docs = next(item for item in entries if item["name"] == "mpilot-design-docs")
     text = _skill(manifest["plugin"], "claude-code", capabilities=caps, entry=docs, entries=entries)
@@ -114,11 +114,9 @@ def test_manifest_declares_a_mode_for_every_source():
         "tokeneconomizer": ("release", "v0.1.0"),
         "wayfinder": ("release", "v1.3.2"),
         "genoffice": ("release", "v0.12.852"),
-        "ponytail": ("release", "v5.3.3"),
         "i-have-adhd": ("release", "v0.4.1"),
         "egm": ("release", "v0.1.1"),
         "superpowers": ("release", "v7.0.2"),
-        "explain-this": ("head", None),
     }
 
 
@@ -181,7 +179,8 @@ def test_capabilities_reference_packaged_source_skills_by_their_packaged_name():
 def test_the_manifest_declares_the_originals_the_package_replaces():
     from muro import validate_plugin_identity
     plugin = json.loads((MPILOT / "sources.json").read_text(encoding="utf-8"))["plugin"]
-    assert "genoffice" in plugin["replaces"] and "ponytail" in plugin["replaces"]
+    assert "genoffice" in plugin["replaces"] and "egm" in plugin["replaces"]
+    assert "ponytail" not in plugin["replaces"] and "explain-anything-html" not in plugin["replaces"]
     assert validate_plugin_identity(plugin) == []
 
 
@@ -192,10 +191,10 @@ def test_the_eval_gold_is_valid_with_at_least_ten_cases_and_a_no_match():
     assert any(c["expect"]["status"] == "no_match" for c in cases["cases"])
 
 
-def test_the_router_holds_19_rows_and_parses_under_the_text_cap():
+def test_the_router_holds_13_rows_and_parses_under_the_text_cap():
     text = (MPILOT / "ROUTER.md").read_text(encoding="utf-8")
     rows = [line for line in text.splitlines() if line.startswith("| ") and not line.startswith("| id ")]
-    assert len(rows) == 19 == len(parse_router(MPILOT / "ROUTER.md"))
+    assert len(rows) == 13 == len(parse_router(MPILOT / "ROUTER.md"))
 
 
 def test_no_capability_body_hardcodes_the_dot_muro_state_folder():
@@ -218,9 +217,9 @@ def test_skill_md_synthesizes_domain_rich_bounded_discovery_description():
         desc = json.loads(desc)
     assert len(desc) <= 1024
     assert "Use when" in desc
-    for keyword in ("Office", "explainer", "Ponytail", "TokenEconomizer", "paper"):
+    for keyword in ("Office", "design", "TokenEconomizer", "paper"):
         assert keyword.lower() in desc.lower(), keyword
-    assert "AI-routed coordinator" in skill_text
+    assert "coordinator" in skill_text
     assert "--classification" in skill_text
 
 
@@ -243,7 +242,7 @@ def test_the_focused_plan_of_the_whole_catalog_fits_inline_on_the_host(tmp_path)
     data = json.loads(out)
     assert data["classification_path"].endswith(str(Path(".mpilot") / "classification.json"))
     entries = {e["id"]: e for e in json.loads(full)["catalog"]}
-    assert len(entries) == 19
+    assert len(entries) == 13
     authored = json.loads((MPILOT / "entries.json").read_text(encoding="utf-8"))["entries"]
     groups = [e for e in data["catalog"] if "id" not in e]
     assert len(groups) == len(authored) - 1

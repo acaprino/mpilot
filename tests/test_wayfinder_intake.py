@@ -66,7 +66,7 @@ def test_source_methods_have_one_owner_and_preserve_human_decisions():
     assert 'never as separately activated source skills' in body
     assert 'The user chooses the answer to this HITL item' in body
     assert 'including uncommitted work' in body
-    assert 'Ponytail\'s production verification' in body
+    assert 'agreed-seam verification' in body
 
 
 def test_wayfinder_delivery_records_the_selected_methods_instead_of_unread_fallbacks():

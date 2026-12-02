@@ -28,7 +28,7 @@ def packaged_paths(text):
 
 
 def test_all_capabilities_are_covered():
-    assert len(CAPABILITIES) == 19
+    assert len(CAPABILITIES) == 13
 
 
 @pytest.mark.parametrize("path", CAPABILITIES, ids=lambda p: p.stem)
@@ -60,12 +60,6 @@ def test_every_packaged_original_a_body_names_is_in_the_release(release):
             if not (release / "scripts" / named).exists():
                 missing.append(f"{path.stem}: scripts/{named}")
     assert not missing, missing
-    # The originals carried by Ponytail and Superpowers.
-    # The factory drops `skills/<source-id>/` from a helper path, so the skill named like its source sits at the top.
-    assert (release / "scripts/ponytail/SKILL.source.md").is_file()
-    for skill in ("ponytail-review", "ponytail-audit", "ponytail-debt", "ponytail-gain", "ponytail-help"):
-        assert (release / "scripts/ponytail/skills" / skill / "SKILL.source.md").is_file()
-    assert not list(release.rglob("ponytail.md"))             # the rules file travels in the policy only
     # Git blobs carry no mode: a shebang helper is re-marked executable, or a live host
     # running it by its own path gets 'Permission denied' (superpowers task-start, 2026-11-14).
     import os

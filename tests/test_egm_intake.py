@@ -222,12 +222,12 @@ def test_explicit_ai_fixtures_select_only_the_requested_method(coordinator, task
 
 
 @pytest.mark.parametrize("task, capability, intent", [
-    ("Review my branch diff for bugs and missing tests, not the design document.",
-     "engineering-review", "engineering.change-review"),
+    ("Convert docs/spec.docx to PDF without changing its content, not a design document.",
+     "office-files", "office.format-conversion"),
     ("Implement the retry change and write its spec as part of the work; no separate design document or review.",
      "work-map", "engineering.work-coordination"),
-    ("Explain how the scheduler works as an interactive HTML page, not READMEs in the repository.",
-     "interactive-explainer", "explainer.codebase-walkthrough"),
+    ("Search recent papers on KV cache compression; no concept brief or design document.",
+     "paper-search", "research.literature-search"),
 ])
 def test_explicit_negation_fixtures_preserve_existing_owners(coordinator, task, capability, intent):
     answer = decision(coordinator, task, [capability])

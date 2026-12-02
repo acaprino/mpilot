@@ -34,13 +34,13 @@ CASES = [
 
 
 def start(coordinator, name, intent, stack, task):
-    # The subsequent independent debt report keeps this a mapped flow, including non-resumable capabilities.
-    task += " Then report the repository's explicit shortcut comments."
+    # The subsequent independent literature search keeps this a mapped flow, including non-resumable capabilities.
+    task += " Then find recent scholarly papers on the topic."
     context = coordinator.propose(task, stack)["context"]
     route = {**context, "status": "selected", "questions": [], "reason": "Authored review regression fixture.",
              "selections": [{"capability": name, "intent": intent, "reason": "The first requested artifact."},
-                            {"capability": "engineering-debt", "intent": "engineering.shortcut-ledger",
-                             "reason": "The separately requested subsequent report."}]}
+                            {"capability": "paper-search", "intent": "research.literature-search",
+                             "reason": "The separately requested subsequent literature search."}]}
     proposal = coordinator.propose(task, stack, classification=route)
     return coordinator.confirm(task, proposal["plan"], stack, classification=route)
 
