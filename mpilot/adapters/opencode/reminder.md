@@ -1,0 +1,1 @@
+Muro reminder (MPilot): invoke matching skill(s) before covered work (mpilot-office, mpilot-engineering, mpilot-papers, mpilot-token-economy, mpilot-design-docs, mpilot-implementation; multi-area: mpilot); skip only for trivial user-specified edits.

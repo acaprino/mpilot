@@ -30,7 +30,7 @@ The full version is `<package_root>/scripts/genoffice/SKILL.source.md`. It wins 
 
 ## Output handoff
 
-Return `deck_outline` (outline path and page count), `deck_file` (the .pptx path) and `deck_review` (audit result, rendered shots, anything left as is) as JSON strings. For a mapped step, submit them through the coordinator's `record` command with the step's `map_id` and `capability`. Do not edit `<state_dir>/map.md` or `<state_dir>/state.json`; the coordinator is their only writer.
+Return `deck_outline` as JSON `{"path": "deck/outline.json", "page_count": 0}`, `deck_file` as JSON `{"path": "deck/deck.pptx"}`, and `deck_review` as JSON `{"audit_issues": [], "shots_dir": "deck/shots", "left_as_is": []}`. For a mapped step, submit them through the coordinator's `step` or `record` command with the step's `map_id` and `capability`; for a direct step, run the returned `record --direct` line. Do not edit `<state_dir>/map.md` or `<state_dir>/state.json`; the coordinator is their only writer.
 
 ## Specifics
 
@@ -56,7 +56,7 @@ Return `deck_outline` (outline path and page count), `deck_file` (the .pptx path
 - Runtime dependency: the GenOffice app and its `genoffice` command line (Apache-2.0), not bundled by Muro; the capability installs it from the official releases when it is missing.
 - Not adopted: `search`, `image` and `media` give no standalone intent; they are optional, data-leaving steps of this pipeline. The skill, MCP and CLI installation or registration commands are dropped.
 - Hooks: the selected SKILL.md defines none. The rest of the repository (app, packaging, CLAUDE.md, .github) was not inspected for hooks.
-- Harmonization 2026-11-30: browser HTML decks moved out of MPilot (owned by `mxplain`); this intent owns PowerPoint `.pptx` files and already excludes HTML slideshows.
+- Harmonization 2026-12-01: browser HTML decks were permanently removed from the portfolio; this intent owns PowerPoint `.pptx` files and excludes HTML slideshows.
 - Harmonized by: prompts/harmonizer.md — pipeline kept as written.
 - Changes for coexistence (ADR-0017): the frontmatter `name` and `description` are not carried (the coordinator classifies by meaning and this body is not registered as a skill); the commands that install or register the source itself (`skill list`, `skill install`, `skill path`, `mcp install`, `mcp uninstall`, `mcp list`, `install-cli`) are not followed (a capability never installs the source plugin); step 1 adds the install of a missing engine from the official releases and "do not simulate", where the source assumes GenOffice is installed and gives no method (ADR-0007); the source's "Report the path" goes through `## Output handoff` (the coordinator owns outputs); the render check may be recorded as not-tested on a host that cannot view images (a step that host cannot run); editing an existing deck, the workbook and document paths, `merge`, `open` with a target and `selection` are run by `office-files` and `office-authoring`, not in this step (one capability per step); `search`, `image` and `media` are followed only as steps of this pipeline, not as standalone uses (dropped in `delivery.json`).
 - Relations:

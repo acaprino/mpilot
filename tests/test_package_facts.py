@@ -12,7 +12,7 @@ from muro.delivery import validate_delivery
 from muro.entries import validate_entries
 from muro.runtime import Coordinator
 from routing_helpers import ROOT, copy_delivery, copy_prompts, proposed
-from test_audit_host import INLINE_LIMIT, packaged, run
+from test_audit_host import INLINE_LIMIT, run
 
 from project_dir import PACKAGE as MPILOT  # the project file, unpacked
 PACKAGE = MPILOT
@@ -230,7 +230,7 @@ def test_the_factory_prompts_name_neither_this_package_nor_one_of_its_capabiliti
 
 
 def test_the_focused_plan_of_the_whole_catalog_fits_inline_on_the_host(tmp_path):
-    pkg = packaged(tmp_path, MPILOT)
+    pkg = PACKAGE / "release" / "mpilot" / "adapters" / "codex" / "skills" / "mpilot"
     consumer = tmp_path / "consumer"
     consumer.mkdir()
     task = "Scrivi il design document per il nuovo sistema di code e fallo revisionare."
@@ -240,7 +240,8 @@ def test_the_focused_plan_of_the_whole_catalog_fits_inline_on_the_host(tmp_path)
     brief_all = run(pkg, consumer, "plan", "--compact", "--brief", "--task", task)
     assert len(brief_all.encode("utf-8")) < len(out.encode("utf-8")) < len(full.encode("utf-8"))
     data = json.loads(out)
-    assert data["classification_path"].endswith(str(Path(".mpilot") / "classification.json"))
+    assert "classification_path" not in data
+    assert not Path(data["state_dir"]).resolve().is_relative_to(consumer.resolve())
     entries = {e["id"]: e for e in json.loads(full)["catalog"]}
     assert len(entries) == 13
     authored = json.loads((MPILOT / "entries.json").read_text(encoding="utf-8"))["entries"]

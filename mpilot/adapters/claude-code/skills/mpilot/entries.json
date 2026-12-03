@@ -13,33 +13,15 @@
       ]
     },
     {
-      "name": "mpilot-explainer",
-      "description": "Use when the user asks to explain, break down or deeply understand a research paper, blog post, article, documentation or hard concept: the answer is a rich single-file HTML page with background, intuition, walkthrough and a quiz, even when HTML is not asked for. Also when turning a paper, article, transcript, topic or one mechanism of a codebase into an interactive HTML explainer with figures the reader can operate, or when fact-checking an existing explainer or article claim by claim against its sources or code. Not for a quick answer or a short summary wanted in the chat.",
-      "capabilities": [
-        "html-explanation",
-        "interactive-explainer",
-        "explainer-fact-check"
-      ],
-      "absorbs": [
-        "explain-anything-html",
-        "creating-explainers",
-        "explaining-codebases",
-        "fact-checking-explainers"
-      ]
-    },
-    {
       "name": "mpilot-engineering",
-      "description": "Use when implementing a software change, fixing a bug, or coordinating a larger change: agreeing the destination, resolving open decisions, writing a spec, slicing vertical tickets, then building and reviewing with test evidence. A clear small change is implemented directly. Not for a report-only code review or a shortcut inventory.",
+      "description": "Use when implementing a software change, fixing a bug, or coordinating a larger change: agreeing the destination, resolving open decisions, writing a spec, slicing vertical tickets, then building and reviewing with test evidence. A clear small change is implemented directly. Not for a standalone code review, technical design document, or executable implementation plan.",
       "capabilities": [
         "work-map"
-      ],
-      "absorbs": [
-        "ponytail"
       ]
     },
     {
       "name": "mpilot-papers",
-      "description": "Use when finding research papers, related work, prior art or the code for a method across scholarly sources, or reading a paper from its arXiv id, DOI, OpenAlex id or PubMed id. Not for a web search on a non-academic subject.",
+      "description": "Use when finding research papers, related work, prior art or the code for a method across scholarly sources, or reading a paper from its arXiv id, DOI, OpenAlex id or PubMed id. Not for a web search on a non-academic subject or writing an HTML explainer.",
       "capabilities": [
         "paper-search"
       ],
@@ -55,30 +37,6 @@
       ],
       "absorbs": [
         "tokeneconomizer"
-      ]
-    },
-    {
-      "name": "mpilot-code-review",
-      "description": "Use when reviewing code changes for correctness, reliability and unnecessary complexity, auditing the whole repository beyond the diff, or listing deliberate shortcut comments with their limits and upgrade triggers. Reports findings; applies no fixes unless implementation is also requested. Not for visual design reviews, research fact-checking or agent session cost reports.",
-      "capabilities": [
-        "engineering-review",
-        "engineering-debt"
-      ],
-      "absorbs": [
-        "ponytail-review",
-        "ponytail-audit",
-        "ponytail-debt"
-      ]
-    },
-    {
-      "name": "mpilot-working-method",
-      "description": "Use when asking how the absorbed Ponytail working method works, what its lite, full and ultra preferences mean, or what its published benchmark measured and what its limits are. Not for measuring current repository savings, changing a persistent source-plugin mode or reviewing code.",
-      "capabilities": [
-        "engineering-guidance"
-      ],
-      "absorbs": [
-        "ponytail-help",
-        "ponytail-gain"
       ]
     },
     {

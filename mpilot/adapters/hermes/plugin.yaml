@@ -1,6 +1,6 @@
 {
   "name": "mpilot",
-  "version": "0.0.1",
+  "version": "0.1.1",
   "description": "MPilot - unified multi-host coordinator plugin",
   "author": "Muro contributors"
 }

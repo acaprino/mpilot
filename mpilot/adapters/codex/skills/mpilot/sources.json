@@ -3,23 +3,13 @@
     "slug": "mpilot",
     "name": "MPilot",
     "command": "mpilot",
-    "version": "0.0.1",
+    "version": "0.1.1",
     "language": "it",
-    "description": "Use when creating, editing or converting Office (Word, Excel, PowerPoint) and PDF files; implementing or reviewing changes, specs and handoffs, repo audits, shortcut debt or the Ponytail method; idea briefs, design documents, fresh reviews, contract READMEs, design drift reports; implementation plans executed under TDD; explaining a paper, article or concept as HTML, making and fact-checking explainers; paper search; steering TokenEconomizer.",
+    "description": "Use when creating, editing, or converting Office (Word, Excel, PowerPoint) and PDF files; coordinating engineering work maps, specs, and sliced builds; drafting concept briefs, design documents, fresh reviews, contract READMEs, or design drift reports; writing or executing TDD implementation plans; searching scholarly papers; or steering TokenEconomizer.",
     "replaces": [
       "genoffice",
-      "creating-explainers",
-      "explaining-codebases",
-      "fact-checking-explainers",
-      "explain-anything-html",
       "paper-search",
       "tokeneconomizer",
-      "ponytail",
-      "ponytail-review",
-      "ponytail-audit",
-      "ponytail-debt",
-      "ponytail-gain",
-      "ponytail-help",
       "i-have-adhd",
       "egm",
       "egm-brainstorm",
@@ -163,49 +153,15 @@
       }
     },
     {
-      "id": "explain-this",
-      "repo_url": "https://github.com/analyticalmonk/explain-this",
-      "commit": "f64dab456ca23a351fe4d932c4e73bc91d3f2c52",
-      "pin": "head",
-      "license": "MIT",
-      "copyright": "Copyright (c) 2026 analyticalmonk",
-      "selected_paths": [
-        "skills/creating-explainers/SKILL.md",
-        "skills/creating-explainers/assets/article-template.html",
-        "skills/creating-explainers/references/**",
-        "skills/explaining-codebases/SKILL.md",
-        "skills/explaining-codebases/references/**",
-        "skills/fact-checking-explainers/SKILL.md",
-        "skills/fact-checking-explainers/references/**"
-      ],
-      "excluded_paths": [
-        "skills/**/agents/**",
-        ".claude-plugin/**",
-        ".codex-plugin/**",
-        "docs/**",
-        "evals/**",
-        "AGENTS.md",
-        "CLAUDE.md"
-      ],
-      "runtime_deps": [],
-      "intake": {
-        "goal": "Classify every outcome of the three skills: an interactive single-file HTML explainer built from documents, from topic research or from a codebase, and the claim-by-claim fact-check of an explainer. Keep the article template and the references as packaged helpers, keep the zero-dependency rule and the blocking fact-check gate, and drop the plugin manifests, host agent files, evals and upstream planning documents."
-      },
-      "intake_only_paths": [
-        "skills/explaining-codebases/SKILL.md"
-      ]
-    },
-    {
       "id": "open-paper-skills",
       "repo_url": "https://github.com/pengqianhan/open-paper-skills",
-      "commit": "9d1beb7107720371ba05484ade2c1e4e5b0cab6a",
+      "commit": "ece1b2946bc406353cbbab93e74be685b281b9aa",
       "pin": "head",
       "license": "MIT",
       "copyright": "Copyright (c) 2026 pengqianhan",
       "selected_paths": [
         "skills/paper-search/SKILL.md",
-        "skills/paper-search/scripts/paper_search.py",
-        "skills/explain-anything-html/SKILL.md"
+        "skills/paper-search/scripts/paper_search.py"
       ],
       "excluded_paths": [
         "collected-skills/**"
@@ -226,7 +182,7 @@
         }
       ],
       "intake": {
-        "goal": "Owner decision of 2026-11-18: from this source take explain-anything-html and paper search, and nothing else. Classify every outcome of the two skills: the rich single-file HTML explanation of a paper, post, article, documentation or hard concept, which the source starts on any request to explain or understand even when HTML is not asked for, and literature search and paper reading with per-source switches. Keep the search script as a packaged helper. Every other skill of the repository stays out, including the wiki, figure, research-guidance, pitch and handoff skills absorbed on 2026-11-11, and collected-skills (other authors' work)."
+        "goal": "Owner decision of 2026-12-01: keep only paper-search from this source (literature search and paper reading with per-source switches and packaged paper_search.py). explain-anything-html is removed because HTML explainers are owned exclusively by MXplain. Every other skill of the repository and collected-skills stay out."
       }
     },
     {
@@ -324,68 +280,6 @@
         "tokeneconomizer/plugin/README.md",
         "tokeneconomizer/toolprune/README.md",
         "tokeneconomizer/trace/README.md"
-      ]
-    },
-    {
-      "id": "ponytail",
-      "repo_url": "https://github.com/DietrichGebert/ponytail.git",
-      "commit": "7801d061243d7b753bad0e0b3c057cd250b11755",
-      "pin": "release",
-      "release": "v5.3.3",
-      "license": "MIT",
-      "copyright": "Copyright (c) 2026 DietrichGebert",
-      "selected_paths": [
-        ".agents/rules/ponytail.md",
-        "skills/ponytail/SKILL.md",
-        "skills/ponytail-review/SKILL.md",
-        "skills/ponytail-audit/SKILL.md",
-        "skills/ponytail-debt/SKILL.md",
-        "skills/ponytail-gain/SKILL.md",
-        "skills/ponytail-help/SKILL.md",
-        "benchmarks/results/2026-10-07-agentic.md"
-      ],
-      "excluded_paths": [
-        "hooks/**",
-        ".claude-plugin/**",
-        ".codex-plugin/**",
-        ".opencode/**",
-        "pi-extension/**",
-        "__init__.py",
-        "plugin.yaml",
-        "plugin.json",
-        "package.json",
-        "scripts/**",
-        ".cursor/**",
-        ".github/**",
-        ".openclaw/**",
-        "assets/**",
-        "i18n/**",
-        "tests/**",
-        "benchmarks/agentic/**",
-        "benchmarks/arms/**",
-        ".agents/plugins/**"
-      ],
-      "omissions": [
-        {
-          "paths": [
-            ".gitignore"
-          ],
-          "reason": "A coincidence of name: ponytail-debt names the .gitignore files of the user's project."
-        },
-        {
-          "paths": [
-            "benchmarks/agentic/README.md",
-            "benchmarks/agentic/complete.py"
-          ],
-          "reason": "The harness and the judge script that produced the benchmark. The package cites the published result file (engineering-guidance opens it for the figures) and does not rerun the benchmark."
-        }
-      ],
-      "runtime_deps": [],
-      "intake": {
-        "goal": "Integrate Ponytail's six canonical working/review/audit/debt/help/benchmark methods into multidomain Marionette. Owner rule of 2026-11-12: the source's own rules file is carried in its own words as permanent policy, active by default and scoped to code work; its wording changes only where coexistence with another source or the catalog requires it, each change recorded in delivery.json. The intake also enriches the existing engineering implementation owner, merges change review and repository audit into one report-only responsibility with distinct intents, preserves requested shortcut ledgers and honest method/benchmark explanations. Published benchmark results are reference evidence, never measured Marionette or repository savings. The on-demand skills are packaged and read in their own words (ADR-0017). For the whole source slash routing, plugin installation, session/default mode persistence and optional band/statusline/dashboard/import/export/webhook infrastructure are inspected but deliberately outside this curated source selection: they are the original plugin product, not necessary to deliver the selected methods. Lite/full/ultra meanings may be explained as explicit task preferences without promising an absent global toggle. No upstream code or hooks run during intake/build; no telemetry or original native registration is adopted."
-      },
-      "intake_only_paths": [
-        ".agents/rules/ponytail.md"
       ]
     },
     {

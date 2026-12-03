@@ -33,7 +33,7 @@ The packaged original is the full version and wins where this body differs, exce
 
 ## Output handoff
 
-Return `contract_files` (the paths created and corrected, the verification command, placeholders left by failed scouts or workers, and the user's answer to the drift question) as a JSON string. For a mapped step, submit it through the coordinator's `record` command with the step's `map_id` and `capability`. Do not edit `<state_dir>/map.md` or `<state_dir>/state.json`; the coordinator is their only writer.
+Return `contract_files` as JSON `{"created": ["..."], "corrected": ["..."], "verification_command": "...", "placeholders": [], "drift_requested": false}`. For a mapped step, submit it through the coordinator's `step` or `record` command with the step's `map_id` and `capability`; for a direct step, run the returned `record --direct` line. Do not edit `<state_dir>/map.md` or `<state_dir>/state.json`; the coordinator is their only writer.
 
 ## Specifics
 
@@ -53,7 +53,7 @@ Return `contract_files` (the paths created and corrected, the verification comma
 ## Sources
 
 - Source: egm (google/elephant-goldfish-model@dea7761de06ce5b51c177ebb9bba0469f24af5a4, release v0.1.1, Apache-2.0) — `skills/egm-bootstrap/SKILL.md`, `skills/egm-bootstrap/references/templates.md`, `skills/egm-bootstrap/references/worker-return.schema.json`, `agents/bootstrap_orchestrator.md`, packaged under `<package_root>/scripts/egm/` (the skill as `skills/egm-bootstrap/SKILL.source.md`).
-- AI mapping: egm-bootstrap → docs.codebase-contracts. Its files live in the repository and state contracts; interactive-explainer's codebase walkthrough is a teaching HTML page, so the two do not share an output.
+- AI mapping: egm-bootstrap → docs.codebase-contracts. Its files live in the repository and state contracts, distinct from teaching HTML walkthroughs.
 - Changes for coexistence (ADR-0017):
   - `/egm-bootstrap` is not carried: the coordinator classifies by meaning.
   - Step 5.5 "run the `egm-drift-report` skill" becomes design-drift's own step after the user's yes (one capability per step, one owner of the drift report).
@@ -62,5 +62,4 @@ Return `contract_files` (the paths created and corrected, the verification comma
 - `hooks: []`: the upstream ships no hook at this release.
 - Relations:
   - `design-drift` (same source, downstream): it reads `contract_files`.
-  - `interactive-explainer` (beside): its codebase walkthrough is a teaching page; these are contract files in the repository.
-  - Evidence: the `Source:` and `Harmonized by:` records of this section and of each neighbour named here, with the bodies' boundary lines; the study of 2026-11-29 read every pair of sources from those records and reopened source files only where Antigravity or a new link touched them.
+  - Evidence: the `Source:` and `Harmonized by:` records of this section and of each neighbour named here, with the bodies' boundary lines; updated 2026-12-01.

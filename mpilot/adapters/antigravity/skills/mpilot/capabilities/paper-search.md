@@ -6,7 +6,7 @@ after: []
 outputs: ["literature_findings"]
 checks: ["searched_and_failed_sources_reported", "citations_from_returned_results", "switched_off_sources_untouched"]
 intent_checks: {"research.literature-search": ["searched_and_failed_sources_reported", "citations_from_returned_results", "switched_off_sources_untouched"], "research.paper-reading": ["searched_and_failed_sources_reported", "citations_from_returned_results", "switched_off_sources_untouched"]}
-intents: [{"id":"research.literature-search","description":"Find research papers, related work, prior art or the code for a method across the scholarly sources the user has switched on (alphaXiv, OpenAlex, bioRxiv, PubMed, Hugging Face Papers, Papers with Code, arXiv), or change which of those sources are on and in what order papers are read.","excludes":["A general web search for news, products or documentation is not a literature search.","Writing or updating a paper note, topic or concept page in a paper wiki.","Explaining a paper, as an HTML page or as an interactive explainer, is explainer work; the search can come first as its own step."]},{"id":"research.paper-reading","description":"Fetch and read one paper from its identifier (arXiv id or URL, DOI, OpenAlex id, PubMed id): its full text through the user's read order, or its record when no full text is served.","excludes":["A PDF, Word or other file the user already has on disk is read as a file, not fetched.","Summarizing text the user pasted into the conversation needs no retrieval."]}]
+intents: [{"id":"research.literature-search","description":"Find research papers, related work, prior art, or method code across enabled scholarly sources (alphaXiv, OpenAlex, bioRxiv, PubMed, HF Papers, PwC, arXiv), or change source switches and read order.","excludes":["A general web search for news, products or documentation is not a literature search.","Writing or updating a paper note, topic or concept page in a paper wiki.","Writing an HTML explainer of a paper is outside literature search."]},{"id":"research.paper-reading","description":"Fetch and read one paper from its identifier (arXiv id or URL, DOI, OpenAlex id, PubMed id): its full text through the user's read order, or its record when no full text is served.","excludes":["A PDF, Word or other file the user already has on disk is read as a file, not fetched.","Summarizing text the user pasted into the conversation needs no retrieval."]}]
 tools: [{"name":"shell","purpose":"Run the packaged paper_search.py with uv or Python 3.11+. Queries and paper ids go to the literature services that are switched on.","required":true},{"name":"file-access","purpose":"Read the fetched full text from the file the script names; write the switch file memory/paper-sources.json only on the user's word.","required":true}]
 hooks: []
 conflicts: []
@@ -40,7 +40,7 @@ One script searches every literature source the user has switched on, in paralle
 
 ## Output handoff
 
-Resolve `<package_root>` with the `package_root` returned beside these instructions, never against the consumer project. Return `literature_findings` as one JSON string: the query or id, the sources searched, the sources that failed or are off, and the papers kept (title, id, source, url, why each matters) or the path and source of the fetched text. For a mapped step, submit it through the coordinator's `record` command with the step's `map_id` and `capability`. Do not edit `<state_dir>/map.md` or `<state_dir>/state.json`; the coordinator is their only writer.
+Resolve `<package_root>` with the `package_root` returned beside these instructions, never against the consumer project. Return `literature_findings` as JSON `{"query_or_id": "...", "searched": ["..."], "failed": ["..."], "disabled": ["..."], "papers": [{"title": "...", "id": "...", "source": "...", "url": "...", "relevance": "..."}], "fetched_file": null}`. For a mapped step, submit it through the coordinator's `step` or `record` command with the step's `map_id` and `capability`; for a direct step, run the returned `record --direct` line. Do not edit `<state_dir>/map.md` or `<state_dir>/state.json`; the coordinator is their only writer.
 
 ## Specifics
 
@@ -56,7 +56,7 @@ Resolve `<package_root>` with the `package_root` returned beside these instructi
 ## Sources
 
 - AI intent mapping: paper-search → research.literature-search (its search and its source switches) and research.paper-reading (its `fetch`).
-- Source: open-paper-skills (pengqianhan/open-paper-skills@9d1beb71, head) — `skills/paper-search/SKILL.md` and `scripts/paper_search.py`, packaged unchanged under `<package_root>/scripts/open-paper-skills/skills/paper-search/` (the skill file as `SKILL.source.md`). The script reimplements designs from alphaXiv OpenResearch (MIT) and google-deepmind science-skills (Apache-2.0), as its header states.
+- Source: open-paper-skills (pengqianhan/open-paper-skills@ece1b294, head) — `skills/paper-search/SKILL.md` and `scripts/paper_search.py`, packaged unchanged under `<package_root>/scripts/open-paper-skills/skills/paper-search/` (the skill file as `SKILL.source.md`). The script reimplements designs from alphaXiv OpenResearch (MIT) and google-deepmind science-skills (Apache-2.0), as its header states.
 - Not packaged: `scripts/test_paper_search.py`.
 - Changes for coexistence (ADR-0017):
   - The source's frontmatter triggers ("Use when ...") are not applied: they would trigger the original as a skill, and the coordinator classifies by meaning.
@@ -69,8 +69,8 @@ Resolve `<package_root>` with the `package_root` returned beside these instructi
   - `--config <project>/memory/paper-sources.json` (step 7) is the script's own instruction, not in the skill text: the source's repository always has the switch file, a user's project may not.
 - Runtime dependency: `uv` or Python 3.11+; optional `truststore`; optional user keys. The source gives `uv run` as the method.
 - Hooks: the selected files define none.
-- Harmonized by: prompts/harmonizer.md — its own role; `html-explanation` reads `literature_findings` when a search or a fetch was recorded before it. Since 2026-11-18 (owner decision) this capability and `html-explanation` are what the package takes from this source.
+- Harmonized by: prompts/harmonizer.md — its own role. Since 2026-12-01 (owner decision) `paper-search` is the sole capability kept from `open-paper-skills` in MPilot after HTML explainers moved exclusively to MXplain.
 - Relations:
-  - `html-explanation` and, since 2026-11-29, `interactive-explainer` (complementary, downstream): they read `literature_findings`.
-  - `concept-brief`, `design-doc`, `work-map` (none): background retrieval there follows the session rule on sources, so no read was added.
-  - Evidence: the `Source:` and `Harmonized by:` records of this section and of each neighbour named here, with the bodies' boundary lines; the study of 2026-11-29 read every pair of sources from those records and reopened source files only where Antigravity or a new link touched them.
+  - `concept-brief`, `design-doc`, `work-map` (beside): background scholarly retrieval there follows the session rule on sources; no direct read link.
+  - Finding: `open-paper-skills` works alone inside MPilot (HTML explainers are owned by sibling plugin MXplain).
+  - Evidence: the `Source:` and `Harmonized by:` records of this section and of each neighbour named here, with the bodies' boundary lines; updated 2026-12-01 after HTML explainers left MPilot.

@@ -30,12 +30,12 @@ The packaged original is the full version and wins where this body differs, exce
 
 ## Output handoff
 
-Return `drift_report` (the report path, the documents analyzed and, for each, the number of divergences or the no-drift result) as a JSON string. For a mapped step, submit it through the coordinator's `record` command with the step's `map_id` and `capability`. Do not edit `<state_dir>/map.md` or `<state_dir>/state.json`; the coordinator is their only writer.
+Return `drift_report` as JSON `{"report_path": "...", "documents": [{"name": "...", "divergences": 0, "no_drift": true}]}`. For a mapped step, submit it through the coordinator's `step` or `record` command with the step's `map_id` and `capability`; for a direct step, run the returned `record --direct` line. Do not edit `<state_dir>/map.md` or `<state_dir>/state.json`; the coordinator is their only writer.
 
 ## Specifics
 
 - On generated contracts the original's variant applies: verify every documented method, route, enum, table and invariant against the local source, and record both missing code coverage and documented things the code does not have.
-- engineering-review owns bugs, risks and tests in code; this report owns the gap between documents and code and proposes no fix.
+- Code reviews for bugs, risks, and tests stay outside this capability; this report owns only the gap between documents and code and proposes no fix.
 - Runtime dependencies: none.
 
 ## Checks
@@ -55,5 +55,4 @@ Return `drift_report` (the report path, the documents analyzed and, for each, th
 - `hooks: []`: the upstream ships no hook at this release.
 - Relations:
   - `codebase-contracts`, `design-doc` (same source, upstream): `reads`.
-  - `engineering-review` (beside): bugs and risks in code.
-  - Evidence: the `Source:` and `Harmonized by:` records of this section and of each neighbour named here, with the bodies' boundary lines; the study of 2026-11-29 read every pair of sources from those records and reopened source files only where Antigravity or a new link touched them.
+  - Evidence: the `Source:` and `Harmonized by:` records of this section and of each neighbour named here, with the bodies' boundary lines; updated 2026-12-01.

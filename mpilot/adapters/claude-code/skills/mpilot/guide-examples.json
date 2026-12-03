@@ -16,133 +16,52 @@
       "questions": []
     },
     {
-      "title": "Spiegare un repository",
-      "task": "Crea una spiegazione HTML interattiva di un meccanismo di questo repository, con figure navigabili e riferimenti al codice reale.",
+      "title": "Cercare e leggere un paper scientifico",
+      "task": "Trova i lavori recenti sulla compressione della KV cache nei transformer e leggi il testo completo del paper principale.",
       "stack_tokens": [],
       "status": "selected",
       "selections": [
         {
-          "capability": "interactive-explainer",
-          "intent": "explainer.codebase-walkthrough",
-          "reason": "Il risultato richiesto è una spiegazione interattiva basata sul codice, non una revisione o un refactoring."
-        }
-      ],
-      "reason": "Un'unica capability gestisce lettura, spiegazione, figure e verifica delle affermazioni nel proprio flusso. Non aggiunge una landing o uno strumento di animazione esterno.",
-      "questions": []
-    },
-    {
-      "title": "Trovare un paper e capirlo",
-      "task": "Trova il paper originale su un metodo e spiegamelo: voglio capirlo davvero.",
-      "stack_tokens": [],
-      "status": "selected",
-      "selections": [
-        {
+          "step_id": "paper-search#1",
           "capability": "paper-search",
           "intent": "research.literature-search",
-          "reason": "Prima serve trovare il paper e leggerne il testo dalle fonti che l'utente ha attivato."
+          "reason": "Prima cerca i lavori recenti attraverso le sole fonti scientifiche attivate dall'utente."
         },
         {
-          "capability": "html-explanation",
-          "intent": "explanation.html-page",
-          "reason": "La richiesta di capire il paper ha come risposta la pagina HTML di spiegazione, anche senza nominare l'HTML; legge il testo recuperato dalla ricerca."
+          "step_id": "paper-search#2",
+          "capability": "paper-search",
+          "intent": "research.paper-reading",
+          "reason": "Poi scarica e legge il testo completo del paper scelto secondo l'ordine di lettura configurato."
         }
       ],
-      "reason": "Due passi in ordine: la ricerca recupera il testo, la spiegazione lo usa. Nessun explainer interattivo con figure manovrabili è richiesto.",
+      "reason": "Due passi distinti della stessa capability: ricerca sulle fonti attive, poi lettura integrale.",
       "questions": []
     },
     {
-      "title": "Capire un concetto difficile",
-      "task": "Spiegami come funziona il consenso Raft, partendo dalle basi.",
+      "title": "Controllare TokenEconomizer sul repository",
+      "task": "Mostrami lo stato di TokenEconomizer e i tool proposti per il pruning in questo repository, senza applicare modifiche.",
       "stack_tokens": [],
       "status": "selected",
       "selections": [
         {
-          "capability": "html-explanation",
-          "intent": "explanation.html-page",
-          "reason": "Chi chiede di capire a fondo un concetto riceve la pagina HTML con contesto, intuizione, percorso guidato e quiz, anche se non ha nominato l'HTML."
-        }
-      ],
-      "reason": "Una sola capability. Non è una risposta breve in chat e non è l'explainer interattivo, che va chiesto come tale.",
-      "questions": []
-    },
-    {
-      "title": "Review delle modifiche",
-      "task": "Rivedi solo le modifiche non committate: controlla la logica e i chiamanti, segnala problemi concreti senza modificare file.",
-      "stack_tokens": [],
-      "status": "selected",
-      "selections": [
+          "step_id": "token-economy#1",
+          "capability": "token-economy",
+          "intent": "cost.economy-report",
+          "reason": "Mostra lo stato e i costi registrati senza mutare impostazioni."
+        },
         {
-          "capability": "engineering-review",
-          "intent": "engineering.change-review",
-          "reason": "La richiesta riguarda il diff e i percorsi collegati; non un audit globale o una revisione visiva."
+          "step_id": "token-economy#2",
+          "capability": "token-economy",
+          "intent": "cost.tool-pruning",
+          "reason": "Mostra la proposta di pruning in sola lettura."
         }
       ],
-      "reason": "La richiesta riguarda il diff e i percorsi collegati; non un audit globale o una revisione visiva.",
-      "questions": []
-    },
-    {
-      "title": "Audit del repository",
-      "task": "Controlla la correttezza di tutto il repository, anche dei file non modificati; consegna le evidenze senza applicare fix.",
-      "stack_tokens": [],
-      "status": "selected",
-      "selections": [
-        {
-          "capability": "engineering-review",
-          "intent": "engineering.codebase-audit",
-          "reason": "Lo stesso responsabile delle review legge ora tutto il repository: cambia il perimetro, non il proprietario dei risultati."
-        }
-      ],
-      "reason": "Lo stesso responsabile delle review legge ora tutto il repository: cambia il perimetro, non il proprietario dei risultati.",
-      "questions": []
-    },
-    {
-      "title": "Registro delle scorciatoie",
-      "task": "Elenca i commenti shortcut e ponytail con limiti e condizioni di upgrade. Non salvare un file.",
-      "stack_tokens": [],
-      "status": "selected",
-      "selections": [
-        {
-          "capability": "engineering-debt",
-          "intent": "engineering.shortcut-ledger",
-          "reason": "Serve un inventario delle rinunce dichiarate, con trigger mancanti segnalati; non un handoff o un audit generale."
-        }
-      ],
-      "reason": "Serve un inventario delle rinunce dichiarate, con trigger mancanti segnalati; non un handoff o un audit generale.",
-      "questions": []
-    },
-    {
-      "title": "Capire il metodo",
-      "task": "Spiegami come MPilot integra Ponytail e cosa significano lite, full e ultra, senza cambiare impostazioni.",
-      "stack_tokens": [],
-      "status": "selected",
-      "selections": [
-        {
-          "capability": "engineering-guidance",
-          "intent": "engineering.working-guidance",
-          "reason": "Spiegazione del metodo e delle preferenze di lavoro, senza inventare un selettore persistente del plugin originale."
-        }
-      ],
-      "reason": "Spiegazione del metodo e delle preferenze di lavoro, senza inventare un selettore persistente del plugin originale.",
-      "questions": []
-    },
-    {
-      "title": "Leggere il benchmark",
-      "task": "Spiegami il benchmark pubblicato di Ponytail, con campione e limiti; non stimare quanto risparmia questo repository.",
-      "stack_tokens": [],
-      "status": "selected",
-      "selections": [
-        {
-          "capability": "engineering-guidance",
-          "intent": "engineering.benchmark-evidence",
-          "reason": "Legge la fonte confezionata e distingue misure upstream da risultati di MPilot o costi reali delle sessioni."
-        }
-      ],
-      "reason": "Legge la fonte confezionata e distingue misure upstream da risultati di MPilot o costi reali delle sessioni.",
+      "reason": "Due passi di sola lettura; nessuna modifica o registrazione di hook senza richiesta esplicita.",
       "questions": []
     },
     {
       "title": "Solo stile della risposta",
-      "task": "Rispondi in modo più chiaro e con meno ripetizioni; non creare file o rivedere codice.",
+      "task": "Rispondi in modo più chiaro e con meno ripetizioni; non creare file o pianificare lavori.",
       "stack_tokens": [],
       "status": "no_match",
       "selections": [],
@@ -229,7 +148,7 @@
           ]
         }
       ],
-      "reason": "Un solo passo: il piano c'è, quindi impl-plan non serve come prerequisito; la review finale è la chiusura interna del flusso, non un engineering-review a sé.",
+      "reason": "Un solo passo: il piano c'è, quindi impl-plan non serve come prerequisito; la review finale è la chiusura interna del flusso.",
       "questions": []
     },
     {
@@ -271,6 +190,21 @@
         }
       ],
       "reason": "La catena in simbiosi: ogni passo consuma l'output registrato del precedente e ognuno ha i propri gate con l'utente.",
+      "questions": []
+    },
+    {
+      "title": "Coordinare una modifica ingegneristica con spec e ticket verticali",
+      "task": "Dobbiamo ridisegnare il flusso di fatturazione su più sessioni: concordiamo la destinazione, risolviamo le decisioni aperte e tagliamo ticket verticali.",
+      "stack_tokens": [],
+      "status": "selected",
+      "selections": [
+        {
+          "capability": "work-map",
+          "intent": "engineering.work-coordination",
+          "reason": "Il lavoro supera una sessione e ha decisioni aperte: serve il work map locale prima della spec e delle fette verticali."
+        }
+      ],
+      "reason": "Un solo passo coordinato da work-map, senza tracker remoti e senza forzare prerequisiti superflui.",
       "questions": []
     }
   ]

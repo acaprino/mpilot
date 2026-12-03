@@ -1,4 +1,4 @@
-MPilot v0.0.1 — Aggregated NOTICE
+MPilot v0.1.1 — Aggregated NOTICE
 
 The following upstream works are adapted and merged into MPilot:
 
@@ -65,19 +65,11 @@ amendment (see tools/ooxml-validate/README.md). They are used only by tests
 and development tooling and are not shipped in the application.
 
 
-- explain-this — MIT (see LICENSES/explain-this.txt)
-  Copyright (c) 2026 analyticalmonk
-  Modified and merged into MPilot.
-
 - open-paper-skills — MIT (see LICENSES/open-paper-skills.txt)
   Copyright (c) 2026 pengqianhan
   Modified and merged into MPilot.
 
 - tokeneconomizer — Apache-2.0 (see LICENSES/tokeneconomizer.txt)
-  Modified and merged into MPilot.
-
-- ponytail — MIT (see LICENSES/ponytail.txt)
-  Copyright (c) 2026 DietrichGebert
   Modified and merged into MPilot.
 
 - i-have-adhd — MIT (see LICENSES/i-have-adhd.txt)

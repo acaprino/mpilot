@@ -32,7 +32,7 @@ The packaged original is the full version and wins where this body differs, exce
 
 ## Output handoff
 
-Return `design_document` (the saved path, the predecessor used and the contradictions the user decided) as a JSON string. For a mapped step, submit it through the coordinator's `record` command with the step's `map_id` and `capability`. Do not edit `<state_dir>/map.md` or `<state_dir>/state.json`; the coordinator is their only writer.
+Return `design_document` as JSON `{"saved_path": "...", "predecessor_used": "...|null", "contradictions_decided": [], "sitemap_updated": false}`. For a mapped step, submit it through the coordinator's `step` or `record` command with the step's `map_id` and `capability`; for a direct step, run the returned `record --direct` line. Do not edit `<state_dir>/map.md` or `<state_dir>/state.json`; the coordinator is their only writer.
 
 ## Specifics
 

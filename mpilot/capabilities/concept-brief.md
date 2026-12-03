@@ -31,7 +31,7 @@ The packaged original is the full version and wins where this body differs, exce
 
 ## Output handoff
 
-Return `concepts_brief` (the path of the brief, the option the user chose at the handoff gate and, when published, the path under `docs/designs/`) as a JSON string. For a mapped step, submit it through the coordinator's `record` command with the step's `map_id` and `capability`. Do not edit `<state_dir>/map.md` or `<state_dir>/state.json`; the coordinator is their only writer.
+Return `concepts_brief` as JSON `{"brief_path": "...", "handoff_choice": "...", "published_path": null, "lenses_not_run": []}`. For a mapped step, submit it through the coordinator's `step` or `record` command with the step's `map_id` and `capability`; for a direct step, run the returned `record --direct` line. Do not edit `<state_dir>/map.md` or `<state_dir>/state.json`; the coordinator is their only writer.
 
 ## Specifics
 

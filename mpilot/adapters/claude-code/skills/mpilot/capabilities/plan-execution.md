@@ -6,7 +6,7 @@ after: []
 outputs: ["plan_execution_report"]
 checks: ["workspace_isolation_settled", "ledger_kept", "tdd_followed_with_evidence", "completion_contract_met", "final_review_fresh", "fixes_red_green", "rulings_and_minors_reported"]
 check_conditions: {"fixes_red_green": "The final review produced Critical or Important findings.", "final_review_fresh": "At least one task was completed: a run stopped before any task has no branch to review."}
-intents: [{"id":"plans.plan-execution","description":"Execute a written implementation plan task by task without pausing between tasks — inline in this session or with a fresh implementer subagent and reviewer per task — under test-driven development, with a progress ledger, a fresh whole-branch review at the end, one fix pass, and the integration choice presented to the user.","excludes":["Writing the plan: that is impl-plan.","A standalone code review of a branch or diff: that is engineering-review.","Reviewing a plan or design document with fresh reviewers: that is fresh-review.","Implementation work that follows no plan document, which work-map coordinates.","Debugging an issue outside a plan's execution."]}]
+intents: [{"id":"plans.plan-execution","description":"Execute a written implementation plan task by task without pausing (inline or with fresh implementer/reviewer subagents per task) under TDD with a progress ledger, final whole-branch review, one fix pass, and integration handoff.","excludes":["Writing the plan: that is impl-plan.","A standalone code review of a branch or diff outside plan execution.","Reviewing a plan or design document with fresh reviewers: that is fresh-review.","Implementation work that follows no plan document, which work-map coordinates.","Debugging an issue outside a plan's execution."]}]
 tools: [{"name":"file-access","purpose":"Read the plan, its spec and the packaged method texts; keep the ledger, briefs, reports and review packages in the plan's workspace.","required":true},{"name":"shell","purpose":"Run the packaged workspace and task scripts with bash, git, and the project's test commands; required by every step of the flow.","required":true},{"name":"subagent","purpose":"Dispatch fresh implementers and reviewers per task (subagent-driven), and the final whole-branch reviewer on the most capable model; inline execution runs without it and the final review falls back to a declared self-review.","required":false},{"name":"structured-question","purpose":"Present the integration options at the finish; plain chat is the fallback.","required":false}]
 hooks: []
 conflicts: []
@@ -34,11 +34,11 @@ The packaged originals are the full version: the original of the chosen method w
 
 ## Output handoff
 
-Return `plan_execution_report` (the plan path, method used, tasks completed with their commit ranges, every `Ruling:` line, deferred minors, the final review's verdict and fix results, and the integration choice) as a JSON string. For a mapped step, submit it through the coordinator's `record` command with the step's `map_id` and `capability`. Do not edit `<state_dir>/map.md` or `<state_dir>/state.json`; the coordinator is their only writer.
+Return `plan_execution_report` as JSON `{"plan_path": "...", "method": "subagent-driven|inline", "tasks_completed": [{"task": 1, "commits": "..."}], "rulings": [], "deferred_minors": [], "final_review": {"verdict": "...", "fixes_applied": 0}, "integration_choice": "..."}`. For a mapped step, submit it through the coordinator's `step` or `record` command with the step's `map_id` and `capability`; for a direct step, run the returned `record --direct` line. Do not edit `<state_dir>/map.md` or `<state_dir>/state.json`; the coordinator is their only writer.
 
 ## Specifics
 
-- engineering-review owns standalone review requests on code; the whole-branch review here is the flow's own closing gate, run with the packaged reviewer template. fresh-review owns reviewing the plan or design document as a document.
+- Standalone code review requests stay outside this capability; the whole-branch review here is the flow's own closing gate, run with the packaged reviewer template. `fresh-review` owns reviewing the plan or design document as a document.
 - The ledger and workspace are shared between the two methods — an execution can change method mid-flight and resume from the same ledger; the coordinator's map stays the record of the step itself.
 - Runtime dependencies, judged per task at runtime (ADR-0007): git, bash for the packaged scripts, the project's own test runner, and a host subagent tool for the subagent-driven method and the final fresh reviewer. The source prescribes no installation.
 
@@ -62,6 +62,5 @@ Return `plan_execution_report` (the plan path, method used, tasks completed with
 - `hooks: []`: the upstream ships one SessionStart hook that injects its skill-routing text; it is not adopted (same collision) and is recorded in delivery.json.
 - Relations:
   - `impl-plan` (dependent in one case, same source): `needs` without a plan document; `reads` otherwise.
-  - `engineering-review` (beside): the whole-branch review at the end is this flow's own.
-  - Ponytail session text (beside): its one small check for new logic and this flow's test-first rule both stand.
-  - Evidence: the `Source:` and `Harmonized by:` records of this section and of each neighbour named here, with the bodies' boundary lines; the study of 2026-11-29 read every pair of sources from those records and reopened source files only where Antigravity or a new link touched them.
+  - `work-map` (beside): coordinates plan-less or map-driven implementation; this executes an approved plan document.
+  - Evidence: the `Source:` and `Harmonized by:` records of this section and of each neighbour named here, with the bodies' boundary lines; updated 2026-12-01.

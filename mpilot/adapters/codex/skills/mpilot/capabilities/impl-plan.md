@@ -5,7 +5,7 @@ when: "—"
 after: []
 outputs: ["implementation_plan"]
 checks: ["plan_saved_with_header", "tasks_bite_sized_and_exact", "self_review_run", "execution_handoff_presented"]
-intents: [{"id":"plans.impl-plan-writing","description":"Turn an approved spec, design document or set of requirements into an executable implementation plan: bite-sized tasks with exact files, signatures, failing-test-first steps and commit points, written for an engineer who has not seen the codebase, self-reviewed against the spec and handed to the user with a choice of execution method.","excludes":["Writing the design document or RFC itself: that is design-doc.","Stress-testing an idea into a brief: that is concept-brief.","Executing the plan: that is plan-execution.","A spec synthesized inside an implementation route, which work-map owns without a standalone plan document.","Reviewing an existing plan or document with fresh reviewers."]}]
+intents: [{"id":"plans.impl-plan-writing","description":"Turn an approved spec, design document, or requirements into an executable implementation plan: bite-sized TDD tasks with exact files, signatures, commit points, self-review, and execution-method handoff.","excludes":["Writing the design document or RFC itself: that is design-doc.","Stress-testing an idea into a brief: that is concept-brief.","Executing the plan: that is plan-execution.","A spec synthesized inside an implementation route, which work-map owns without a standalone plan document.","Reviewing an existing plan or document with fresh reviewers."]}]
 tools: [{"name":"file-access","purpose":"Read the spec or design document the plan argues from and the code it touches; write the plan to docs/superpowers/plans/ or the user's preferred location.","required":true},{"name":"structured-question","purpose":"Present the execution-method choice at the handoff; plain chat is the fallback.","required":false}]
 hooks: []
 conflicts: []
@@ -31,7 +31,7 @@ The packaged original is the full version and wins where this body differs, exce
 
 ## Output handoff
 
-Return `implementation_plan` (the plan file path, the spec path it argues from, the number of tasks and the execution method chosen or `not chosen`) as a JSON string. For a mapped step, submit it through the coordinator's `record` command with the step's `map_id` and `capability`. Do not edit `<state_dir>/map.md` or `<state_dir>/state.json`; the coordinator is their only writer.
+Return `implementation_plan` as JSON `{"plan_path": "...", "spec_path": "...", "task_count": 0, "execution_method": "subagent-driven|inline|not chosen"}`. For a mapped step, submit it through the coordinator's `step` or `record` command with the step's `map_id` and `capability`; for a direct step, run the returned `record --direct` line. Do not edit `<state_dir>/map.md` or `<state_dir>/state.json`; the coordinator is their only writer.
 
 ## Specifics
 

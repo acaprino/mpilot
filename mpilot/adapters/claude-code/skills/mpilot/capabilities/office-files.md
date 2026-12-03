@@ -37,7 +37,7 @@ The full version is `<package_root>/scripts/genoffice/SKILL.source.md`. It wins 
 
 ## Output handoff
 
-Return `file_reading` (what was read: structure, ids, sizes) and `file_result` (paths written, batch status and warnings, or that the request was read-only and no file changed) as JSON strings. For a mapped step, submit them through the coordinator's `record` command with the step's `map_id` and `capability`. Do not edit `<state_dir>/map.md` or `<state_dir>/state.json`; the coordinator is their only writer.
+Return `file_reading` as JSON `{"source_path": "...", "structure_summary": "...", "truncated": false}` and `file_result` as JSON `{"read_only": false, "paths_written": ["..."], "batch_status": "ok|partial|none", "warnings": []}`. For a mapped step, submit them through the coordinator's `step` or `record` command with the step's `map_id` and `capability`; for a direct step, run the returned `record --direct` line. Do not edit `<state_dir>/map.md` or `<state_dir>/state.json`; the coordinator is their only writer.
 
 ## Specifics
 
