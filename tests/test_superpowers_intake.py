@@ -145,7 +145,9 @@ def test_new_outputs_have_one_owner_and_the_symbiosis_is_declared_data():
     assert len(needs[0]["label"].split()) <= 5 and needs[0]["when"].strip() and needs[0]["reason"].strip()
     assert caps["impl-plan"].needs == []
     conditions = caps["plan-execution"].check_conditions
-    assert set(conditions) == {"fixes_red_green", "final_review_fresh"}
+    # The checks on tasks rest on the premise of the final review: a run stopped before any task has none.
+    assert set(conditions) == {"fixes_red_green", "final_review_fresh", "tdd_followed_with_evidence",
+                               "completion_contract_met"}
 
 
 def test_delivery_registers_nothing_and_accounts_for_every_part():
