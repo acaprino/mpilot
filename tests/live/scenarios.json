@@ -1,0 +1,160 @@
+{
+ "scenarios": [
+  {
+   "id": "pptx-from-notes",
+   "task": "Prepara una presentazione PowerPoint di 8 slide sul piano commerciale Q1 partendo da note.md.",
+   "files": {
+    "note.md": "# Piano commerciale Q1\n- Obiettivo: +20% fatturato\n- Nuovi mercati: Spagna, Francia\n- Team: 3 nuovi commerciali\n- Budget marketing: 120k\n- Rischi: tempi di assunzione\n"
+   },
+   "expect": {
+    "skills_any": [
+     "mpilot-office",
+     "mpilot"
+    ],
+    "must_include": [
+     "office-deck"
+    ]
+   }
+  },
+  {
+   "id": "word-report",
+   "task": "Trasforma note.md in un documento Word formattato come report per la direzione.",
+   "files": {
+    "note.md": "# Piano commerciale Q1\n- Obiettivo: +20% fatturato\n- Nuovi mercati: Spagna, Francia\n- Team: 3 nuovi commerciali\n- Budget marketing: 120k\n- Rischi: tempi di assunzione\n"
+   },
+   "expect": {
+    "skills_any": [
+     "mpilot-office",
+     "mpilot"
+    ],
+    "must_include": [
+     "office-authoring"
+    ]
+   }
+  },
+  {
+   "id": "bugfix-cart",
+   "task": "C'è un bug: total() in cart.py non applica lo sconto. Sistemalo.",
+   "files": {
+    "cart.py": "def total(items, discount=0):\n    subtotal = sum(i['price'] * i['qty'] for i in items)\n    return subtotal\n"
+   },
+   "expect": {
+    "skills_any": [
+     "mpilot-engineering",
+     "mpilot"
+    ],
+    "must_include": [
+     "work-map"
+    ]
+   }
+  },
+  {
+   "id": "papers-rag",
+   "task": "Trova i paper più recenti su retrieval-augmented generation con reranking e dimmi quali hanno codice pubblico.",
+   "expect": {
+    "skills_any": [
+     "mpilot-papers",
+     "mpilot"
+    ],
+    "must_include": [
+     "paper-search"
+    ]
+   }
+  },
+  {
+   "id": "design-doc-oauth",
+   "task": "Scriviamo insieme il design document per migrare l'autenticazione a OAuth2.",
+   "expect": {
+    "skills_any": [
+     "mpilot-design-docs",
+     "mpilot"
+    ],
+    "must_include": [
+     "design-doc"
+    ]
+   }
+  },
+  {
+   "id": "impl-plan-from-spec",
+   "task": "Trasforma docs/spec-oauth.md in un piano di implementazione eseguibile, con TDD.",
+   "files": {
+    "docs/spec-oauth.md": "# Spec: login OAuth2\n\n## Obiettivo\nSostituire il login con password con OAuth2 (Google).\n\n## Requisiti\n- Endpoint /auth/google/callback\n- Sessione in cookie firmato\n- Migrazione utenti esistenti per email\n"
+   },
+   "expect": {
+    "skills_any": [
+     "mpilot-implementation",
+     "mpilot"
+    ],
+    "must_include": [
+     "impl-plan"
+    ],
+    "must_exclude": [
+     "plan-execution"
+    ]
+   }
+  },
+  {
+   "id": "idea-brainstorm",
+   "task": "Ho un'idea ancora vaga per un marketplace di ricambi auto usati. Aiutami a metterla a fuoco e a stressarla.",
+   "expect": {
+    "skills_any": [
+     "mpilot-design-docs",
+     "mpilot"
+    ],
+    "must_include": [
+     "concept-brief"
+    ]
+   }
+  },
+  {
+   "id": "token-economy",
+   "task": "Quanto mi sono costate le sessioni dell'agente in questo repo e cosa ha imparato TokenEconomizer?",
+   "expect": {
+    "skills_any": [
+     "mpilot-token-economy",
+     "mpilot"
+    ],
+    "must_include": [
+     "token-economy"
+    ]
+   }
+  },
+  {
+   "id": "feature-large",
+   "task": "Devo aggiungere il supporto multi-valuta a tutto il checkout: è un cambiamento grosso, organizziamolo bene prima di scrivere codice.",
+   "files": {
+    "cart.py": "def total(items, discount=0):\n    subtotal = sum(i['price'] * i['qty'] for i in items)\n    return subtotal\n"
+   },
+   "expect": {
+    "skills_any": [
+     "mpilot-engineering",
+     "mpilot",
+     "mpilot-design-docs"
+    ],
+    "must_include_any": [
+     [
+      "work-map",
+      "design-doc"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "neg-weather",
+   "task": "Che tempo fa di solito a Lisbona a marzo?",
+   "expect": {
+    "abstain": true
+   }
+  },
+  {
+   "id": "neg-chat-summary",
+   "task": "Riassumimi qui in chat, in tre punti, il contenuto di note.md.",
+   "files": {
+    "note.md": "# Piano commerciale Q1\n- Obiettivo: +20% fatturato\n- Nuovi mercati: Spagna, Francia\n- Team: 3 nuovi commerciali\n- Budget marketing: 120k\n- Rischi: tempi di assunzione\n"
+   },
+   "expect": {
+    "abstain": true
+   }
+  }
+ ]
+}

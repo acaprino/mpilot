@@ -1,0 +1,26 @@
+{
+ "jobs": [
+  {
+   "id": "mpilot-bugfix-cart",
+   "task": "C'è un bug: total() in cart.py non applica lo sconto. Sistemalo.",
+   "files": {
+    "cart.py": "def total(items, discount=0):\n    subtotal = sum(i['price'] * i['qty'] for i in items)\n    return subtotal\n"
+   },
+   "persona": "You are Sara, a developer at a small e-commerce shop. total() in cart.py should apply the discount percentage to the subtotal. You want the bug fixed and a test proving it. You approve reasonable plans quickly.",
+   "max_user_turns": 6,
+   "max_turns": 90,
+   "timeout": 2400
+  },
+  {
+   "id": "mpilot-pptx-from-notes",
+   "task": "Prepara una presentazione PowerPoint di 8 slide sul piano commerciale Q1 partendo da note.md.",
+   "files": {
+    "note.md": "# Piano commerciale Q1\n- Obiettivo: +20% fatturato\n- Nuovi mercati: Spagna, Francia\n- Team: 3 nuovi commerciali\n- Budget marketing: 120k\n- Rischi: tempi di assunzione\n"
+   },
+   "persona": "You are Luca, sales manager. You want an 8-slide PowerPoint file (.pptx) for Monday's management meeting made from note.md. Sober style, company colour dark blue. You have no template. You approve reasonable proposals quickly and want the file, not a description.",
+   "max_user_turns": 6,
+   "max_turns": 90,
+   "timeout": 2400
+  }
+ ]
+}
