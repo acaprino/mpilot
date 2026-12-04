@@ -11,7 +11,7 @@
       "name": "mpilot",
       "source": "./mpilot/adapters/claude-code",
       "description": "MPilot \u2014 unified multi-host coordinator plugin",
-      "version": "0.1.1"
+      "version": "0.1.4"
     }
   ]
 }

@@ -3,7 +3,7 @@
     "slug": "mpilot",
     "name": "MPilot",
     "command": "mpilot",
-    "version": "0.1.1",
+    "version": "0.1.4",
     "language": "it",
     "description": "Use when creating, editing, or converting Office (Word, Excel, PowerPoint) and PDF files; coordinating engineering work maps, specs, and sliced builds; drafting concept briefs, design documents, fresh reviews, contract READMEs, or design drift reports; writing or executing TDD implementation plans; searching scholarly papers; or steering TokenEconomizer.",
     "replaces": [
