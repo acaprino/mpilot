@@ -110,7 +110,7 @@ def test_manifest_declares_a_mode_for_every_source():
     sources = json.loads((PACKAGE / "sources.json").read_text(encoding="utf-8"))["sources"]
     modes = {src["id"]: (src.get("pin"), src.get("release")) for src in sources}
     assert modes == {
-        "open-paper-skills": ("head", None),
+        "open-paper-skills": ("static", None),
         "tokeneconomizer": ("release", "v0.1.0"),
         "wayfinder": ("release", "v1.3.2"),
         "genoffice": ("release", "v0.12.852"),

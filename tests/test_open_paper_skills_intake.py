@@ -55,7 +55,7 @@ def catalog():
 def test_manifest_pins_head_and_selects_only_paper_search():
     manifest, src = source()
     assert src["repo_url"] == "https://github.com/pengqianhan/open-paper-skills"
-    assert src["commit"] == COMMIT and src["pin"] == "head" and "release" not in src
+    assert src["commit"] == COMMIT and src["pin"] == "static" and "release" not in src
     assert src["license"] == "MIT" and src["copyright"] == "Copyright (c) 2026 pengqianhan"
     assert sorted(src["selected_paths"]) == ["skills/paper-search/SKILL.md",
                                              "skills/paper-search/scripts/paper_search.py"]
@@ -78,7 +78,7 @@ def test_kept_capabilities_match_the_router_and_the_removed_ones_are_gone():
         assert all(intent["excludes"] for intent in cap.intents)
         assert cap.when == "—" and cap.after == [] and cap.needs == [] and cap.hooks == []
         assert cap.resumable is False
-        assert f"open-paper-skills (pengqianhan/open-paper-skills@{COMMIT[:8]}, head)" in cap.body
+        assert f"open-paper-skills (pengqianhan/open-paper-skills@{COMMIT[:8]}, static since 2026-12-04, head before)" in cap.body
         assert "## Output handoff" in cap.body and "<state_dir>/map.md" in cap.body
         assert HELPERS in cap.body
         for check in cap.checks:
