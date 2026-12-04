@@ -125,8 +125,9 @@ def test_fresh_review_scopes_checks_to_each_intent_and_conditions_the_optional_o
     assert "convergence_rule_applied" in scope["docs.review-loop"]
     # Resolving findings spawns no reviewer, so it answers no reviewer check.
     assert not {"reviewers_fresh_context", "failed_reviewers_not_counted"} & set(scope["docs.finding-resolution"])
+    # A reviewer that failed is a case of some reviews only: the check on it declares that case.
     assert set(cap.check_conditions) == {"findings_categorized_with_evidence", "edits_only_approved",
-                                         "reaudit_cap_respected"}
+                                         "reaudit_cap_respected", "failed_reviewers_not_counted"}
     assert set(catalog()["design-doc"].check_conditions) == {"brief_reconciled"}
 
 
