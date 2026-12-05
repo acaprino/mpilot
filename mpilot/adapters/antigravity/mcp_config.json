@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "mpilot-coordinator": {
+      "command": "python",
+      "args": [
+        "${PLUGIN_ROOT}/skills/mpilot/muro.py",
+        "coordinator-server"
+      ],
+      "env": {}
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "mpilot",
+  "owner": {
+    "name": "Muro contributors"
+  },
+  "metadata": {
+    "description": "MPilot, installed from this folder"
+  },
+  "plugins": [
+    {
+      "name": "mpilot",
+      "source": "./mpilot/adapters/claude-code",
+      "description": "MPilot \u2014 unified multi-host coordinator plugin",
+      "version": "0.0.1"
+    }
+  ]
+}

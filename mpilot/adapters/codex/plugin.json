@@ -1,0 +1,6 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "mpilot",
+  "version": "0.0.1",
+  "description": "MPilot \u2014 unified multi-host coordinator plugin"
+}
