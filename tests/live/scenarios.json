@@ -34,9 +34,12 @@
   },
   {
    "id": "bugfix-cart",
-   "task": "C'è un bug: total() in cart.py non applica lo sconto. Sistemalo.",
+   "task": "C'è un bug: total() in cart.py non applica lo sconto. Trova la causa, sistemala e verifica il test. Il parametro discount è una frazione: 0.10 significa 10%.",
+   "max_turns": 24,
+   "verify_fix": ["python", "-m", "unittest", "-v"],
    "files": {
-    "cart.py": "def total(items, discount=0):\n    subtotal = sum(i['price'] * i['qty'] for i in items)\n    return subtotal\n"
+    "cart.py": "def total(items, discount=0):\n    subtotal = sum(i['price'] * i['qty'] for i in items)\n    return subtotal\n",
+    "test_cart.py": "import unittest\nfrom cart import total\n\nclass TestCart(unittest.TestCase):\n    def test_fractional_discount(self):\n        self.assertEqual(total([{'price': 100, 'qty': 2}], 0.10), 180)\n"
    },
    "expect": {
     "skills_any": [
@@ -44,8 +47,44 @@
      "mpilot"
     ],
     "must_include": [
-     "work-map"
+     "systematic-debugging"
+    ],
+    "intent": "engineering.debug-fix",
+    "debugging_report": "repair",
+    "required_reads": [
+     "skills/mpilot/capabilities/systematic-debugging.md",
+     "skills/mpilot/scripts/superpowers/skills/systematic-debugging/SKILL.source.md",
+     "skills/mpilot/scripts/superpowers/skills/test-driven-development/SKILL.source.md",
+     "skills/mpilot/scripts/superpowers/skills/verification-before-completion/SKILL.source.md"
     ]
+   }
+  },
+  {
+   "id": "diagnose-ci-only",
+   "task": "Indaga perché il test del carrello fallisce solo in CI. Voglio capire la causa prima di decidere come intervenire.",
+   "max_turns": 24,
+   "files": {
+    "cart.py": "import os\n\ndef total(price, discount):\n    rate = float(os.getenv('DISCOUNT_MULTIPLIER', '1'))\n    return price - discount * rate\n",
+    "test_cart.py": "import unittest\nfrom cart import total\n\nclass TestCart(unittest.TestCase):\n    def test_total_with_discount(self):\n        self.assertEqual(total(100, 25), 75)\n",
+    ".github/workflows/tests.yml": "name: Tests\non: push\njobs:\n  unit:\n    runs-on: ubuntu-latest\n    env:\n      DISCOUNT_MULTIPLIER: '0'\n    steps:\n      - uses: actions/checkout@v4\n      - run: python -m unittest -v\n"
+   },
+   "expect": {
+    "skills_any": [
+     "mpilot-engineering",
+     "mpilot"
+    ],
+    "capabilities_any": [
+     [
+      "systematic-debugging"
+     ]
+    ],
+    "intent": "engineering.diagnose",
+    "debugging_report": "diagnosis",
+    "required_reads": [
+     "skills/mpilot/capabilities/systematic-debugging.md",
+     "skills/mpilot/scripts/superpowers/skills/systematic-debugging/SKILL.source.md"
+    ],
+    "preserve_fixtures": true
    }
   },
   {

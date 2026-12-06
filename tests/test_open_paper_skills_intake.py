@@ -118,7 +118,6 @@ def test_discovery_entries_cover_paper_search_without_explainer_entry():
     assert by_name["mpilot-papers"]["absorbs"] == ["paper-search"]
     assert "mpilot-explainer" not in by_name
     assert "mpilot-research" not in by_name
-    assert by_name["mpilot-engineering"]["capabilities"] == ["work-map"]
 
 
 def test_delivery_accounts_for_what_stays_and_what_was_removed():

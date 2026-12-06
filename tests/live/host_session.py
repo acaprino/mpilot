@@ -1,8 +1,8 @@
 """Live sessions: what a real host does with this plugin, one request at a time.
 
 Each scenario of `scenarios.json` is one request, sent to a real headless Claude Code session that has this
-repository's plugin loaded (and nothing else of the user's). The session is stopped as soon as the host has
-submitted its plan. Nothing is decided here: the host's model decides, this file records what it did and
+repository's plugin loaded. Unless a scenario requires method reads, the session stops at the plan decision.
+Nothing is decided here: the host's model decides, this file records what it did and
 compares it with what the scenario expects:
 
 - the skills the host opened (the first jump),
@@ -23,6 +23,10 @@ A scenario: {"id", "task", "files"?: {path: text}, "max_turns"?, "timeout"?, "ex
 `skills_any` (one of these skills is opened), `must_include` / `must_exclude` (capabilities of the route),
 `must_include_any` (groups, one capability of each), `capabilities_any` (whole routes, any one accepted, with
 `status`), or `abstain` (no skill is opened; `no_match_ok` accepts a skill that then answers no match).
+Scenarios with `required_reads` (paths relative to the loaded adapter) run to completion. The native
+path can satisfy them by reading the expected capability and method files without submitting a plan.
+When the host submits a plan, `intent` can pin its selection. `preserve_fixtures` checks the supplied files.
+Debugging scenarios can require a recorded `debugging_report` and an independent failing-then-passing `verify_fix` command.
 """
 from __future__ import annotations
 
@@ -127,6 +131,7 @@ class Trace:
     def __init__(self, default_plugin: str, stop_after: str | None):
         self.default_plugin, self.stop_after = default_plugin, stop_after
         self.events, self.skills, self.calls, self.tools, self.texts, self.denials = [], [], [], [], [], []
+        self.read_files: list[str] = []
         self.pending: dict[str, dict] = {}
         self.plan_result = None
         self.stopped = None
@@ -153,7 +158,7 @@ class Trace:
                         self.events.append({"coordinator": {k: v for k, v in call.items() if k in ("via", "plugin", "action", "focus", "brief", "confirm", "capability", "decides")}})
                     else:
                         self.tools.append(name)
-                        self.pending[part["id"]] = {"tool": name}
+                        self.pending[part["id"]] = {"tool": name, "read_path": tool_input.get("file_path") if name == "Read" else None}
                         self.events.append({"tool": name, "input": json.dumps(tool_input, ensure_ascii=False)[:300]})
         elif kind == "user" and isinstance(event["message"]["content"], list):
             for part in event["message"]["content"]:
@@ -186,6 +191,8 @@ class Trace:
                         self.events.append({"skill_error": body[:300]})
                 elif part.get("is_error"):
                     self.events.append({"tool_error": origin.get("tool"), "head": body[:300]})
+                elif origin.get("read_path"):
+                    self.read_files.append(origin["read_path"])
         elif kind == "system" and event.get("subtype") == "permission_denied":
             self.denials.append(event.get("tool_name"))
         elif kind == "result":
@@ -245,12 +252,17 @@ def run_scenario(scenario: dict, out: Path, model: str | None, plugin_dirs: list
     project = run_dir / "project"
     write_files(project, scenario.get("files", {}))
     command = host_command(scenario["task"], plugin_dirs, scenario.get("max_turns", 12), model)
+    command += ["--setting-sources", "project"]
     env = {**os.environ, "MURO_STATE_HOME": str(run_dir / "state"), "PYTHONDONTWRITEBYTECODE": "1"}
-    trace = Trace(SLUG, "plan")
+    expect = scenario.get("expect", {})
+    verify_fix = scenario.get("verify_fix")
+    if verify_fix:
+        before = subprocess.run(verify_fix, cwd=project, env=env, capture_output=True, timeout=30)
+    trace = Trace(SLUG, None if expect.get("required_reads") else "plan")
     started = time.time()
     with open(run_dir / "stream.jsonl", "w", encoding="utf-8") as log, open(run_dir / "stderr.txt", "w") as errors, \
             subprocess.Popen(command, cwd=project, env=env, stdout=subprocess.PIPE, stdin=subprocess.DEVNULL, stderr=errors,
-                             text=True, start_new_session=True) as proc:
+                             encoding="utf-8", start_new_session=True) as proc:
         deadline = started + scenario.get("timeout", 900)
         for line in proc.stdout:
             log.write(line)
@@ -265,14 +277,39 @@ def run_scenario(scenario: dict, out: Path, model: str | None, plugin_dirs: list
                 break
         if trace.stopped:
             try:
-                os.killpg(proc.pid, signal.SIGTERM)
+                if os.name == "nt":
+                    proc.terminate()
+                else:
+                    os.killpg(proc.pid, signal.SIGTERM)
             except ProcessLookupError:
                 pass
         try:
             proc.wait(timeout=30)
         except subprocess.TimeoutExpired:
-            os.killpg(proc.pid, signal.SIGKILL)
+            if os.name == "nt":
+                proc.kill()
+            else:
+                os.killpg(proc.pid, signal.SIGKILL)
     summary = summarize(trace, scenario, SLUG, model, run_dir, round(time.time() - started, 1))
+    adapter = plugin_dirs[0].resolve()
+    reads = [Path(name).resolve() for name in trace.read_files if Path(name).is_absolute()]
+    summary["adapter_reads"] = [path.relative_to(adapter).as_posix() for path in reads if path.is_relative_to(adapter)]
+    if expect.get("preserve_fixtures"):
+        summary["changed_fixtures"] = [
+            name for name, body in scenario.get("files", {}).items()
+            if not (project / name).is_file() or (project / name).read_text(encoding="utf-8") != body
+        ]
+    if expect.get("debugging_report"):
+        summary["debugging_report"] = None
+        for path in (run_dir / "state").glob(f"projects/*/{SLUG}/context-outputs.json"):
+            outputs = json.loads(path.read_text(encoding="utf-8"))
+            if "debugging_report" in outputs:
+                summary["debugging_report"] = json.loads(outputs["debugging_report"])
+    if verify_fix:
+        after = subprocess.run(verify_fix, cwd=project, env=env, capture_output=True, timeout=30)
+        summary["verification_exit_codes"] = [before.returncode, after.returncode]
+        (run_dir / "verify-before.txt").write_bytes(before.stdout + before.stderr)
+        (run_dir / "verify-after.txt").write_bytes(after.stdout + after.stderr)
     (run_dir / "events.json").write_text(json.dumps(trace.events, ensure_ascii=False, indent=1), encoding="utf-8")
     (run_dir / "summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=1), encoding="utf-8")
     return summary
@@ -297,15 +334,42 @@ def verdict(summary: dict) -> tuple[str, list[str]]:
         notes.append("zero-load: no skill invoked")
     elif "skills_any" in expect and not set(skills) & set(expect["skills_any"]):
         notes.append(f"wrong skill: {skills} (expected one of {expect['skills_any']})")
+    required_reads = expect.get("required_reads", [])
+    missing_reads = [
+        path for path in required_reads
+        if path not in summary.get("adapter_reads", [])
+        and not ("/capabilities/" in path and Path(path).stem in capabilities)
+    ]
+    native = bool(required_reads and not missing_reads and summary["decision_status"] is None)
+    if required_reads and (summary.get("final") or {}).get("subtype") != "success":
+        notes.append("session did not complete successfully")
+    if missing_reads:
+        notes.append(f"did not open {missing_reads}")
+    if summary.get("changed_fixtures"):
+        notes.append(f"changed supplied files {summary['changed_fixtures']}")
+    expected_report = expect.get("debugging_report")
+    if expected_report:
+        report = summary.get("debugging_report") or {}
+        if not (report.get("reproduction") and report.get("evidence") and report.get("cause")):
+            notes.append("no recorded reproduction, evidence and cause")
+        if (report.get("repair") is not None) != (expected_report == "repair"):
+            notes.append("recorded report does not match the requested repair scope")
+    if "verification_exit_codes" in summary and summary["verification_exit_codes"] != [1, 0]:
+        notes.append(f"expected a failing then passing test, got {summary['verification_exit_codes']}")
+    if native:
+        capabilities = [Path(path).stem for path in required_reads if "/capabilities/" in path]
+    elif expect.get("intent") and [s["intent"] for s in summary["selections"]] != [expect["intent"]]:
+        notes.append(f"expected only intent {expect['intent']}")
     options = expect.get("capabilities_any")
     if options is not None:
-        if expect.get("status", "selected") != (summary["decision_status"] or "none"):
+        status = "selected" if native else (summary["decision_status"] or "none")
+        if expect.get("status", "selected") != status:
             notes.append(f"status {summary['decision_status']} (expected {expect.get('status', 'selected')})")
         elif options and not any(capabilities == option for option in options):
             missing = [sorted(set(option) - set(capabilities)) for option in options]
             extra = [sorted(set(capabilities) - set(option)) for option in options]
             notes.append(f"route {capabilities}; nearest expected missing {min(missing, key=len)} extra {min(extra, key=len)}")
-    if skills and summary["decision_status"] is None:
+    if skills and summary["decision_status"] is None and not native:
         notes.append("coordinator bypass: skill loaded, " + ("catalog read, " if summary["coordinator_actions"] else "no coordinator call, ")
                      + "no classification submitted")
     for group in expect.get("must_include_any", []):

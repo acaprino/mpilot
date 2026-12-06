@@ -165,6 +165,31 @@ def test_coordinate_tool_is_what_the_skills_describe(start, host):
     assert {"project", "task", "payload", "map_id", "capability", "focus", "stack", "confirm"} <= set(schema["properties"])
 
 
+@pytest.mark.parametrize("host", ["claude-code", "codex"])
+@pytest.mark.parametrize(("task", "intent", "fix_requested"), [
+    ("Indaga perché questo test fallisce solo in CI.", "engineering.diagnose", False),
+    ("Trova la causa del test che fallisce solo in CI e risolvi il problema.",
+     "engineering.debug-fix", True),
+])
+def test_engineering_exposes_debugging_with_checks_for_the_requested_outcome(start, host, task, intent, fix_requested):
+    session = start(host)
+    request = session.coordinate(action="plan", task=task, focus=["mpilot-engineering"])
+    debugging = next(item for item in request["catalog"] if item.get("id") == "systematic-debugging")
+    assert intent in {item["id"] for item in debugging["intents"]}
+
+    case = {"expect": {"capabilities": ["systematic-debugging"], "selections": [
+        {"capability": "systematic-debugging", "intent": intent},
+    ]}}
+    result = session.coordinate(action="plan", task=task, payload=decide(request, case), confirm=True)
+
+    assert (result["mode"], result["capability"], result["intent"]) == ("direct", "systematic-debugging", intent)
+    assert result["required_outputs"] == ["debugging_report"]
+    assert "diagnosis_evidenced" in result["checks"]
+    assert ("fix_verified" in result["checks"]) is fix_requested
+    package = result["package_root"]
+    assert (session.project / package / "scripts/superpowers/skills/systematic-debugging/SKILL.source.md").is_file()
+
+
 def test_map_is_not_completed_while_a_check_has_no_result(start):
     host = start("claude-code")
     step = plan(host, LONGEST)
