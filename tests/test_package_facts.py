@@ -191,10 +191,10 @@ def test_the_eval_gold_is_valid_with_at_least_ten_cases_and_a_no_match():
     assert any(c["expect"]["status"] == "no_match" for c in cases["cases"])
 
 
-def test_the_router_holds_13_rows_and_parses_under_the_text_cap():
+def test_the_router_holds_all_capabilities_and_parses_under_the_text_cap():
     text = (MPILOT / "ROUTER.md").read_text(encoding="utf-8")
     rows = [line for line in text.splitlines() if line.startswith("| ") and not line.startswith("| id ")]
-    assert len(rows) == 13 == len(parse_router(MPILOT / "ROUTER.md"))
+    assert len(rows) == len(CAPS) == len(parse_router(MPILOT / "ROUTER.md"))
 
 
 def test_no_capability_body_hardcodes_the_dot_muro_state_folder():
@@ -243,7 +243,7 @@ def test_the_focused_plan_of_the_whole_catalog_fits_inline_on_the_host(tmp_path)
     assert "classification_path" not in data
     assert not Path(data["state_dir"]).resolve().is_relative_to(consumer.resolve())
     entries = {e["id"]: e for e in json.loads(full)["catalog"]}
-    assert len(entries) == 13
+    assert set(entries) == set(CAPS)
     authored = json.loads((MPILOT / "entries.json").read_text(encoding="utf-8"))["entries"]
     groups = [e for e in data["catalog"] if "id" not in e]
     assert len(groups) == len(authored) - 1

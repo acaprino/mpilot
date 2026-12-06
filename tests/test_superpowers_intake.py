@@ -154,9 +154,10 @@ def test_delivery_registers_nothing_and_accounts_for_every_part():
     document = read_json("delivery.json")
     mine = [item for item in document["decisions"] if item["source"] == SOURCE]
     assert {item["form"] for item in mine} == {"capability", "dropped"}
-    assert {target for item in mine for target in item["targets"]} == set(PROCEDURES)
+    targets = {*PROCEDURES, "systematic-debugging"}
+    assert {target for item in mine for target in item["targets"]} == targets
     # Checked against its own capabilities: the catalog also holds another source's active hook.
-    assert validate_delivery({"decisions": mine}, [catalog()[name] for name in PROCEDURES], {SOURCE}) == []
+    assert validate_delivery({"decisions": mine}, [catalog()[name] for name in targets], {SOURCE}) == []
     content = "\n".join(item["content"] for item in mine)
     for name in (*ABSORBED, *METHOD_TEXTS, "using-superpowers"):
         assert name in content, name

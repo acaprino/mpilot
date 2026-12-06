@@ -76,8 +76,8 @@ def test_everything_else_in_the_policy_is_marked_as_marionettes(originals, polic
     header = own[:2]
     assert header[0] == "# MPilot session policy" and "each in its own words" in header[1]
     assert all(MARK in line for line in own[2:]), own[2:]
-    # Header (2) + i-have-adhd scope line + neutral break-rule 1 line + scholarly heading/binding (2) + recap-adhd line.
-    assert len(own) == 7
+    # Header (2), ADHD scope and two boundaries, scholarly heading/binding (2), recap line.
+    assert len(own) == 8
 
 
 def test_an_explanation_request_defers_neutrally_to_any_active_explainer_skill(policy):
@@ -89,7 +89,15 @@ def test_an_explanation_request_defers_neutrally_to_any_active_explainer_skill(p
     assert carried[carried.index(marked[0]) - 1].startswith('1. User asks to "explain" or "walk me through." Explain fully.')
     reason = next(item["reason"] for item in read_json("delivery.json")["decisions"]
                   if item["source"] == "i-have-adhd" and item["form"] == "always-on")
-    assert "Two changes for coexistence" in reason
+    assert "Changes for coexistence" in reason
+
+
+def test_debug_spiral_defers_to_the_debugging_method_during_an_investigation(policy):
+    carried = lines(policy)
+    index = next(i for i, line in enumerate(carried) if line.startswith("3. Debug spiral."))
+    boundary = carried[index + 1]
+    assert MARK in boundary and "mpilot-engineering" in boundary
+    assert "stop conditions" in boundary
 
 
 def test_each_change_is_explained_as_coexistence_in_the_delivery_decisions(policy):
