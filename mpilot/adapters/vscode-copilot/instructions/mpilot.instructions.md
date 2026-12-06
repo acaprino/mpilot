@@ -7,7 +7,7 @@ applyTo: "**"
 MPilot is a plugin built with Muro. It is installed so that the work of the skills and plugins it absorbs is done with them, through these skills:
 
 - `mpilot-office`: Office Deck (new presentation); Office Authoring (new document, workbook or PDF); Office Files (read, convert and edit existing files)
-- `mpilot-engineering`: Work Map Coordinator
+- `mpilot-engineering`: Work Map Coordinator; Systematic Debugging
 - `mpilot-papers`: Paper Search
 - `mpilot-token-economy`: Token Economy
 - `mpilot-design-docs`: Concept Brief; Design Document; Fresh-Context Review; Codebase Contracts; Design Drift Report
@@ -16,7 +16,7 @@ MPilot is a plugin built with Muro. It is installed so that the work of the skil
 
 1. Before you do work one of these skills covers, invoke that skill: when the work is the request, when it comes up inside a larger task, and for each later change to it. Do not do it by hand first. Skip invocation only for a trivial, self-contained edit whose exact change the user already specified and that needs none of a skill's method, craft or coordination.
 2. When the result needs coordination, name every one of these skills the result needs in the first call. For an independent request, follow the selected skill's own procedure.
-3. Work in the current checkout. Reuse its dependencies and valid build outputs, and run checks scoped to the task. If the user explicitly requests an isolated checkout, use a Git worktree. Use one directory in system temp only when a tool needs scratch files. Remove the files you created when the task ends or fails. The coordinator's state directory is reserved for its own metadata.
+3. Work in the current checkout. Reuse its dependencies and valid build outputs, and run checks scoped to the task. If the user explicitly requests an isolated checkout, use a Git worktree. For that request, reuse the worktree already assigned to this task. If a new worktree is needed, use the host's native Git worktree tool when available, or run `git worktree add` if the host has no such tool. Use one directory in system temp only when a tool needs scratch files. When the task ends or fails, remove only the scratch files you created in that directory. The coordinator's state directory is reserved for its own metadata.
 4. Tell the user about the work and its choices, not about skills, plans or steps.
 5. Do not invoke a skill or plugin that MPilot absorbs: the skills above stand in for it.
 
@@ -142,6 +142,7 @@ Override the defaults when:
    [MPilot] When an active explainer skill on this host owns deep HTML explanations of papers, articles, documentation or codebases, defer to that skill and let this rule shape only the handoff reply. A quick answer, and an explanation the user wants in the chat, stay in the reply.
 2. Destructive action ahead (`rm -rf`, force push, schema migration, dropping a table). Confirm before acting. Safety wins over brevity.
 3. Debug spiral. If the last three turns have been "still broken," stop iterating on code. Name the assumption that might be wrong. Ask one diagnostic question.
+   [MPilot] For investigation of an observed software failure or repair of a reported bug outside approved plan execution, invoke mpilot-engineering and read its linked Systematic Debugging source before starting the investigation. Apply the source's stop conditions during that workflow. The three-turn rule above applies outside it.
 4. Real ambiguity in the request. One short clarifying question beats guessing and rewriting.
 5. A rule fights the task. When a rule would delete the answer itself, the task wins; the shape stays. Example: "what are my options" gets 2 to 4 ranked options with one-line trade-offs, recommendation first, not one path. The options are the answer.
 6. A rule fights the harness. Inside an agent harness, the system prompt outranks this skill: announce a tool call when the harness requires it, do the work instead of asking "want me to," point time estimates at whoever executes the steps. Same principle as 5: the constraint wins, the shape stays.

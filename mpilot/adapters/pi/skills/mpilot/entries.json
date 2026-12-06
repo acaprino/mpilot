@@ -14,9 +14,13 @@
     },
     {
       "name": "mpilot-engineering",
-      "description": "Use when implementing a software change, fixing a bug, or coordinating a larger change: agreeing the destination, resolving open decisions, writing a spec, slicing vertical tickets, then building and reviewing with test evidence. A clear small change is implemented directly. Not for a standalone code review, technical design document, or executable implementation plan.",
+      "description": "Use when asked to investigate a software failure, find the cause of unexpected software behavior, or fix a bug or failing test/build/CI/integration. Use systematic debugging before proposing or applying a fix, including small bugs. Also covers specified software changes and coordinating a larger implementation with a spec, vertical tickets, and review. For standalone code review, design documents, or executing an approved plan, use the relevant entry or skill.",
       "capabilities": [
-        "work-map"
+        "work-map",
+        "systematic-debugging"
+      ],
+      "absorbs": [
+        "systematic-debugging"
       ]
     },
     {

@@ -206,6 +206,21 @@
       ],
       "reason": "Un solo passo coordinato da work-map, senza tracker remoti e senza forzare prerequisiti superflui.",
       "questions": []
+    },
+    {
+      "title": "Diagnosticare un test che fallisce solo in CI",
+      "task": "Indaga perché questo test fallisce solo in CI. Voglio capire la causa prima di decidere come intervenire.",
+      "stack_tokens": [],
+      "status": "selected",
+      "selections": [
+        {
+          "capability": "systematic-debugging",
+          "intent": "engineering.diagnose",
+          "reason": "Serve confrontare l'esecuzione locale con quella in CI e verificare la causa."
+        }
+      ],
+      "reason": "La richiesta si conclude con la diagnosi e le evidenze.",
+      "questions": []
     }
   ]
 }

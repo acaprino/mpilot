@@ -4,10 +4,11 @@ role: coordinator
 tools: [{"name":"file-access","purpose":"Read the repository, its glossary and ADRs, implement authorized source and test changes, and write local spec and ticket files.","required":true},{"name":"shell","purpose":"Run the project's tests and checks for each built slice.","required":false},{"name":"subagent","purpose":"Run fresh-context research and environment investigation, and independent Standards/Spec implementation reviewers when the host supports them.","required":false}]
 hooks: []
 conflicts: []
-intents: [{"id":"engineering.work-coordination","description":"Implement clear software changes directly; otherwise agree scope, resolve decisions, write a spec and build reviewed vertical slices with evidence.","excludes":["Not a fallback for unknown, ambiguous or non-engineering requests.","Do not add planning ceremony to a task that fits one direct step.","Designing a page, a design tool's file (Figma, FigCraft), motion, Office files, or HTML explainers is outside engineering coordination."]}]
+intents: [{"id":"engineering.work-coordination","description":"Implement specified software changes directly; otherwise agree scope, resolve decisions, write a spec and build reviewed vertical slices with evidence.","excludes":["Investigating a concrete software failure or isolating and fixing its cause belongs to systematic-debugging; use this capability for distinct engineering work if the user asks for it.","Not a fallback for unknown, ambiguous or non-engineering requests.","Do not add planning ceremony to a task that fits one direct step.","Designing a page, a design tool's file (Figma, FigCraft), motion, Office files, or HTML explainers is outside engineering coordination."]}]
 when: "—"
 after: []
 outputs: ["task_map", "spec", "step_sequence"]
+reads: ["debugging_report"]
 checks: ["route_sized_by_sessions", "destination_scope_agreed", "decisions_resolved_by_owner", "spec_template_complete", "slices_vertical_gated", "slice_evidence_recorded"]
 check_conditions: {"destination_scope_agreed": "The route charts a decision map. A direct change or a spec-only route creates no decision items.", "decisions_resolved_by_owner": "The route charts or resolves decision items, rather than implementing an already clear change directly.", "spec_template_complete": "A spec is written in this step; not for a direct change whose route needs no spec.", "slices_vertical_gated": "The step breaks implementation into tickets; not for direct implementation with no ticket breakdown.", "slice_evidence_recorded": "The step implements a direct change or builds a ticket; not for a planning-only step that writes no implementation."}
 ---
@@ -20,6 +21,8 @@ Coordinates an engineering change with the wayfinder method: agree the destinati
 The packaged originals are the full version: where this body differs, the original wins, except for the changes listed in the Sources section. Open only the section a step names, when the task reaches it.
 
 ## Behavior
+
+If a recorded `debugging_report` applies to the change, use its reproduction, evidence and open questions to scope the work and choose test seams. A standalone investigation uses the debugging capability, including when a similar change would be small.
 
 1. **Size the route first.** A map needs both: the effort is larger than one agent session can hold, and the route to the destination is unclear. Judge by session count, not project size; legacy and half-built codebases qualify as much as greenfield.
    - A well-scoped change that can be settled in one sitting: no map. Reuse the user's authorization and build directly (step 6) with check evidence; ask how to proceed only if the requested action is still unresolved.
@@ -102,4 +105,5 @@ Return `task_map` as JSON `{"route": "direct|spec-only|map", "destination": "...
   - `impl-plan` (complementary across sources, downstream, wired 2026-11-29): it reads `spec`; order spec, then plan; this keeps the route that never produces a plan document.
   - `design-doc` (beside): separate owners of a design document and of this spec.
   - `plan-execution` (beside): executes an approved plan document; this coordinates plan-less or map-driven implementation.
+  - `systematic-debugging` (complementary, upstream): use its `debugging_report` when a distinct engineering change follows a diagnosis. A scoped investigation or a fix of the same undiagnosed defect uses that capability directly.
   - Evidence: the `Source:` and `Harmonized by:` records of this section and of each neighbour named here, with the bodies' boundary lines; updated 2026-12-01 after Ponytail moved to MCoder.

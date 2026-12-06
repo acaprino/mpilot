@@ -1,11 +1,11 @@
 ---
 name: mpilot
-description: Use when work spans multiple MPilot areas (creating, editing, or converting Office (Word, Excel, PowerPoint) and PDF files; coordinating engineering work maps, specs, and sliced builds; drafting concept briefs, design documents, fresh reviews, contract READMEs, or design drift reports; writing or executing TDD implementation plans; searching scholarly papers; or steering TokenEconomizer) or fits no single mpilot-* skill. MPilot multi-area coordinator; for one area invoke that mpilot-* skill instead. Never invoke a skill it absorbs; its entries name them.
+description: Use when work spans multiple MPilot areas (creating, editing, or converting Office (Word, Excel, PowerPoint) and PDF files; diagnosing and fixing software failures; coordinating engineering work maps, specs, and sliced builds; drafting concept briefs, design documents, fresh reviews, contract READMEs, or design drift reports; writing or executing TDD implementation plans; searching scholarly papers; or steering TokenEconomizer) or fits no single mpilot-* skill. MPilot multi-area coordinator; for one area invoke that mpilot-* skill instead. Never invoke a skill it absorbs; its entries name them.
 ---
 
 # MPilot
 
-Work in the current checkout. Reuse its dependencies and valid build outputs, and run checks scoped to the task. If the user explicitly requests an isolated checkout, use a Git worktree. Use one directory in system temp only when a tool needs scratch files. Remove the files you created when the task ends or fails. The coordinator's state directory is reserved for its own metadata.
+Work in the current checkout. Reuse its dependencies and valid build outputs, and run checks scoped to the task. If the user explicitly requests an isolated checkout, use a Git worktree. For that request, reuse the worktree already assigned to this task. If a new worktree is needed, use the host's native Git worktree tool when available, or run `git worktree add` if the host has no such tool. Use one directory in system temp only when a tool needs scratch files. When the task ends or fails, remove only the scratch files you created in that directory. The coordinator's state directory is reserved for its own metadata.
 
 
 ## Coordinated work

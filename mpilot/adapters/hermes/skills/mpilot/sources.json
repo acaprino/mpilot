@@ -3,9 +3,9 @@
     "slug": "mpilot",
     "name": "MPilot",
     "command": "mpilot",
-    "version": "0.0.1",
+    "version": "0.0.3",
     "language": "it",
-    "description": "Use when creating, editing, or converting Office (Word, Excel, PowerPoint) and PDF files; coordinating engineering work maps, specs, and sliced builds; drafting concept briefs, design documents, fresh reviews, contract READMEs, or design drift reports; writing or executing TDD implementation plans; searching scholarly papers; or steering TokenEconomizer.",
+    "description": "Use when creating, editing, or converting Office (Word, Excel, PowerPoint) and PDF files; diagnosing and fixing software failures; coordinating engineering work maps, specs, and sliced builds; drafting concept briefs, design documents, fresh reviews, contract READMEs, or design drift reports; writing or executing TDD implementation plans; searching scholarly papers; or steering TokenEconomizer.",
     "replaces": [
       "genoffice",
       "paper-search",
@@ -21,7 +21,8 @@
       "egm-drift-report",
       "writing-plans",
       "executing-plans",
-      "subagent-driven-development"
+      "subagent-driven-development",
+      "systematic-debugging"
     ]
   },
   "stack": {
@@ -548,7 +549,7 @@
       ],
       "runtime_deps": [],
       "intake": {
-        "goal": "Intake of 2026-11-14, owner direction: the planning chain in symbiosis with EGM. A spec or design document of this package (design-doc, concept-brief) is what writing-plans argues from, and the plan it writes is what the two executors run task by task. Carry writing-plans as one capability and the two executors (inline and subagent-driven) as one, with the method texts they require \u2014 TDD, systematic debugging, verification before completion, git worktrees, finishing a branch, the code-reviewer template and the per-platform subagent notes \u2014 packaged unchanged as the files the step opens; their standalone upstream triggers are not part of this package's scope. Register nothing by itself: the upstream SessionStart hook injects skill routing and competes with the coordinator, so it and using-superpowers are read as evidence only, as are brainstorming (concept-brief's ground in this package) and the README. Leave out the remaining skills, the hook trampolines, the node packaging and the release tooling."
+        "goal": "Intake of 2026-11-14, owner direction: the planning chain in symbiosis with EGM. A spec or design document of this package (design-doc, concept-brief) is what writing-plans argues from, and the plan it writes is what the two executors run task by task. Carry writing-plans as one capability and the two executors (inline and subagent-driven) as one, with the method texts they require \u2014 TDD, systematic debugging, verification before completion, git worktrees, finishing a branch, the code-reviewer template and the per-platform subagent notes \u2014 packaged unchanged as the files the step opens; their standalone upstream triggers are not part of this package's scope. Register nothing by itself: the upstream SessionStart hook injects skill routing and competes with the coordinator, so it and using-superpowers are read as evidence only, as are brainstorming (concept-brief's ground in this package) and the README. Leave out the remaining skills, the hook trampolines, the node packaging and the release tooling. Owner extension of 2026-12-06: expose systematic debugging for direct reports of a software failure and requests to fix its cause through mpilot-engineering. The upstream SessionStart routing stays intake-only. TDD and verification remain supporting methods of the selected procedure."
       },
       "intake_only_paths": [
         "skills/using-superpowers/SKILL.md",

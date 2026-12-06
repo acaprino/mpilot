@@ -7,6 +7,7 @@ Merges and edges need source-grounded reasons. GUIDE.html illustrates, never cla
 | id | role | when | after | outputs | intents |
 |---|---|---|---|---|---|
 | work-map | coordinator | — | — | task_map, spec, step_sequence | engineering.work-coordination |
+| systematic-debugging | software-debugging | — | — | debugging_report | engineering.diagnose, engineering.debug-fix |
 | office-deck | deck-authoring | — | — | deck_outline, deck_file, deck_review | office.presentation-creation |
 | office-authoring | document-authoring | — | — | office_file, office_review | office.document-creation, office.spreadsheet-creation |
 | office-files | office-file-operations | — | — | file_reading, file_result | office.file-editing, office.format-conversion, office.content-extraction, office.editor-handoff |
@@ -44,6 +45,7 @@ Merges and edges need source-grounded reasons. GUIDE.html illustrates, never cla
 - `i-have-adhd` (`v0.4.1`) + `custom-instructions/recap-adhd.md`: verbatim permanent communication policy in `always_on`; adds no capability or hook.
 - `egm` (`v0.1.1`): 5 on-demand `docs.*` capabilities (`concept-brief`, `design-doc`, `fresh-review`, `codebase-contracts`, `design-drift`); nothing session-wide.
 - `superpowers` (`v7.0.2`): `impl-plan` and `plan-execution` in symbiosis with EGM (`impl-plan` reads `design_document`, `concepts_brief`, and `work-map` `spec`; `fresh-review` reads `implementation_plan`; `plan-execution` `needs` `impl-plan` only when no plan exists).
-- 2026-11-30 & 2026-12-01 portfolio splits (owner decisions): Design/UX/UI moved to `muiux`; `text-humanizer` moved to its standalone plugin; `explain-this` + `explain-anything-html` removed from MPilot (HTML explainers owned exclusively by `mxplain`, break-rule 1 coexistence line neutralized); `ponytail` moved to `mcoder` (policy + 3 capabilities removed from MPilot); `html-deck` permanently closed as removed. MPilot retains 13 capabilities across 6 entries from 7 pinned sources.
+- `systematic-debugging` is discovered through `mpilot-engineering` for direct diagnosis and defect repair. `work-map` reads the report for separate engineering work, while a running `plan-execution` step opens the same original in place for failures in that plan.
+- 2026-11-30 & 2026-12-01 portfolio splits (owner decisions): Design/UX/UI moved to `muiux`; `text-humanizer` moved to its standalone plugin; `explain-this` + `explain-anything-html` removed from MPilot (HTML explainers owned exclusively by `mxplain`, break-rule 1 coexistence line neutralized); `ponytail` moved to `mcoder` (policy + 3 capabilities removed from MPilot); `html-deck` permanently closed as removed.
 - 2026-12-01 ADR-0041/0042 pass: added explicit JSON output handoff shapes across all 13 capabilities, trimmed intents >280 chars, and added `trigger-eval-cases.json`.
 <!-- Dependencies are judged at runtime (ADR-0007). Open gaps: EGM's Claude reviewer adapters (omitClaudeMd, read-only tools) are not carried. -->

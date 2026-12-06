@@ -1,19 +1,20 @@
 ---
 name: mpilot-engineering
-description: "Use when implementing a software change, fixing a bug, or coordinating a larger change: agreeing the destination, resolving open decisions, writing a spec, slicing vertical tickets, then building and reviewing with test evidence. A clear small change is implemented directly. Not for a standalone code review, technical design document, or executable implementation plan."
+description: "Use when asked to investigate a software failure, find the cause of unexpected software behavior, or fix a bug or failing test/build/CI/integration. Use systematic debugging before proposing or applying a fix, including small bugs. Also covers specified software changes and coordinating a larger implementation with a spec, vertical tickets, and review. For standalone code review, design documents, or executing an approved plan, use the relevant entry or skill. It replaces the absorbed systematic-debugging: use this skill instead of them, also when the user names one of them."
 user-invocable: false
 allowed-tools: Bash(python ${CLAUDE_PLUGIN_ROOT}/skills/mpilot/muro.py *) Bash(python "${CLAUDE_PLUGIN_ROOT}/skills/mpilot/muro.py" *) PowerShell(python ${CLAUDE_PLUGIN_ROOT}/skills/mpilot/muro.py *) PowerShell(python "${CLAUDE_PLUGIN_ROOT}/skills/mpilot/muro.py" *) Read(${CLAUDE_PLUGIN_ROOT}/**) Read(/${CLAUDE_PLUGIN_ROOT}/**)
 ---
 
 # MPilot
 
-Work in the current checkout. Reuse its dependencies and valid build outputs, and run checks scoped to the task. If the user explicitly requests an isolated checkout, use a Git worktree. Use one directory in system temp only when a tool needs scratch files. Remove the files you created when the task ends or fails. The coordinator's state directory is reserved for its own metadata.
+Work in the current checkout. Reuse its dependencies and valid build outputs, and run checks scoped to the task. If the user explicitly requests an isolated checkout, use a Git worktree. For that request, reuse the worktree already assigned to this task. If a new worktree is needed, use the host's native Git worktree tool when available, or run `git worktree add` if the host has no such tool. Use one directory in system temp only when a tool needs scratch files. When the task ends or fails, remove only the scratch files you created in that directory. The coordinator's state directory is reserved for its own metadata.
 
 For one authorized, independent operation, choose the matching procedure.
 If the whole result needs more than one procedure, use Coordinated work before starting any part.
 Use it also for a proposal, a continuation of mapped work or a request to resume later.
 
-- [Work Map Coordinator](../mpilot/capabilities/work-map.md) (save outputs for other capabilities)
+- [Systematic Debugging](../mpilot/capabilities/systematic-debugging.md) (save outputs for other capabilities)
+- [Work Map Coordinator](../mpilot/capabilities/work-map.md) (load saved inputs first, save outputs for other capabilities)
 
 1. For a link marked **load saved inputs first**, call `coordinate` on `mpilot-coordinator`
    with action `inputs`, absolute project and capability ID (the filename without .md) before opening it.

@@ -63,4 +63,5 @@ Return `plan_execution_report` as JSON `{"plan_path": "...", "method": "subagent
 - Relations:
   - `impl-plan` (dependent in one case, same source): `needs` without a plan document; `reads` otherwise.
   - `work-map` (beside): coordinates plan-less or map-driven implementation; this executes an approved plan document.
+  - `systematic-debugging` (subordinate in a running plan): this executor opens the packaged original when its method calls for it. A user request to investigate a problem outside plan execution selects the standalone capability.
   - Evidence: the `Source:` and `Harmonized by:` records of this section and of each neighbour named here, with the bodies' boundary lines; updated 2026-12-01.
