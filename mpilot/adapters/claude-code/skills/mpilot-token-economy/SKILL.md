@@ -1,6 +1,6 @@
 ---
 name: mpilot-token-economy
-description: "Use when the user asks what TokenEconomizer learned or saved in this repository or what their agent sessions cost, wants to see or change its repository facts (micro-skills), its tool pruning deny list or its loop guard, to give pruned tools back, to change its settings, or to turn its automatic mode on or off for a project. Not for questions about model pricing or for shrinking a prompt by hand. It replaces the absorbed tokeneconomizer: use this skill instead of them, also when the user names one of them."
+description: "Use when the user asks what TokenEconomizer learned or saved in this repository or what their agent sessions cost, wants to see or change its repository facts (micro-skills), its tool pruning deny list or its loop guard, to give pruned tools back, to change its settings, or to turn its automatic mode on or off for a project; also when the user only complains that agent sessions in this repository cost too much or load tools nobody uses. Not for questions about model pricing or for shrinking a prompt by hand. It replaces the absorbed tokeneconomizer: use this skill instead of them, also when the user names one of them."
 user-invocable: false
 allowed-tools: Bash(python ${CLAUDE_PLUGIN_ROOT}/skills/mpilot/muro.py *) Bash(python "${CLAUDE_PLUGIN_ROOT}/skills/mpilot/muro.py" *) PowerShell(python ${CLAUDE_PLUGIN_ROOT}/skills/mpilot/muro.py *) PowerShell(python "${CLAUDE_PLUGIN_ROOT}/skills/mpilot/muro.py" *) Read(${CLAUDE_PLUGIN_ROOT}/**) Read(/${CLAUDE_PLUGIN_ROOT}/**)
 ---
