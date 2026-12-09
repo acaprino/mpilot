@@ -3,9 +3,9 @@
     "slug": "mpilot",
     "name": "MPilot",
     "command": "mpilot",
-    "version": "0.0.3",
+    "version": "0.0.4",
     "language": "it",
-    "description": "Use when creating, editing, or converting Office (Word, Excel, PowerPoint) and PDF files; diagnosing and fixing software failures; coordinating engineering work maps, specs, and sliced builds; drafting concept briefs, design documents, fresh reviews, contract READMEs, or design drift reports; writing or executing TDD implementation plans; searching scholarly papers; or steering TokenEconomizer.",
+    "description": "Use when creating, editing, or converting Office (Word, Excel, PowerPoint) and PDF files; diagnosing and fixing software failures; coordinating engineering work maps, specs, and sliced builds; drafting concept briefs, design documents, fresh reviews, contract READMEs, or design drift reports; writing or executing TDD implementation plans; searching scholarly papers; or steering TokenEconomizer. Use also when the user only reports the symptom: software that crashes, hangs, got slow, gives wrong results or stopped working, a test that fails only sometimes, documents or READMEs that no longer match the code, a deck whose text spills out of its boxes or a workbook showing formula errors, or agent sessions in a repository that cost too much.",
     "replaces": [
       "genoffice",
       "paper-search",

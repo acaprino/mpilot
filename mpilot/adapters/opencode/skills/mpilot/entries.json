@@ -2,7 +2,7 @@
   "entries": [
     {
       "name": "mpilot-office",
-      "description": "Use when producing a real PowerPoint deck, Word document, Excel workbook or PDF file from a brief, notes or data, or when reading, extracting from, editing, filling, converting or redlining an existing Word, Excel, PowerPoint or PDF file. Not for text wanted only in the chat or as Markdown.",
+      "description": "Use when producing a real PowerPoint deck, Word document, Excel workbook or PDF file from a brief, notes or data, or when reading, extracting from, editing, filling, converting or redlining an existing Word, Excel, PowerPoint or PDF file; also when the user only reports that an existing file looks broken: text spilling out of slide boxes, formula errors, broken sheet references or columns too narrow for their numbers in a workbook, broken references or leftover placeholders in a Word document. Not for text wanted only in the chat or as Markdown.",
       "capabilities": [
         "office-deck",
         "office-authoring",
@@ -14,7 +14,7 @@
     },
     {
       "name": "mpilot-engineering",
-      "description": "Use when asked to investigate a software failure, find the cause of unexpected software behavior, or fix a bug or failing test/build/CI/integration. Use systematic debugging before proposing or applying a fix, including small bugs. Also covers specified software changes and coordinating a larger implementation with a spec, vertical tickets, and review. For standalone code review, design documents, or executing an approved plan, use the relevant entry or skill.",
+      "description": "Use when asked to investigate a software failure, find the cause of unexpected software behavior, or fix a bug or failing test/build/CI/integration, and when the user only reports the symptom: the program crashes, hangs, got slow, returns a wrong result, stopped working after a change, or a test fails only some of the time. Use systematic debugging before proposing or applying a fix, including small bugs. Also covers specified software changes and coordinating a larger implementation with a spec, vertical tickets, and review. For standalone code review, design documents, or executing an approved plan, use the relevant entry or skill.",
       "capabilities": [
         "work-map",
         "systematic-debugging"
@@ -35,7 +35,7 @@
     },
     {
       "name": "mpilot-token-economy",
-      "description": "Use when the user asks what TokenEconomizer learned or saved in this repository or what their agent sessions cost, wants to see or change its repository facts (micro-skills), its tool pruning deny list or its loop guard, to give pruned tools back, to change its settings, or to turn its automatic mode on or off for a project. Not for questions about model pricing or for shrinking a prompt by hand.",
+      "description": "Use when the user asks what TokenEconomizer learned or saved in this repository or what their agent sessions cost, wants to see or change its repository facts (micro-skills), its tool pruning deny list or its loop guard, to give pruned tools back, to change its settings, or to turn its automatic mode on or off for a project; also when the user only complains that agent sessions in this repository cost too much or load tools nobody uses. Not for questions about model pricing or for shrinking a prompt by hand.",
       "capabilities": [
         "token-economy"
       ],
@@ -45,7 +45,7 @@
     },
     {
       "name": "mpilot-design-docs",
-      "description": "Use when turning a raw idea into a stress-tested concept brief, drafting a technical design document or RFC section by section with the author, having a design document, plan or proposal reviewed by fresh reviewers that never saw the conversation and resolving their findings, documenting an existing codebase with a contract README per directory, or reporting where the code drifted from its design documents. Not for implementing the change, reviewing code for bugs, or making Word, PDF or slide files.",
+      "description": "Use when turning a raw idea into a stress-tested concept brief, drafting a technical design document or RFC section by section with the author, having a design document, plan or proposal reviewed by fresh reviewers that never saw the conversation and resolving their findings, documenting an existing codebase with a contract README per directory, or reporting where the code drifted from its design documents, also when the user only says the documents or READMEs no longer describe what the code does. Not for implementing the change, reviewing code for bugs, or making Word, PDF or slide files.",
       "capabilities": [
         "concept-brief",
         "design-doc",

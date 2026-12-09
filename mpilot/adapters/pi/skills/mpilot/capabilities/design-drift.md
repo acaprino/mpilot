@@ -5,7 +5,7 @@ when: "—"
 after: []
 outputs: ["drift_report"]
 checks: ["every_document_analyzed", "code_read_not_recalled", "only_differences_reported", "report_in_source_format"]
-intents: [{"id":"docs.design-drift","description":"Compare every design document or README in a directory with the current code and report only where the code diverged from, or never implemented, what the documents describe.","excludes":["Fixing the code or the documents: this step only reports.","A code review or repository audit for bugs, risks and missing tests.","Reviewing a design document's quality with fresh reviewers.","A ledger of deliberate shortcut comments."]}]
+intents: [{"id":"docs.design-drift","description":"Compare every design document or README in a directory with the current code and report only where the code diverged from, or never implemented, what the documents describe. Starts also from the symptom: documents or READMEs that no longer describe what the code does.","excludes":["Fixing the code or the documents: this step only reports.","A code review or repository audit for bugs, risks and missing tests.","Reviewing a design document's quality with fresh reviewers.","A ledger of deliberate shortcut comments."]}]
 tools: [{"name":"file-access","purpose":"List and read the documents, read the current source files they refer to, append the dated drift report file.","required":true},{"name":"shell","purpose":"Search the source tree for the classes, functions and endpoints a document mentions.","required":false}]
 hooks: []
 conflicts: []
