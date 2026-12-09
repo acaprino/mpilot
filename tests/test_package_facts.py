@@ -295,3 +295,18 @@ def test_active_bodies_deliver_outputs_without_direct_managed_map_writes(package
         assert "Do not edit" in body, name
         assert "Write outputs to `.muro/map.md" not in body, name
         assert "Write to `.muro/map.md" not in body, name
+
+
+def test_mpilot_engineering_co_invokes_active_ui_or_motion_skills_on_ux_feedback_defects():
+    manifest = json.loads((MPILOT / "sources.json").read_text(encoding="utf-8"))
+    entries = json.loads((MPILOT / "entries.json").read_text(encoding="utf-8"))["entries"]
+    caps = parse_capabilities(MPILOT / "capabilities")
+    eng = next(item for item in entries if item["name"] == "mpilot-engineering")
+    description = frontmatter_description(
+        _skill(manifest["plugin"], "codex", capabilities=caps, entry=eng, entries=entries)
+    )
+    assert len(description) <= 1024
+    assert "muiux" not in description.lower()
+    lowered = description.lower()
+    for cue in ("immediate feedback", "perceived latency", "active ui/ux or motion skills"):
+        assert cue in lowered, cue
