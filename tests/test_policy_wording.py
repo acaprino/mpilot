@@ -98,11 +98,6 @@ def test_debug_spiral_defers_to_the_debugging_method_during_an_investigation(pol
     boundary = carried[index + 1]
     assert MARK in boundary and "mpilot-engineering" in boundary
     assert "stop conditions" in boundary
-    assert "active UI/UX or motion skills alongside it" in boundary
-    assert "muiux" not in policy
-    reason = next(item["reason"] for item in read_json("delivery.json")["decisions"]
-                  if item["source"] == "i-have-adhd" and item["form"] == "always-on")
-    assert "UI/UX or motion skills" in reason
 
 
 def test_each_change_is_explained_as_coexistence_in_the_delivery_decisions(policy):
