@@ -49,7 +49,7 @@ Return `implementation_plan` as JSON `{"plan_path": "...", "spec_path": "...", "
 
 ## Sources
 
-- Source: superpowers (obra/superpowers@22f0b463e7a5e579904dd6211a520321035526f7, release v7.0.2, MIT) — `skills/writing-plans/SKILL.md` (whole), packaged as `<package_root>/scripts/superpowers/skills/writing-plans/SKILL.source.md`.
+- Source: superpowers (obra/superpowers@522986dabe61efd8bee711a6ffe30df679cf6195, release v7.1.0, MIT) — `skills/writing-plans/SKILL.md` (whole), packaged as `<package_root>/scripts/superpowers/skills/writing-plans/SKILL.source.md`.
 - AI mapping: writing-plans → plans.impl-plan-writing. It `reads` recorded `design_document` and `concepts_brief` as the spec it argues from, and requires neither: the source starts from any spec or requirements.
 - Changes for coexistence (ADR-0017):
   - The source's announcement line and skill-name handoffs ("Use superpowers:X", the brainstorming reference in Scope Check) are not carried as routing: the coordinator classifies by meaning, and the named originals are packaged files whose work belongs to this package's steps (collision: routing and activation that competes with the coordinator).

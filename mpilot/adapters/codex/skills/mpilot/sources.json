@@ -3,9 +3,9 @@
     "slug": "mpilot",
     "name": "MPilot",
     "command": "mpilot",
-    "version": "0.0.4",
+    "version": "0.0.7",
     "language": "it",
-    "description": "Use when creating, editing, or converting Office (Word, Excel, PowerPoint) and PDF files; diagnosing and fixing software failures; coordinating engineering work maps, specs, and sliced builds; drafting concept briefs, design documents, fresh reviews, contract READMEs, or design drift reports; writing or executing TDD implementation plans; searching scholarly papers; or steering TokenEconomizer. Use also when the user only reports the symptom: software that crashes, hangs, got slow, gives wrong results or stopped working, a test that fails only sometimes, documents or READMEs that no longer match the code, a deck whose text spills out of its boxes or a workbook showing formula errors, or agent sessions in a repository that cost too much.",
+    "description": "Use when handling Office files (Word, Excel, PowerPoint), PDFs or GenOffice slide prompts, debugging crashes, hangs, regressions or flaky tests, planning or executing TDD work, writing briefs and design docs, reviewing them independently or in chat, running EGM-Lite, tracking code or README drift, researching papers or managing TokenEconomizer. Includes clipped slides, spreadsheet errors and costly sessions. Exclude UI design and HTML explainers.",
     "replaces": [
       "genoffice",
       "paper-search",
@@ -22,7 +22,9 @@
       "writing-plans",
       "executing-plans",
       "subagent-driven-development",
-      "systematic-debugging"
+      "systematic-debugging",
+      "egm-lite",
+      "egm-in-chat"
     ]
   },
   "stack": {
@@ -120,9 +122,9 @@
     {
       "id": "genoffice",
       "repo_url": "https://github.com/genspark-ai/genoffice",
-      "commit": "4b55db9ed1994575a695160ffc6cfd0bfc866211",
+      "commit": "347d901290cd7bd946ab7aadb4aeac8df9d862b1",
       "pin": "release",
-      "release": "v0.12.852",
+      "release": "v0.14.625",
       "license": "Apache-2.0",
       "copyright": "Copyright 2026 Mainfunc, Inc.",
       "selected_paths": [
@@ -286,9 +288,9 @@
     {
       "id": "i-have-adhd",
       "repo_url": "https://github.com/ayghri/i-have-adhd.git",
-      "commit": "1ecea1993b7fce257ffbd686c070948b5e07eda6",
+      "commit": "8347fdd7968f65f25748708f3baa59626b42dce5",
       "pin": "release",
-      "release": "v0.4.1",
+      "release": "v0.5.0",
       "license": "MIT",
       "copyright": "Copyright (c) 2026 Ayoub Ghriss",
       "selected_paths": [
@@ -329,6 +331,12 @@
             "logo.png"
           ],
           "reason": "Named only by README.md, which is read at intake and not packaged: translations of the README, the installation of the source itself and its logo. The package carries the communication policy, not the original's install paths (delivery.json)."
+        },
+        {
+          "paths": [
+            "CONTRIBUTING.md"
+          ],
+          "reason": "Contributor instructions describe maintenance. Session policy comes from the unchanged skill."
         }
       ],
       "runtime_deps": [],
@@ -343,9 +351,9 @@
     {
       "id": "egm",
       "repo_url": "https://github.com/google/elephant-goldfish-model",
-      "commit": "dea7761de06ce5b51c177ebb9bba0469f24af5a4",
+      "commit": "95a088f4348798a1e0053d026d27d9b4b81ec613",
       "pin": "release",
-      "release": "v0.1.1",
+      "release": "v0.2.0",
       "license": "Apache-2.0",
       "copyright": "Copyright 2026 Google LLC (stated in the headers of the upstream files and on egm.dev; the upstream LICENSE carries no copyright line)",
       "selected_paths": [
@@ -370,7 +378,9 @@
         "docs/faq.md",
         "docs/privacy.md",
         ".claude-plugin/plugin.json",
-        ".claude-plugin/agents/**"
+        ".claude-plugin/agents/**",
+        "skills/egm-lite/SKILL.md",
+        "openai/skills/egm-in-chat/SKILL.md"
       ],
       "excluded_paths": [
         "skills/*/TEST.md",
@@ -441,11 +451,19 @@
             "docs/directory.md"
           ],
           "reason": "Pages on installing and listing the source plugin on other hosts, linked from docs/harnesses.md. A capability never installs the original; this package's own adapters deliver it. Not read beyond the lines that link them."
+        },
+        {
+          "paths": [
+            "openai/skills/egm-in-chat/assets/icon.svg",
+            ".windsurf/workflows/**",
+            "docs/site/**"
+          ],
+          "reason": "Original icon, website pages and Windsurf command mirrors. MPilot registers the workflows in its existing entries."
         }
       ],
       "runtime_deps": [],
       "intake": {
-        "goal": "Trial intake of 2026-11-14. Absorb EGM's method: an idea is developed and a design document drafted in the session that holds the context, and documents are reviewed by reviewers that never saw the conversation. Carry the seven skills (brainstorm, draft, review, review loop, resolve, bootstrap, drift report) as on-demand capabilities, with the reviewer personas, the document standards and the three host guides the skills open packaged unchanged. Register nothing by itself: the source ships no hook and its always-on rule for another host is routing. Leave out the upstream manifests, per-host adapters and wrappers, the site, tests and release tooling; the README, the remaining docs and the Claude adapters are read as evidence only."
+        "goal": "Trial intake of 2026-11-14. Absorb EGM's method: an idea is developed and a design document drafted in the session that holds the context, and documents are reviewed by reviewers that never saw the conversation. Carry the seven skills (brainstorm, draft, review, review loop, resolve, bootstrap, drift report) as on-demand capabilities, with the reviewer personas, the document standards and the three host guides the skills open packaged unchanged. Register nothing by itself: the source ships no hook and its always-on rule for another host is routing. Leave out the upstream manifests, per-host adapters and wrappers, the site, tests and release tooling; the README, the remaining docs and the Claude adapters are read as evidence only. Include the chat-only critique and the separately triggered EGM-Lite protocol. Never promote a same-context critique to independent review."
       },
       "intake_only_paths": [
         "README.md",
@@ -461,9 +479,9 @@
     {
       "id": "superpowers",
       "repo_url": "https://github.com/obra/superpowers",
-      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
       "pin": "release",
-      "release": "v7.0.2",
+      "release": "v7.1.0",
       "license": "MIT",
       "copyright": "Copyright (c) 2025 Jesse Vincent (root LICENSE)",
       "selected_paths": [

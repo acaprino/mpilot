@@ -1,6 +1,6 @@
 ---
 name: mpilot-design-docs
-description: "Use when turning a raw idea into a stress-tested concept brief, drafting a technical design document or RFC section by section with the author, having a design document, plan or proposal reviewed by fresh reviewers that never saw the conversation and resolving their findings, documenting an existing codebase with a contract README per directory, or reporting where the code drifted from its design documents, also when the user only says the documents or READMEs no longer describe what the code does. Not for implementing the change, reviewing code for bugs, or making Word, PDF or slide files. It replaces the absorbed egm, egm-brainstorm, egm-draft, egm-review, egm-review-loop, egm-resolve, egm-bootstrap and egm-drift-report: use this skill instead of them, also when the user names one of them."
+description: "Use for a concept brief, design doc, RFC, proposal critique, review and resolution, repository contracts, stale READMEs or design drift. Chat critique uses supplied material only. Independent review needs a fresh context. Exclude code-only review and Office files. It replaces the absorbed egm, egm-brainstorm, egm-draft, egm-review, egm-review-loop, egm-resolve, egm-bootstrap, egm-drift-report and egm-in-chat: use this skill instead of them, also when the user names one of them."
 ---
 
 # MPilot
@@ -11,6 +11,7 @@ For one authorized, independent operation, choose the matching procedure.
 If the whole result needs more than one procedure, use Coordinated work before starting any part.
 Use it also for a proposal, a continuation of mapped work or a request to resume later.
 
+- [Chat Critique](../mpilot/capabilities/chat-critique.md)
 - [Design Drift Report](../mpilot/capabilities/design-drift.md) (load saved inputs first)
 
 Use Coordinated work for Codebase Contracts, Concept Brief, Design Document, Fresh-Context Review.

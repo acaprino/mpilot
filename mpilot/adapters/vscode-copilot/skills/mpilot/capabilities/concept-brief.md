@@ -21,6 +21,8 @@ The packaged original is the full version and wins where this body differs, exce
 
 ## Behavior
 
+Before full EGM work, check the actual host capabilities in the packaged EGM integration guide. In Codex or ChatGPT read `<package_root>/scripts/egm/docs/codex.md` first. Require readable resources, writable artifacts and any necessary repository access. Independent review requires native fresh contexts. If unavailable, stop and name the gap. Offer chat-critique only for document work and wait for the user to choose it.
+
 1. **Rules of the step.** Apply `## Execution Constraints (CRITICAL)` of the original, all thirteen: the brief goes to a file and chat gets its path, plain English, stress-test before agreeing, no flattery and no apologies, every gate has exactly one question and is the only tool call of its turn.
 2. **Drill the problem** (`### Step 1`). Ask open questions in plain chat across as many turns as it takes; no structured question tool and no ready-made answer options here. Resolve the author from `git config user.name`, then `GIT_AUTHOR_NAME`, else ask.
 3. **Readiness gate.** Summarize the anchored hypothesis in two or three sentences and present the single-select gate of Step 1.3. Spawn no subagent before the user chooses the review option.
@@ -50,7 +52,7 @@ Return `concepts_brief` as JSON `{"brief_path": "...", "handoff_choice": "...", 
 
 ## Sources
 
-- Source: egm (google/elephant-goldfish-model@dea7761de06ce5b51c177ebb9bba0469f24af5a4, release v0.1.1, Apache-2.0) — `skills/egm-brainstorm/SKILL.md`, `agents/synthesizer.md` and the seven lens personas under `agents/`, packaged as `<package_root>/scripts/egm/skills/egm-brainstorm/SKILL.source.md` and `<package_root>/scripts/egm/agents/`.
+- Source: egm (google/elephant-goldfish-model@95a088f4348798a1e0053d026d27d9b4b81ec613, release v0.2.0, Apache-2.0) — `skills/egm-brainstorm/SKILL.md`, `agents/synthesizer.md` and the seven lens personas under `agents/`, packaged as `<package_root>/scripts/egm/skills/egm-brainstorm/SKILL.source.md` and `<package_root>/scripts/egm/agents/`.
 - AI mapping: egm-brainstorm → docs.idea-brainstorm. Its outcome is a reviewed brief, distinct from a design document (design-doc) and from work-map's spec, which is synthesized without interviewing inside an implementation route.
 - Changes for coexistence (ADR-0017):
   - `/egm-brainstorm` and the `/egm:egm-draft` handoff commands are not carried: the coordinator classifies by meaning and the next document is another capability's step (one capability per step).

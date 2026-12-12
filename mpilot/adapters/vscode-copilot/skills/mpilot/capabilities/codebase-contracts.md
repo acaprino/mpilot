@@ -22,6 +22,8 @@ The packaged original is the full version and wins where this body differs, exce
 
 ## Behavior
 
+Before full EGM work, check the actual host capabilities in the packaged EGM integration guide. In Codex or ChatGPT read `<package_root>/scripts/egm/docs/codex.md` first. Require readable resources, writable artifacts and any necessary repository access. Independent review requires native fresh contexts. If unavailable, stop and name the gap. Offer chat-critique only for document work and wait for the user to choose it.
+
 1. **Rules of the step** (`## Execution Constraints (CRITICAL)`). No functional source code is written or refactored. No `git add` and no `git commit`: tracking is left to the user. Each worker keeps status and log files in its own directory outside the workspace, never a fixed shared path.
 2. **Inputs** (`## Inputs`): the root `path` is required. `target_filename` defaults to `README.md`; another name such as `EGM.md` is used when existing human-maintained READMEs must not be modified.
 3. **Verification command** (`### Step 0`): find the build manifest and record the matching test command for the contracts.
@@ -53,7 +55,7 @@ Return `contract_files` as JSON `{"created": ["..."], "corrected": ["..."], "ver
 
 ## Sources
 
-- Source: egm (google/elephant-goldfish-model@dea7761de06ce5b51c177ebb9bba0469f24af5a4, release v0.1.1, Apache-2.0) — `skills/egm-bootstrap/SKILL.md`, `skills/egm-bootstrap/references/templates.md`, `skills/egm-bootstrap/references/worker-return.schema.json`, `agents/bootstrap_orchestrator.md`, packaged under `<package_root>/scripts/egm/` (the skill as `skills/egm-bootstrap/SKILL.source.md`).
+- Source: egm (google/elephant-goldfish-model@95a088f4348798a1e0053d026d27d9b4b81ec613, release v0.2.0, Apache-2.0) — `skills/egm-bootstrap/SKILL.md`, `skills/egm-bootstrap/references/templates.md`, `skills/egm-bootstrap/references/worker-return.schema.json`, `agents/bootstrap_orchestrator.md`, packaged under `<package_root>/scripts/egm/` (the skill as `skills/egm-bootstrap/SKILL.source.md`).
 - AI mapping: egm-bootstrap → docs.codebase-contracts. Its files live in the repository and state contracts, distinct from teaching HTML walkthroughs.
 - Changes for coexistence (ADR-0017):
   - `/egm-bootstrap` is not carried: the coordinator classifies by meaning.

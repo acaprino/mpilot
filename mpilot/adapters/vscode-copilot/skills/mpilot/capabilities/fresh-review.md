@@ -24,6 +24,8 @@ The packaged originals are the full version: the original of the requested inten
 
 ## Behavior
 
+Before full EGM work, check the actual host capabilities in the packaged EGM integration guide. In Codex or ChatGPT read `<package_root>/scripts/egm/docs/codex.md` first. Require readable resources, writable artifacts and any necessary repository access. Independent review requires native fresh contexts. If unavailable, stop and name the gap. Offer chat-critique only for document work and wait for the user to choose it.
+
 1. **Reviewers are fresh** (`## Delegation`, all intents that review). Spawn a new general-purpose subagent for each independent review and tell it to read its persona file first; never fork the conversation or resume a reviewer. Give it only the task, the target and range, absolute paths of persona and standard, and the explicit review context; nothing of your deliberation. Reviewer names map to `agents/zoom_out.md`, `inventive_catalyst.md`, `comprehension.md`, `design_critic.md`, `structural.md`, `style.md`, `implementation_readiness.md`, `codebase_details.md`; the synthesizer is `agents/synthesizer.md`. When the host cannot nest subagents, dispatch reviewers directly instead of the synthesizer. No subagent tool: stop and tell the user that a review in the same context is not a fresh review.
 2. **Failed reviewers.** A reviewer that times out, fails or returns no report is retried once, then recorded as `not run`, never as zero findings.
 3. **Staged review** (`docs.staged-review`, the review original).
@@ -62,7 +64,7 @@ Return `document_review_reports` as JSON `{"report_paths": ["..."], "preset_or_r
 
 ## Sources
 
-- Source: egm (google/elephant-goldfish-model@dea7761de06ce5b51c177ebb9bba0469f24af5a4, release v0.1.1, Apache-2.0) — `skills/egm-review/SKILL.md`, `skills/egm-review-loop/SKILL.md`, `skills/egm-resolve/SKILL.md`, `agents/*.md`, `resources/document_standards/*.md`, `docs/claude.md`, `docs/codex.md`, `docs/harnesses.md`, packaged under `<package_root>/scripts/egm/` (each skill as `SKILL.source.md` in its folder).
+- Source: egm (google/elephant-goldfish-model@95a088f4348798a1e0053d026d27d9b4b81ec613, release v0.2.0, Apache-2.0) — `skills/egm-review/SKILL.md`, `skills/egm-review-loop/SKILL.md`, `skills/egm-resolve/SKILL.md`, `agents/*.md`, `resources/document_standards/*.md`, `docs/claude.md`, `docs/codex.md`, `docs/harnesses.md`, packaged under `<package_root>/scripts/egm/` (each skill as `SKILL.source.md` in its folder).
 - AI mapping: egm-review → docs.staged-review; egm-review-loop → docs.review-loop; egm-resolve → docs.finding-resolution. One capability because the source runs them inside each other in one thread and one session: stages 7 and 9 of the review invoke the loop, and the loop hands every round to the resolution. Three separate steps would break that thread; three intents keep each entry point the source offers.
 - Changes for coexistence (ADR-0017):
   - `/egm-review`, `/egm-review-loop` and `/egm-resolve` are not carried: the coordinator classifies by meaning.

@@ -1,6 +1,6 @@
 {
   "name": "mpilot",
-  "version": "0.0.4",
+  "version": "0.0.7",
   "description": "MPilot \u2014 unified multi-host coordinator plugin",
   "skills": "./skills/"
 }

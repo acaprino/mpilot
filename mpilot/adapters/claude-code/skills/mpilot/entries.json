@@ -2,11 +2,12 @@
   "entries": [
     {
       "name": "mpilot-office",
-      "description": "Use when producing a real PowerPoint deck, Word document, Excel workbook or PDF file from a brief, notes or data, or when reading, extracting from, editing, filling, converting or redlining an existing Word, Excel, PowerPoint or PDF file; also when the user only reports that an existing file looks broken: text spilling out of slide boxes, formula errors, broken sheet references or columns too narrow for their numbers in a workbook, broken references or leftover placeholders in a Word document. Not for text wanted only in the chat or as Markdown.",
+      "description": "Use for real PowerPoint, Word, Excel or PDF files, conversion, redlines, extraction or repair. Includes overflowing slides, formula errors, broken references, narrow columns and leftover placeholders. Also inspect GenOffice slide prompt samples by stage. Exclude generic chat text.",
       "capabilities": [
         "office-deck",
         "office-authoring",
-        "office-files"
+        "office-files",
+        "slide-prompt"
       ],
       "absorbs": [
         "genoffice"
@@ -45,13 +46,14 @@
     },
     {
       "name": "mpilot-design-docs",
-      "description": "Use when turning a raw idea into a stress-tested concept brief, drafting a technical design document or RFC section by section with the author, having a design document, plan or proposal reviewed by fresh reviewers that never saw the conversation and resolving their findings, documenting an existing codebase with a contract README per directory, or reporting where the code drifted from its design documents, also when the user only says the documents or READMEs no longer describe what the code does. Not for implementing the change, reviewing code for bugs, or making Word, PDF or slide files.",
+      "description": "Use for a concept brief, design doc, RFC, proposal critique, review and resolution, repository contracts, stale READMEs or design drift. Chat critique uses supplied material only. Independent review needs a fresh context. Exclude code-only review and Office files.",
       "capabilities": [
         "concept-brief",
         "design-doc",
         "fresh-review",
         "codebase-contracts",
-        "design-drift"
+        "design-drift",
+        "chat-critique"
       ],
       "absorbs": [
         "egm",
@@ -61,20 +63,23 @@
         "egm-review-loop",
         "egm-resolve",
         "egm-bootstrap",
-        "egm-drift-report"
+        "egm-drift-report",
+        "egm-in-chat"
       ]
     },
     {
       "name": "mpilot-implementation",
-      "description": "Use when turning an approved spec or design document into an executable implementation plan — bite-sized tasks with exact files, signatures and failing-test-first steps — or when executing such a plan task by task without pausing, inline or with a fresh implementer and reviewer per task, under TDD with a progress ledger, a fresh whole-branch review at the end and the integration choice left to you. Not for writing the design document or brief, reviewing a document or a branch on its own, or implementation work that follows no plan document.",
+      "description": "Use for implementation plans from specs, TDD execution with a ledger and branch review, or an explicit EGM-Lite phase for a small change. Exclude generic edits without a plan or protocol.",
       "capabilities": [
         "impl-plan",
-        "plan-execution"
+        "plan-execution",
+        "egm-lite-phase"
       ],
       "absorbs": [
         "writing-plans",
         "executing-plans",
-        "subagent-driven-development"
+        "subagent-driven-development",
+        "egm-lite"
       ]
     }
   ]

@@ -21,6 +21,8 @@ The packaged original is the full version and wins where this body differs, exce
 
 ## Behavior
 
+Before full EGM work, check the actual host capabilities in the packaged EGM integration guide. In Codex or ChatGPT read `<package_root>/scripts/egm/docs/codex.md` first. Require readable resources, writable artifacts and any necessary repository access. Independent review requires native fresh contexts. If unavailable, stop and name the gap. Offer chat-critique only for document work and wait for the user to choose it.
+
 1. **Input.** A directory of design documents or READMEs is required; ask for it when none is given. After a codebase-contracts step, the target is the contracts that step modified.
 2. **List** every file in that directory and process them one after another, not together.
 3. **For each document:** read it and note its intent, proposed changes and the file names and symbols it mentions. Locate the code: when the document gives no path, search for the classes, functions or endpoints it names, and prompt the user to add the missing links to the document so the next run is cheaper. Read the current source files; do not rely on memory.
@@ -47,7 +49,7 @@ Return `drift_report` as JSON `{"report_path": "...", "documents": [{"name": "..
 
 ## Sources
 
-- Source: egm (google/elephant-goldfish-model@dea7761de06ce5b51c177ebb9bba0469f24af5a4, release v0.1.1, Apache-2.0) — `skills/egm-drift-report/SKILL.md` (whole) and `skills/egm-bootstrap/SKILL.md` Step 5.5 for the contracts variant, packaged as `<package_root>/scripts/egm/skills/egm-drift-report/SKILL.source.md`.
+- Source: egm (google/elephant-goldfish-model@95a088f4348798a1e0053d026d27d9b4b81ec613, release v0.2.0, Apache-2.0) — `skills/egm-drift-report/SKILL.md` (whole) and `skills/egm-bootstrap/SKILL.md` Step 5.5 for the contracts variant, packaged as `<package_root>/scripts/egm/skills/egm-drift-report/SKILL.source.md`.
 - AI mapping: egm-drift-report → docs.design-drift. It `reads` recorded `contract_files` and `design_document` to find its target, and requires neither: the source starts from any directory of documents.
 - Changes for coexistence (ADR-0017):
   - `/egm-drift-report` is not carried: the coordinator classifies by meaning.

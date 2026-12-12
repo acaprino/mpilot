@@ -2,12 +2,12 @@
 
 MPilot is a plugin built with Muro. It is installed so that the work of the skills and plugins it absorbs is done with them, through these skills:
 
-- `mpilot-office`: Office Deck (new presentation); Office Authoring (new document, workbook or PDF); Office Files (read, convert and edit existing files)
+- `mpilot-office`: Office Deck (new presentation); Office Authoring (new document, workbook or PDF); Office Files (read, convert and edit existing files); Inspect a GenOffice slide prompt
 - `mpilot-engineering`: Work Map Coordinator; Systematic Debugging
 - `mpilot-papers`: Paper Search
 - `mpilot-token-economy`: Token Economy
-- `mpilot-design-docs`: Concept Brief; Design Document; Fresh-Context Review; Codebase Contracts; Design Drift Report
-- `mpilot-implementation`: Implementation Plan; Plan Execution
+- `mpilot-design-docs`: Concept Brief; Design Document; Fresh-Context Review; Codebase Contracts; Design Drift Report; Chat Critique
+- `mpilot-implementation`: Implementation Plan; Plan Execution; Egm Lite Phase
 - `mpilot`: the whole catalog, when the work spans several of the skills above or none of them fits
 
 1. Before you do work one of these skills covers, invoke that skill: when the work is the request, when it comes up inside a larger task, and for each later change to it. Do not do it by hand first. Skip invocation only for a trivial, self-contained edit whose exact change the user already specified and that needs none of a skill's method, craft or coordination.
@@ -18,7 +18,7 @@ MPilot is a plugin built with Muro. It is installed so that the work of the skil
 
 # MPilot session policy
 
-Two absorbed sources contribute scoped session rules, each in its own words: i-have-adhd v0.4.1 and open-paper-skills at ece1b294. A line marked [MPilot] is a change made so that they, the package's capabilities and sibling plugins can coexist.
+Two absorbed sources contribute scoped session rules, each in its own words: i-have-adhd v0.5.0 and open-paper-skills at ece1b294. A line marked [MPilot] is a change made so that they, the package's capabilities and sibling plugins can coexist.
 
 # i-have-adhd
 

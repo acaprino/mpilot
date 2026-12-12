@@ -8,6 +8,7 @@ Merges and edges need source-grounded reasons. GUIDE.html illustrates, never cla
 |---|---|---|---|---|---|
 | work-map | coordinator | — | — | task_map, spec, step_sequence | engineering.work-coordination |
 | systematic-debugging | software-debugging | — | — | debugging_report | engineering.diagnose, engineering.debug-fix |
+| slide-prompt | slide-prompt-inspection | — | — | slide_prompt_sample | office.slide-prompt |
 | office-deck | deck-authoring | — | — | deck_outline, deck_file, deck_review | office.presentation-creation |
 | office-authoring | document-authoring | — | — | office_file, office_review | office.document-creation, office.spreadsheet-creation |
 | office-files | office-file-operations | — | — | file_reading, file_result | office.file-editing, office.format-conversion, office.content-extraction, office.editor-handoff |
@@ -20,6 +21,8 @@ Merges and edges need source-grounded reasons. GUIDE.html illustrates, never cla
 | design-drift | design-drift-report | — | — | drift_report | docs.design-drift |
 | impl-plan | implementation-plan-authoring | — | — | implementation_plan | plans.impl-plan-writing |
 | plan-execution | plan-execution | — | — | plan_execution_report | plans.plan-execution |
+| chat-critique | chat-critique | — | — | chat_assessment | docs.chat-critique |
+| egm-lite-phase | egm-lite-phase | — | — | lite_phase | engineering.egm-lite |
 
 ## Runtime contract
 
@@ -39,7 +42,7 @@ Merges and edges need source-grounded reasons. GUIDE.html illustrates, never cla
 
 - No row has a mandatory prerequisite. Consumers start from existing work or stated behavior, reading earlier outputs when recorded; the AI orders selected producers and consumers.
 - `wayfinder` (`v1.3.2`): `work-map` handles local map, decisions, spec, vertical slices, implementation and review; never selected as a fallback.
-- `genoffice` (`v0.12.852`): `office-deck`, `office-authoring`, `office-files`; works alone.
+- `genoffice` (`v0.12.852`): `office-deck`, `office-authoring`, `office-files`. Office authors can read paper findings and approved designs. Conversion accepts an existing design file.
 - `open-paper-skills` (head `ece1b294`): `paper-search` only; cross-route source switches travel in `always_on` (`delivery.json`).
 - `tokeneconomizer` (`v0.1.0`): `token-economy` with 6 passive `host-approved` hooks; works alone.
 - `i-have-adhd` (`v0.4.1`) + `custom-instructions/recap-adhd.md`: verbatim permanent communication policy in `always_on`; adds no capability or hook.

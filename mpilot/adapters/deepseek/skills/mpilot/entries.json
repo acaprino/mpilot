@@ -1,0 +1,86 @@
+{
+  "entries": [
+    {
+      "name": "mpilot-office",
+      "description": "Use for real PowerPoint, Word, Excel or PDF files, conversion, redlines, extraction or repair. Includes overflowing slides, formula errors, broken references, narrow columns and leftover placeholders. Also inspect GenOffice slide prompt samples by stage. Exclude generic chat text.",
+      "capabilities": [
+        "office-deck",
+        "office-authoring",
+        "office-files",
+        "slide-prompt"
+      ],
+      "absorbs": [
+        "genoffice"
+      ]
+    },
+    {
+      "name": "mpilot-engineering",
+      "description": "Use when asked to investigate a software failure, find the cause of unexpected software behavior, or fix a bug or failing test/build/CI/integration, and when the user only reports the symptom: the program crashes, hangs, got slow, returns a wrong result, stopped working after a change, or a test fails only some of the time. Use systematic debugging before proposing or applying a fix, including small bugs. Also covers specified software changes and coordinating a larger implementation with a spec, vertical tickets, and review. For standalone code review, design documents, or executing an approved plan, use the relevant entry or skill.",
+      "capabilities": [
+        "work-map",
+        "systematic-debugging"
+      ],
+      "absorbs": [
+        "systematic-debugging"
+      ]
+    },
+    {
+      "name": "mpilot-papers",
+      "description": "Use when finding research papers, related work, prior art or the code for a method across scholarly sources, or reading a paper from its arXiv id, DOI, OpenAlex id or PubMed id. Not for a web search on a non-academic subject or writing an HTML explainer.",
+      "capabilities": [
+        "paper-search"
+      ],
+      "absorbs": [
+        "paper-search"
+      ]
+    },
+    {
+      "name": "mpilot-token-economy",
+      "description": "Use when the user asks what TokenEconomizer learned or saved in this repository or what their agent sessions cost, wants to see or change its repository facts (micro-skills), its tool pruning deny list or its loop guard, to give pruned tools back, to change its settings, or to turn its automatic mode on or off for a project; also when the user only complains that agent sessions in this repository cost too much or load tools nobody uses. Not for questions about model pricing or for shrinking a prompt by hand.",
+      "capabilities": [
+        "token-economy"
+      ],
+      "absorbs": [
+        "tokeneconomizer"
+      ]
+    },
+    {
+      "name": "mpilot-design-docs",
+      "description": "Use for a concept brief, design doc, RFC, proposal critique, review and resolution, repository contracts, stale READMEs or design drift. Chat critique uses supplied material only. Independent review needs a fresh context. Exclude code-only review and Office files.",
+      "capabilities": [
+        "concept-brief",
+        "design-doc",
+        "fresh-review",
+        "codebase-contracts",
+        "design-drift",
+        "chat-critique"
+      ],
+      "absorbs": [
+        "egm",
+        "egm-brainstorm",
+        "egm-draft",
+        "egm-review",
+        "egm-review-loop",
+        "egm-resolve",
+        "egm-bootstrap",
+        "egm-drift-report",
+        "egm-in-chat"
+      ]
+    },
+    {
+      "name": "mpilot-implementation",
+      "description": "Use for implementation plans from specs, TDD execution with a ledger and branch review, or an explicit EGM-Lite phase for a small change. Exclude generic edits without a plan or protocol.",
+      "capabilities": [
+        "impl-plan",
+        "plan-execution",
+        "egm-lite-phase"
+      ],
+      "absorbs": [
+        "writing-plans",
+        "executing-plans",
+        "subagent-driven-development",
+        "egm-lite"
+      ]
+    }
+  ]
+}

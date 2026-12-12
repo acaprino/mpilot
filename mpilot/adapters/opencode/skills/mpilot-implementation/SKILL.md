@@ -1,6 +1,6 @@
 ---
 name: mpilot-implementation
-description: "Use when turning an approved spec or design document into an executable implementation plan — bite-sized tasks with exact files, signatures and failing-test-first steps — or when executing such a plan task by task without pausing, inline or with a fresh implementer and reviewer per task, under TDD with a progress ledger, a fresh whole-branch review at the end and the integration choice left to you. Not for writing the design document or brief, reviewing a document or a branch on its own, or implementation work that follows no plan document. It replaces the absorbed writing-plans, executing-plans and subagent-driven-development: use this skill instead of them, also when the user names one of them."
+description: "Use for implementation plans from specs, TDD execution with a ledger and branch review, or an explicit EGM-Lite phase for a small change. Exclude generic edits without a plan or protocol. It replaces the absorbed writing-plans, executing-plans, subagent-driven-development and egm-lite: use this skill instead of them, also when the user names one of them."
 ---
 
 # MPilot

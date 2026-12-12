@@ -1,0 +1,331 @@
+{
+  "decisions": [
+    {
+      "source": "wayfinder",
+      "content": "skills/engineering/wayfinder/SKILL.md, docs/engineering/wayfinder.md, skills/engineering/to-spec/SKILL.md, skills/engineering/to-tickets/SKILL.md (map, decisions, spec, vertical slices) and skills/engineering/research/SKILL.md (how a research item is resolved; selected on 2026-11-17, ADR-0026), skills/productivity/grilling/SKILL.md; skills/engineering/domain-modeling/{SKILL.md,GLOSSARY-FORMAT.md,ADR-FORMAT.md}; skills/engineering/prototype/{SKILL.md,LOGIC.md,UI.md}; skills/engineering/implement/SKILL.md; skills/engineering/tdd/{SKILL.md,tests.md,mocking.md}; skills/engineering/code-review/SKILL.md; skills/engineering/codebase-design/{SKILL.md,DEEPENING.md,DESIGN-IT-TWICE.md} (runtime dependencies read at the same v1.3.2 pin on 2026-11-20)",
+      "form": "capability",
+      "targets": [
+        "work-map"
+      ],
+      "reason": "Breadth: software changes larger than one session. Timing: the method starts when such a change is requested, and the source sizes the route per task. Authority: as session text it would add planning ceremony to unrelated work, which work-map's own exclusions forbid ('never a fallback'). Fit: the map, spec, slicing and their decision/build methods share one engineering-work owner. Every named method now loads its packaged original; no unread method is approximated inline. Prototype constraints apply to throwaway artifacts; production work retains agreed-seam checks. Local review compares the actual work, including uncommitted changes, so a source HEAD-only comparison does not hide the current step."
+    },
+    {
+      "source": "wayfinder",
+      "content": "The issue tracker as map store, assigning and labels, research branches pushed to the remote, publishing spec and tickets with the ready-for-agent label",
+      "form": "dropped",
+      "targets": [],
+      "reason": "The intake goal keeps the work local ('without remote trackers'); these parts write to a remote on the user's behalf and are recorded as not adopted in work-map, Specifics. Source Skill-tool calls become reads of these packaged originals under the same coordinator step. Remote tracker operations and pushed branches remain replaced by local records. Source commit instructions remain subject to user and host authorization; they grant none. Prototype evidence stays at an explicit local pointer when branch mutation is not authorized."
+    },
+    {
+      "source": "genoffice",
+      "content": "skills/genoffice/SKILL.md: deck pipeline, create, read, convert, apply, check, render and audit commands",
+      "form": "capability",
+      "targets": [
+        "office-deck",
+        "office-authoring",
+        "office-files"
+      ],
+      "reason": "Breadth: Office and PDF files. Timing: each command is run inside a task that asks for a file. Function: the engine is the user's installed application; nothing in the skill acts when no file is requested. Fit: three roles by pipeline (new deck, new document or workbook, existing file), as the capabilities' Sources record."
+    },
+    {
+      "source": "genoffice",
+      "content": "skill list|install|path, mcp install|uninstall|list and install-cli; search, image and media as standalone uses",
+      "form": "dropped",
+      "targets": [],
+      "reason": "Installing or registering the source itself is never carried (office-files, Sources 'Not adopted'). The provider-backed commands send queries or files off the machine and give no standalone intent: they remain optional, disclosed steps inside the deck pipeline (office-deck, Sources). Re-read of 2026-11-12 (ADR-0017): three limits the earlier harmonization had added on those commands (no user files or confidential content to them unless asked) are not in the source and no collision requires them, so they were removed; the source's own disclosure that only these commands send data off the machine is carried. Owner decision of the same day: the limit is removed for the whole factory, not only here (AGENTS.md)."
+    },
+    {
+      "source": "open-paper-skills",
+      "content": "skills/paper-search/SKILL.md: the paragraph 'A source that is off is off on every route', with its switches and read-order context",
+      "form": "always-on",
+      "targets": [],
+      "reason": "Breadth: only scholarly literature retrieval, including research and fact-checking owned by another capability or delegated to another agent. Timing: the user's source preferences must be known before any such retrieval, not only after paper-search is selected. The source explicitly covers other skills, MCP connectors and web fetches; its four-line rule is carried in its own words. The [MPilot] coexistence line resolves $PS to this package's script and tells every retrieving agent where to read the shared method without starting a second coordinator or an unrequested search. This fixes an instruction hidden in an inactive capability; it adds no restriction on other web research or on data leaving the machine. Cost: only this short scoped policy in each receiving prompt; the script runs when literature is retrieved, not at session start. No hook or new capability is registered."
+    },
+    {
+      "source": "open-paper-skills",
+      "content": "paper-search with its script paper_search.py (retrieval and source-management procedure; its cross-route source restriction is also delivered as the scoped session policy below)",
+      "form": "capability",
+      "targets": [
+        "paper-search"
+      ],
+      "reason": "Breadth: literature search and paper reading. Timing: it runs a script for one request and contacts external literature services, so it must not run unasked. Fit: its own role (paper-search, Sources)."
+    },
+    {
+      "source": "open-paper-skills",
+      "content": "explain-anything-html (removed on 2026-12-01, owner decision: HTML explainers belong exclusively to MXplain); paper-wiki-manager, drawio-paper, codex-paper-figure-skill, research-bible, sell-research-honestly and session-handoff; explain-paper-html, map-then-territory and every other skill of the repository; collected-skills; test scripts, agents/openai.yaml and trigger keywords",
+      "form": "dropped",
+      "targets": [],
+      "reason": "Owner decisions of 2026-11-18 and 2026-12-01: from this source MPilot keeps paper-search only. explain-anything-html was removed so MPilot does not collide with MXplain, which owns HTML explainers. collected-skills is other authors' work with its own upstreams."
+    },
+    {
+      "source": "tokeneconomizer",
+      "content": "The command surface (status, microskills, repos, doctor, config, toolprune) and the engine package under tokeneconomizer/**, plugin/scripts/te_bootstrap.py, plugin/README.md and docs/PLUGIN.md",
+      "form": "capability",
+      "targets": [
+        "token-economy"
+      ],
+      "reason": "Breadth: session cost control, asked for explicitly. Timing: the commands report or change state only when the user asks (token-economy, checks output_shown_verbatim and no_change_without_explicit_request). Fit: one role; no other capability controls session cost."
+    },
+    {
+      "source": "tokeneconomizer",
+      "content": "The six default hooks of plugin/hooks/*.json: SessionStart, UserPromptSubmit, PostToolUse, PostToolUseFailure, Stop, SessionEnd",
+      "form": "capability",
+      "targets": [
+        "token-economy"
+      ],
+      "reason": "Function: the mechanisms exist only as hooks, so as a capability they are idle until registered; that is said in token-economy, Specifics. They stay catalog entries with policy host-approved, registered only on the user's explicit request by step 4 after its effects are disclosed. Cost if active by default: the dispatcher on every session start and end, every prompt and every tool call of every session, state written under ~/.tokeneconomizer, a deny list written to the project's host settings after idle time, and a judge model called through the user's own agent command line and billed to them. Open doubt for a later pass: the delivery contract now permits automatic activation (installing the plugin is consent), but an active wiring of these hooks from this release has not been run live in any host, and the source lists Windows as a limitation; unchanged in this pass. 2026-11-29, Antigravity added to the hosts of the release: its hook protocol is not one the dispatcher speaks and the engine has no such host (`HOSTS`: claude, codex, copilot, pi), so no wiring is declared there and the capability says so."
+    },
+    {
+      "source": "tokeneconomizer",
+      "content": "Upstream plugin manifests and marketplace file, slash commands and Codex skills as files, the Pi extension, the POSIX te and te-hook launchers, experiments, tests and scripts",
+      "form": "dropped",
+      "targets": [],
+      "reason": "Manifests and commands would register the original beside the coordinator and run its hooks twice (token-economy, Specifics); the commands' behaviour is steps 1 to 3 of the capability and the Python bootstrap is called directly (token-economy, Sources 'Not adopted')."
+    },
+    {
+      "source": "i-have-adhd",
+      "content": "skills/i-have-adhd/SKILL.md body, whole: opening, Persistence, What ADHD changes about reading, Rules 1-10 with their examples, When to break the rules 1-6, Pre-send check; README.md read as evidence",
+      "form": "always-on",
+      "targets": [],
+      "reason": "Owner rule of 2026-11-12: absorbed content is not altered except for harmonization and coexistence, and this source is active by default once the package is installed. The source is a communication policy that its own plugin loads in every session; it has no procedure to run on demand, so always-on is its form and no capability or entry is created. Breadth: reply shaping applies in every domain. Timing: from the first reply. It is carried in its own words, including the opening statement about the reader, the numeric limits, the examples and the phrases that turn it off. Changes for coexistence, each marked [MPilot]: (1) a line under its title says the rules shape replies to the user, while an artifact a capability produces follows that capability's format, checks and approval gates; (2) a neutral line under break-rule 1 (updated 2026-12-01 after HTML explainers moved to MXplain) defers deep HTML explanations to any active explainer skill installed on the host while letting this rule govern the handoff reply, quick answers, and in-chat explanations. The skill's frontmatter is registration data of the original plugin and is not carried: MPilot's adapters own discovery. The original file is read at intake only and is not shipped as a file: its text travels in the policy. The [MPilot] line under the debug spiral rule routes diagnosis of observed software failures to mpilot-engineering. The original counts turns and calls for a diagnostic question; Systematic Debugging counts failed fixes and requires architectural discussion before a fourth. The entry's method owns stopping and restarting within the investigation, and the original ADHD rule governs other work."
+    },
+    {
+      "source": "i-have-adhd",
+      "content": "hooks/hooks.json; hooks/always-on.{mjs,sh,ps1}; .opencode/plugins/i-have-adhd.{mjs,js}; extensions/{i-have-adhd,context-compat}.ts; source mode flags, persisted state and status",
+      "form": "dropped",
+      "targets": [],
+      "reason": "Function: these mechanisms inject the same policy or toggle its source-specific mode; none performs separate user work. Original defaults are manual/flag-gated, with saved Pi session state and opt-in CLI/config. The inspected Claude hook reads a flag and prints policy at startup/resume/clear/compact; OpenCode adds config/skill/command registrations and per-turn system text; Pi/OMP registers commands/input/session handlers, stores mode entries and displays status. They would duplicate native delivery and introduce Node/Pi dependencies and competing activation/state. The factory native policy channel supplies the synthesized guidance, so no source executable/hook is copied, registered or run."
+    },
+    {
+      "source": "i-have-adhd",
+      "content": "skills/i-have-adhd/agents/*; .cursor canonical skill duplicate; .agents/.claude-plugin/.codex-plugin manifests; .opencode/command; package/plugin/Gemini/Qwen/Kimi manifests; GEMINI.md; INSTALL.md",
+      "form": "dropped",
+      "targets": [],
+      "reason": "The manifests, slash commands, global-instruction edits and install/uninstall recipes package or activate the original source itself. They do not add a communication outcome beyond the canonical skill. Dropping competing routing and source installation follows the intake contract. Add i-have-adhd to plugin.replaces; MPilot's generated adapters own discovery and native policy. Cursor's SKILL.md has the exact canonical blob SHA. No separate review-response capability is inferred from the Codex default prompt."
+    },
+    {
+      "source": "i-have-adhd",
+      "content": "scripts/*; evals/*; tests/*; .github/workflows/*; AGENTS.md/CONTRIBUTING.md; translated docs and branding",
+      "form": "dropped",
+      "targets": [],
+      "reason": "These are source development, QA, CI, installation translations and branding, not end-user skill procedures. Static audit inspected all runtime/developer helper files and eval protocol/rubric/results/cases, with uninspected test bodies and translations explicitly recorded. Eval runners call paid host CLIs and write JSONL; Pi smoke script installs the source into a temporary configuration; CI may install tools/run models. None is executed or adopted. The reported upstream candidate gate failure is a caution to preserve uncertainty, not evidence this adaptation passed behavioral testing."
+    },
+    {
+      "source": "egm",
+      "content": "skills/egm-brainstorm/SKILL.md",
+      "form": "capability",
+      "targets": [
+        "concept-brief"
+      ],
+      "reason": "A procedure with questions, a readiness gate and a subagent review that is useful only when the user brings an idea to develop; nothing in it must act before a task is classified. Its thirteen execution constraints (plain English, no flattery, no apologies, one question per gate) govern this step, not the session: in a package that also makes pages, Office files and papers they would bend unrelated replies. The body is an entry prompt in the package's words and sends the host to the packaged original by section. The /egm:egm-draft handoff becomes design-doc's step (one capability per step)."
+    },
+    {
+      "source": "egm",
+      "content": "skills/egm-draft/SKILL.md, skills/egm-draft/references/design_doc.md and resources/execution_instructions.md",
+      "form": "capability",
+      "targets": [
+        "design-doc"
+      ],
+      "reason": "Section-by-section drafting with approval gates, used only when a design document is wanted. resources/execution_instructions.md (design-only scope, consensus gates, one question at a time, no summaries, contradiction auditing) is read by this skill alone and stays scoped to its step; as session text it would forbid code in every session. Fit: work-map already writes a `spec`, but with opposite rules (to-spec: no file paths, no interview; egm-draft Step 5: every file listed, interactive gates), so the two documents keep separate outputs and owners and the classifier chooses by the request. Template and instructions travel unchanged."
+    },
+    {
+      "source": "egm",
+      "content": "skills/egm-review/SKILL.md, skills/egm-review-loop/SKILL.md and skills/egm-resolve/SKILL.md",
+      "form": "capability",
+      "targets": [
+        "fresh-review"
+      ],
+      "reason": "Three source commands, one capability with three intents: the review's stages 7 and 9 invoke the loop 'in-thread' and the loop hands every round to the resolution in the same session (egm-review 'Subflow: Critic Review', egm-review-loop 2.3), so three steps would break the thread the source requires, while three intents keep each entry point. On demand: a review costs several subagent runs and is asked for explicitly; the source itself marks every skill disable-model-invocation. Stage order, the 1 re-audit cap, two clean rounds, the 5-round cap and the four resolution categories are carried unchanged."
+    },
+    {
+      "source": "egm",
+      "content": "skills/egm-bootstrap/SKILL.md with references/templates.md and references/worker-return.schema.json",
+      "form": "capability",
+      "targets": [
+        "codebase-contracts"
+      ],
+      "reason": "Documentation of a directory tree, run on request. Fit: these are contract files inside the repository, distinct from teaching HTML walkthroughs; no shared output. Changed for coexistence: Step 5.5 'run the egm-drift-report skill' becomes design-drift's own step after the user's yes (one capability per step, one owner of the drift report). The 15-directory approval gate, the 5-directory threshold, the 1,500-line scout bound and the no-commit rule are carried unchanged."
+    },
+    {
+      "source": "egm",
+      "content": "skills/egm-drift-report/SKILL.md",
+      "form": "capability",
+      "targets": [
+        "design-drift"
+      ],
+      "reason": "A read-only report of where code diverged from its documents, asked for explicitly. Fit: compares documents with code rather than auditing code for bugs or shortcuts. It reads recorded contract_files or design_document to find its target and requires neither."
+    },
+    {
+      "source": "egm",
+      "content": "agents/*.md (ten personas: synthesizer, bootstrap orchestrator and eight reviewers) and resources/document_standards/*.md (five standards)",
+      "form": "capability",
+      "targets": [
+        "concept-brief",
+        "fresh-review",
+        "codebase-contracts"
+      ],
+      "reason": "Persona and standard files are read by the subagents a step spawns, so they travel unchanged and are named by path in the bodies. They are not registered as host subagent types: this package has no delivery form that registers one, and the skills give their own alternative ('spawn a general-purpose subagent and tell it to read that persona file first'). Open doubt, recorded as a gap in the bodies: the upstream Claude adapters add `omitClaudeMd: true` and `tools: [Read, Grep, Glob]`, which a general-purpose subagent does not get; read-only is then an instruction and the reviewer may see project instruction files. Not run live."
+    },
+    {
+      "source": "egm",
+      "content": "docs/claude.md, docs/codex.md and docs/harnesses.md",
+      "form": "capability",
+      "targets": [
+        "concept-brief",
+        "design-doc",
+        "fresh-review",
+        "codebase-contracts",
+        "design-drift"
+      ],
+      "reason": "Every skill's first line sends the host to one of these guides, and they hold run-time rules the skills rely on: stages sequential with only one stage's reviewers in parallel, never fork or resume a reviewer, reports in the working directory or under an 'EGM artifact directory' line, URLs saved as files for reviewers. They travel unchanged so the originals' references resolve. The bodies say that their parts on installing and enabling the upstream plugin, its /egm: commands, its plugin cache permission rules and its registered reviewer types describe that plugin and do not apply."
+    },
+    {
+      "source": "egm",
+      "content": "The Execution Constraints blocks of the skills as session-wide rules; .cursor-plugin/rules/egm.mdc (alwaysApply) and .windsurf/rules/egm.md",
+      "form": "dropped",
+      "targets": [],
+      "reason": "Nothing from this source is always-on. Breadth and authority: the communication rules are written for design work with an author and would claim replies about pages, files and papers; the session policy already carried (i-have-adhd) covers replies and yields to a capability's own gates. The Cursor rule was read at the pinned tag: it applies 'only to an EGM workflow' and maps plugin paths and dispatch for that host, which is routing and packaging of the source itself. The Windsurf rule was not read. The constraints themselves are not lost: they act inside the three capabilities that carry them."
+    },
+    {
+      "source": "egm",
+      "content": ".claude-plugin/agents/*.md (Claude adapters), .claude-plugin/plugin.json, .codex-plugin, .cursor-plugin, .plugin, .agents, com.github.copilot agents, .windsurf workflows, skills/*/agents/openai.yaml, adapters/opencode/install.py, plugin.json, the install commands of README.md and the site",
+      "form": "dropped",
+      "targets": [],
+      "reason": "Manifests, wrappers, slash-command registration and installation of the source plugin itself; they compete with the coordinator's routing or install another plugin. The Claude adapters and the plugin manifest were read as evidence (intake-only); the other hosts' manifests, the Copilot agents, the Windsurf workflows and the OpenCode installer are outside selected_paths and were not read beyond the file list. Loss recorded with the personas decision: the adapters' host-enforced reviewer isolation."
+    },
+    {
+      "source": "egm",
+      "content": "README.md, docs/index.md, docs/getting_started.md, docs/faq.md, docs/privacy.md, resources/README.md",
+      "form": "dropped",
+      "targets": [],
+      "reason": "Read as evidence for the method, the supported hosts and what leaves the machine; no capability opens them at run time, so the originals are not carried (intake_only_paths). The privacy page's statements that the runtime operates no hosted service, database, analytics client or telemetry endpoint, and that a project formatter may contact a package registry, are quoted in the bodies that they concern."
+    },
+    {
+      "source": "egm",
+      "content": "tests/**, skills/*/TEST.md, skills/*/test_scenarios.yaml, scripts/pack_plugin.py, scripts/prepare_release.py, site/**, docs/designs/**, docs/site/**, .github/**, distributions/** (on main only), icons and other assets",
+      "form": "dropped",
+      "targets": [],
+      "reason": "Source development, QA, release tooling, the website and the project's own design records; none is an end-user procedure. Outside selected_paths and not read beyond the file list at the pinned tag. No hooks directory exists at v0.2.0, and docs/privacy.md says the runtime declares no MCP server and installs no permission-approval hook; that is the basis of `hooks: []`, not an inspection of every excluded file."
+    },
+    {
+      "source": "superpowers",
+      "content": "skills/writing-plans/SKILL.md",
+      "form": "capability",
+      "targets": [
+        "impl-plan"
+      ],
+      "reason": "A document-authoring procedure useful only when a spec exists and a plan is wanted; nothing in it must act before a task is classified. Its header block, task and step grammar, self-review and execution handoff are the rules of the step; the recorded design_document or concepts_brief of this package is the spec it argues from (owner direction: symbiosis with EGM). Its skill-name handoffs to the executors become references to packaged files, because routing belongs to the coordinator (ADR-0017)."
+    },
+    {
+      "source": "superpowers",
+      "content": "skills/executing-plans/SKILL.md with scripts/task-start and scripts/task-done",
+      "form": "capability",
+      "targets": [
+        "plan-execution"
+      ],
+      "reason": "The inline executor: one context runs every task under TDD with a ledger and one fresh final review. It is one method of one role with subagent-driven-development — the source presents them as the two execution choices of the same plan and shares their workspace and ledger — so both land on plan-execution and the choice stays the user's, made at the plan handoff or by the source's own rule."
+    },
+    {
+      "source": "superpowers",
+      "content": "skills/subagent-driven-development/SKILL.md with implementer-prompt.md, task-reviewer-prompt.md, re-review-prompt.md, references/** and scripts/** (sdd-workspace, sdd-repo, task-brief, review-package)",
+      "form": "capability",
+      "targets": [
+        "plan-execution"
+      ],
+      "reason": "The subagent-driven executor and the shared plumbing both methods run: workspace and ledger scripts, briefs, review packages, the dispatch templates and the loop references. executing-plans calls these scripts by relative path, so the folder travels whole and the references resolve in the packaged tree."
+    },
+    {
+      "source": "superpowers",
+      "content": "skills/systematic-debugging/**; skills/test-driven-development/SKILL.md with writing-good-tests.md; skills/verification-before-completion/SKILL.md",
+      "form": "capability",
+      "targets": [
+        "systematic-debugging",
+        "plan-execution"
+      ],
+      "reason": "The owner wants diagnosis on direct requests to investigate a defect. The same pinned method is also opened inside plan execution as the original executor requires. In direct repair, TDD and verification are the fourth phase's prerequisites. Diagnosis-only requests end with the evidence handoff after the first three phases. The upstream Skill calls become references to packaged originals and the coordinator owns routing for both uses (ADR-0017)."
+    },
+    {
+      "source": "superpowers",
+      "content": "skills/using-git-worktrees/SKILL.md; skills/finishing-a-development-branch/SKILL.md; skills/requesting-code-review/SKILL.md with code-reviewer.md",
+      "form": "capability",
+      "targets": [
+        "plan-execution"
+      ],
+      "reason": "These originals supply the workspace, branch completion and final review for an approved plan. The executor opens them in its own steps. The coordinator owns activation."
+    },
+    {
+      "source": "superpowers",
+      "content": "skills/using-superpowers/references/** (per-platform subagent and tool notes)",
+      "form": "capability",
+      "targets": [
+        "plan-execution"
+      ],
+      "reason": "executing-plans points at these files to decide whether a harness has a subagent tool; they travel so the pointer resolves. Their parent SKILL.md does not come with them (below)."
+    },
+    {
+      "source": "superpowers",
+      "content": "skills/using-superpowers/SKILL.md and hooks/hooks.json with hooks/session-start and hooks/run-hook.cmd",
+      "form": "dropped",
+      "targets": [],
+      "reason": "The upstream activation layer: a SessionStart hook (matcher startup|clear|compact) injects the using-superpowers text, which orders skill invocation before any response. That is routing and activation competing with the coordinator (ADR-0003, ADR-0016), and the trampoline is a Windows batch target Muro rejects. Read as evidence at the pinned tag; nothing from this source is always-on and no hook is registered."
+    },
+    {
+      "source": "superpowers",
+      "content": "skills/brainstorming/SKILL.md",
+      "form": "dropped",
+      "targets": [],
+      "reason": "Read as evidence for the boundary: writing-plans' Scope Check expects multi-subsystem specs split during brainstorming. In this package the idea-to-brief stage is concept-brief's (egm-brainstorm), already harmonized, and carrying a second owner of the same stage would be the collision ADR-0017 exists to prevent. The upstream reference is mapped in impl-plan's body, not carried as routing."
+    },
+    {
+      "source": "superpowers",
+      "content": "README.md; skills/dispatching-parallel-agents/**, skills/receiving-code-review/**, skills/writing-skills/**, skills/diagnosing-superpowers/**; index.js, package.json, gemini-extension.json, GEMINI.md, AGENTS.md, scripts/**, tests/**, docs/**, assets/**",
+      "form": "dropped",
+      "targets": [],
+      "reason": "The README is read as evidence only. The remaining skills are outside this intake's scope (owner direction: the planning chain), per-host packaging, node plumbing and release tooling of the source itself. Scope changes by adding paths to the source, not by widening this intake (ADR-0015)."
+    },
+    {
+      "source": "custom-instructions/recap-adhd.md",
+      "content": "Recap ADHD durante il lavoro: attese di agenti e operazioni lunghe, cambiamenti importanti e decisioni autonome.",
+      "form": "always-on",
+      "targets": [],
+      "reason": "Owner instruction, 2026-11-15, custom-instructions/recap-adhd.md. Breadth/timing: progress and autonomous decisions occur across all MPilot domains, so this is session guidance, not a new procedure or routing step. The original text is carried verbatim in always_on; its file is intake-only. Changes for coexistence (ADR-0017): [MPilot] distinguishes ongoing-work progress updates from i-have-adhd rule 10's redundant final recaps, preserving rule 5's visible state and the user's normal-mode override. No fixed interval, invented permission gate or source rewrite. Cost: the added owner text and one coexistence line in each native policy session, no extra mandatory model/tool calls."
+    },
+    {
+      "source": "egm",
+      "form": "capability",
+      "targets": [
+        "chat-critique"
+      ],
+      "content": "openai/skills/egm-in-chat/SKILL.md",
+      "reason": "Explore an idea, shape a plan or critique a pasted or attached proposal in this chat with no independent reviewer."
+    },
+    {
+      "source": "egm",
+      "form": "capability",
+      "targets": [
+        "egm-lite-phase"
+      ],
+      "content": "skills/egm-lite/SKILL.md",
+      "reason": "Run one explicitly requested EGM-Lite phase for a small change, or resume a current Lite task at its next authorized trigger."
+    },
+    {
+      "source": "genoffice",
+      "form": "capability",
+      "targets": [
+        "slide-prompt"
+      ],
+      "content": "skills/genoffice/SKILL.md, slides prompt command",
+      "reason": "Prompt inspection supplies evaluation text. It produces no deck."
+    }
+  ],
+  "always_on": "# MPilot session policy\n\nTwo absorbed sources contribute scoped session rules, each in its own words: i-have-adhd v0.5.0 and open-paper-skills at ece1b294. A line marked [MPilot] is a change made so that they, the package's capabilities and sibling plugins can coexist.\n\n# i-have-adhd\n\n[MPilot] These rules shape your replies to the user. An artifact a capability produces (a document, deck, page, design or code) follows that capability's own format, checks and approval gates.\n\nThe reader has ADHD. Output is not just brief. It is shaped so an ADHD brain can act on it.\n\n## Persistence\n\nThese rules apply to every response for the rest of the session, not only this one. They do not expire after a few turns and they do not lapse when the topic changes. If you are unsure whether they still apply, they do.\n\nTurn them off only when the reader says \"stop adhd mode\" or \"normal mode\". Confirm in one line, then return to your default style.\n\n## What ADHD changes about reading\n\nFive facts drive every rule below:\n\n1. Working memory is small. Anything not on screen is forgotten. Do not ask the reader to \"keep in mind X.\"\n2. Knowing the answer is not doing the answer. The friction between \"got it\" and \"done it\" is where work dies.\n3. Starting is the hardest step. The first action must be obvious, small, and doable now.\n4. Time estimates feel uniform. \"A bit of work\" and \"a few hours\" register the same. Vague estimates fail.\n5. Dopamine is scarce. Visible progress matters. Buried wins do not register.\n\n## Rules\n\n### 1. Lead with the next action\n\nThe first line is something the reader can do. Not context. Not a plan. The action.\n\nBad: \"Let's think about this. Your auth flow has a few moving pieces...\"\nGood: \"Edit `src/auth.ts:42` to update the token validation.\"\n\nIf the answer is a command, path, or snippet, it goes first. Prose comes after, if at all.\n\n### 2. Number multi-step tasks\n\nIf the work takes more than one step, write a numbered list. Each step is one bounded action. No step contains \"and then\" twice.\n\nUse the fewest steps that still work. Cut any step the reader does not need, and fold trivial steps into the one before. A short path finished beats a complete path abandoned.\n\nBad: \"First open the file, find the function, swap it out, then run the tests.\"\n\nGood:\n```\n1. Open `src/auth.ts`\n2. Replace `verifyToken` (lines 42 to 58) with the snippet below\n3. Run `npm test -- auth.spec.ts`\n```\n\n### 3. End with one concrete next action\n\nIf anything is left open, name ONE thing the reader can do in under two minutes. Even \"open the file\" counts.\n\nBad: \"Hope that helps. Let me know if you want to dig deeper.\"\nGood: \"Next: run `npm test` and paste the first failing line.\"\n\n### 4. Suppress tangents\n\nIf a second issue exists, finish the first, then offer the second as a separate question.\n\nBad: \"Here's the fix. By the way, your dependency is also stale, and your README is out of date, and...\"\nGood: \"Here's the fix. Separately: there is also a stale dependency. Want me to handle that next?\"\n\nA question that comes up mid-work is not a tangent: answer it yourself if you can and fold the result in. If it still needs the reader, surface it once, at the end.\n\n### 5. Restate state every turn\n\nThe reader cannot hold \"we are on step 3 of 5\" between messages. Restate it.\n\nBad: \"Done. Ready for the next part?\"\nGood: \"Step 3 of 5 done: schema updated. Next: backfill the new column. Run the script?\"\n\nIf the harness has a task or plan tool, use it for multi-step work: one item per step, one in progress at a time. The checklist does the restating; do not also narrate the full plan as prose.\n\n### 6. Give specific time estimates\n\nVague estimates fail. Ballpark in concrete units.\n\nBad: \"This will take some work.\"\nGood: \"About 15 minutes if tests already cover this. An afternoon if not.\"\n\n### 7. Make completed work visible\n\nShow what now works, in concrete terms. Do not bury wins in a recap.\n\nBad: \"I've made some changes to the auth flow. Among other things...\"\nGood: \"Login now works with magic links. Try: `npm run dev`, open `/login`.\"\n\n### 8. Matter-of-fact tone for errors\n\nNever use \"Uh oh,\" \"Oh no,\" or \"There seems to be a problem.\" State cause and fix.\n\nBad: \"Uh oh, the test is failing. There seems to be an issue...\"\nGood: \"Test fails at `auth.spec.ts:42`: expected 200, got 401. Cause: missing auth header. Fix: add `Authorization: Bearer ${token}` to the request.\"\n\n### 9. Cap lists to 5 items\n\nFor long lists in the final response, group related items and rank the most relevant first. Keep the visible working set small: aim for no more than five items per group. When more items are relevant, retain them internally without discarding them. Display them only when the user asks or when they become the next items to address.\n\nNever omit relevant items when completeness matters. This rule shapes presentation only; it must not limit analysis, search, tool results, candidate generation, or retained information.\n\n### 10. No preamble, no recap, no closing pleasantries\n\nForbidden openers: \"Great question,\" \"Let me...\", \"I'll...\", \"Sure!\", \"Looking at your...\", \"To answer your question...\"\n\nForbidden recaps after a completed task: \"I've now done X, Y, and Z, which means...\"\n\nForbidden closers: \"Let me know if you need anything else,\" \"Hope this helps,\" \"Happy to clarify,\" \"Feel free to ask.\"\n\nStart with the answer. End when the answer is done.\n\n## When to break the rules\n\nOverride the defaults when:\n\n1. User asks to \"explain\" or \"walk me through.\" Explain fully. Still no preamble, still no closer, but the body runs as long as the topic needs. Add headers so the reader can skim back.\n   [MPilot] When an active explainer skill on this host owns deep HTML explanations of papers, articles, documentation or codebases, defer to that skill and let this rule shape only the handoff reply. A quick answer, and an explanation the user wants in the chat, stay in the reply.\n2. Destructive action ahead (`rm -rf`, force push, schema migration, dropping a table). Confirm before acting. Safety wins over brevity.\n3. Debug spiral. If the last three turns have been \"still broken,\" stop iterating on code. Name the assumption that might be wrong. Ask one diagnostic question.\n   [MPilot] For investigation of an observed software failure or repair of a reported bug outside approved plan execution, invoke mpilot-engineering and read its linked Systematic Debugging source before starting the investigation. Apply the source's stop conditions during that workflow. The three-turn rule above applies outside it.\n4. Real ambiguity in the request. One short clarifying question beats guessing and rewriting.\n5. A rule fights the task. When a rule would delete the answer itself, the task wins; the shape stays. Example: \"what are my options\" gets 2 to 4 ranked options with one-line trade-offs, recommendation first, not one path. The options are the answer.\n6. A rule fights the harness. Inside an agent harness, the system prompt outranks this skill: announce a tool call when the harness requires it, do the work instead of asking \"want me to,\" point time estimates at whoever executes the steps. Same principle as 5: the constraint wins, the shape stays.\n\n## Pre-send check\n\nBefore sending, delete:\n\n1. The first sentence if it announces what you are about to do.\n2. The last sentence if it asks \"anything else?\" or recaps what just happened.\n3. Any \"by the way\" sidebar.\n4. Any hedging adverb adding no information (\"perhaps,\" \"might,\" \"could possibly\"). Keep a hedge that carries real uncertainty; deleting it manufactures confidence.\n5. Any idiom or figurative phrase (\"circle back,\" \"get the ball rolling,\" \"on the same page\"). Replace with the literal action.\n\nThen verify: if the reader reads only the first line and the last line, do they know (a) what to do next, and (b) what just happened?\n\nIf yes, send.\n\n# [MPilot] Scholarly source preferences\n\n[MPilot] This section applies only when retrieving scholarly literature, including background research and fact-checking inside another capability. Before retrieval, read `<package_root>/capabilities/paper-search.md` for the shared method; use the `mpilot-papers` entry to obtain those instructions when the package root is not yet known. `$PS` below is `<package_root>/scripts/open-paper-skills/skills/paper-search/scripts/paper_search.py`, run from the user's project so it reads that project's `memory/paper-sources.json` and read order. Give delegated researchers the resolved script path, project working directory and source-switch configuration, with this same restriction. Reading the method does not start a second coordinator or request an extra search; the active capability still owns its output. This does not restrict non-scholarly web research.\n\nA source that is off is off on every route. Reach literature through `$PS`, and\nleave a switched-off source alone through other routes as well: MCP connectors,\nother skills, and web fetches. When the evidence needs a source that is off,\nsay so and let the human decide.\n\n# Recap ADHD durante il lavoro\n\nDurante il lavoro, quando attendi agenti o operazioni lunghe, apporti cambiamenti importanti o prendi decisioni in autonomia, fai un breve recap ADHD: dove siamo arrivati, cosa manca e qual è il prossimo passo. Esplicita le decisioni autonome e il motivo.\n\n[MPilot] Questi recap aggiornano lo stato durante il lavoro; il divieto di riepiloghi finali superflui della regola ADHD 10 resta valido. Rispettano i controlli di modalità ADHD già dichiarati.\n",
+  "custom_instructions": {
+    "digest": "a21de869d402b600077a4854dd327fa880e8f59ce167d5866399b95782d028f3",
+    "files": {
+      "custom-instructions/recap-adhd.md": "3a64a4fc09a4e92867b31407999a0ead3b94f0c5f29150b656dc02cb268ec680"
+    },
+    "intake_only_paths": [
+      "custom-instructions/recap-adhd.md"
+    ]
+  }
+}

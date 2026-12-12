@@ -1,0 +1,580 @@
+{
+  "plugin": {
+    "slug": "mpilot",
+    "name": "MPilot",
+    "command": "mpilot",
+    "version": "0.0.7",
+    "language": "it",
+    "description": "Use when handling Office files (Word, Excel, PowerPoint), PDFs or GenOffice slide prompts, debugging crashes, hangs, regressions or flaky tests, planning or executing TDD work, writing briefs and design docs, reviewing them independently or in chat, running EGM-Lite, tracking code or README drift, researching papers or managing TokenEconomizer. Includes clipped slides, spreadsheet errors and costly sessions. Exclude UI design and HTML explainers.",
+    "replaces": [
+      "genoffice",
+      "paper-search",
+      "tokeneconomizer",
+      "i-have-adhd",
+      "egm",
+      "egm-brainstorm",
+      "egm-draft",
+      "egm-review",
+      "egm-review-loop",
+      "egm-resolve",
+      "egm-bootstrap",
+      "egm-drift-report",
+      "writing-plans",
+      "executing-plans",
+      "subagent-driven-development",
+      "systematic-debugging",
+      "egm-lite",
+      "egm-in-chat"
+    ]
+  },
+  "stack": {
+    "detectors": [],
+    "conflicts": []
+  },
+  "sources": [
+    {
+      "id": "wayfinder",
+      "repo_url": "https://github.com/mattpocock/skills.git",
+      "commit": "d1478fcb140db0b93c0c8df17bcfd311844749d0",
+      "pin": "release",
+      "release": "v1.3.2",
+      "license": "MIT",
+      "copyright": "Copyright (c) 2026 Matt Pocock",
+      "selected_paths": [
+        "skills/engineering/wayfinder/SKILL.md",
+        "docs/engineering/wayfinder.md",
+        "skills/engineering/to-tickets/SKILL.md",
+        "skills/engineering/to-spec/SKILL.md",
+        "skills/engineering/research/SKILL.md",
+        "skills/engineering/code-review/SKILL.md",
+        "skills/engineering/codebase-design/DEEPENING.md",
+        "skills/engineering/codebase-design/DESIGN-IT-TWICE.md",
+        "skills/engineering/codebase-design/SKILL.md",
+        "skills/engineering/domain-modeling/ADR-FORMAT.md",
+        "skills/engineering/domain-modeling/GLOSSARY-FORMAT.md",
+        "skills/engineering/domain-modeling/SKILL.md",
+        "skills/engineering/implement/SKILL.md",
+        "skills/engineering/prototype/LOGIC.md",
+        "skills/engineering/prototype/SKILL.md",
+        "skills/engineering/prototype/UI.md",
+        "skills/engineering/tdd/SKILL.md",
+        "skills/engineering/tdd/mocking.md",
+        "skills/engineering/tdd/tests.md",
+        "skills/productivity/grilling/SKILL.md"
+      ],
+      "excluded_paths": [
+        "skills/**/scripts/**",
+        "skills/**/agents/**",
+        "package-lock.json",
+        "package.json",
+        "examples/**"
+      ],
+      "omissions": [
+        {
+          "paths": [
+            "AGENTS.md",
+            "CLAUDE.md",
+            "CONTRIBUTING.md",
+            "GLOSSARY.md",
+            "docs/agents/triage-labels.md",
+            "docs/engineering/ask-matt.md",
+            "docs/engineering/code-review.md",
+            "docs/engineering/codebase-design.md",
+            "docs/engineering/diagnosing-bugs.md",
+            "docs/engineering/domain-modeling.md",
+            "docs/engineering/grill-with-docs.md",
+            "docs/engineering/implement-spec.md",
+            "docs/engineering/implement.md",
+            "docs/engineering/improve-codebase-architecture.md",
+            "docs/engineering/pr.md",
+            "docs/engineering/prototype.md",
+            "docs/engineering/research.md",
+            "docs/engineering/resolving-merge-conflicts.md",
+            "docs/engineering/retro.md",
+            "docs/engineering/setup-matt-pocock-skills.md",
+            "docs/engineering/tdd.md",
+            "docs/engineering/to-spec.md",
+            "docs/engineering/to-tickets.md",
+            "docs/engineering/triage.md",
+            "docs/engineering/wizard.md",
+            "docs/productivity/grill-me.md",
+            "docs/productivity/grilling.md",
+            "docs/productivity/handoff.md",
+            "docs/productivity/teach.md",
+            "docs/productivity/to-questionnaire.md",
+            "docs/productivity/wait-what.md",
+            "docs/productivity/writing-for-agents.md"
+          ],
+          "reason": "These references name the user's project files and directories: tracker instructions in AGENTS.md/CLAUDE.md, project standards in CONTRIBUTING.md, domain terms in GLOSSARY.md, and local specs/ADRs under docs/. The similarly named upstream documentation is not runtime input; the selected Wayfinder guide remains packaged. Tracker setup is not carried (work-map, Sources)."
+        },
+        {
+          "paths": [
+            "skills/engineering/research/agents/**"
+          ],
+          "reason": "Interface metadata of the research skill for a host's skill list (agents/openai.yaml). The package registers no absorbed original as a skill."
+        }
+      ],
+      "runtime_deps": [],
+      "intake": {
+        "goal": "Extract the local work-map protocol, decision handoffs and evaluation gates; extend it through build and review without remote trackers."
+      }
+    },
+    {
+      "id": "genoffice",
+      "repo_url": "https://github.com/genspark-ai/genoffice",
+      "commit": "347d901290cd7bd946ab7aadb4aeac8df9d862b1",
+      "pin": "release",
+      "release": "v0.14.625",
+      "license": "Apache-2.0",
+      "copyright": "Copyright 2026 Mainfunc, Inc.",
+      "selected_paths": [
+        "skills/genoffice/SKILL.md"
+      ],
+      "excluded_paths": [
+        "skills/recommended/**",
+        "ee/**",
+        "apps/**",
+        "packages/**",
+        "packaging/**",
+        "tools/**",
+        "scripts/**",
+        "e2e/**",
+        "fixtures/**",
+        "docs/**",
+        ".github/**"
+      ],
+      "runtime_deps": [
+        {
+          "name": "GenOffice desktop app with its genoffice command line",
+          "version": ">=0.9.0",
+          "license": "Apache-2.0 (external application, not bundled by Muro; installed at runtime from the official releases when missing)",
+          "bundled": false
+        }
+      ],
+      "intake": {
+        "goal": "Classify every outcome of the genoffice command-line skill (new decks, workbooks, Word and PDF documents, edits to existing files, conversion, extraction, editor handoff) into Office capabilities with their own checks. Keep the CLI an external user-installed dependency, mark the provider-backed search, image and media commands as data leaving the machine, and drop the skill, MCP and CLI installation or registration flows. The enterprise-licensed ee/ tree and the separate recommended scenario skills are out of scope."
+      }
+    },
+    {
+      "id": "open-paper-skills",
+      "repo_url": "https://github.com/pengqianhan/open-paper-skills",
+      "commit": "ece1b2946bc406353cbbab93e74be685b281b9aa",
+      "pin": "static",
+      "license": "MIT",
+      "copyright": "Copyright (c) 2026 pengqianhan",
+      "selected_paths": [
+        "skills/paper-search/SKILL.md",
+        "skills/paper-search/scripts/paper_search.py"
+      ],
+      "excluded_paths": [
+        "collected-skills/**"
+      ],
+      "omissions": [
+        {
+          "paths": [
+            ".gitignore"
+          ],
+          "reason": "A coincidence of name: paper_search.py names the .gitignore of the user's project, where the keys file is listed, not the repository's own."
+        }
+      ],
+      "runtime_deps": [
+        {
+          "name": "uv, or Python 3.11+ (standard library; optional truststore)",
+          "license": "External runtime, not bundled by Muro; installed at runtime from astral.sh when missing and wanted",
+          "bundled": false
+        }
+      ],
+      "intake": {
+        "goal": "Owner decision of 2026-12-01: keep only paper-search from this source (literature search and paper reading with per-source switches and packaged paper_search.py). explain-anything-html is removed because HTML explainers are owned exclusively by MXplain. Every other skill of the repository and collected-skills stay out."
+      }
+    },
+    {
+      "id": "tokeneconomizer",
+      "repo_url": "https://github.com/microsoft/TokenEconomizer",
+      "commit": "ec8ff5ec7ed5924520ee71b705a920ee64fe2918",
+      "pin": "release",
+      "release": "v0.1.0",
+      "license": "Apache-2.0",
+      "copyright": "TokenEconomizer authors (the upstream LICENSE carries no copyright line)",
+      "selected_paths": [
+        "tokeneconomizer/**",
+        "plugin/scripts/te_bootstrap.py",
+        "plugin/hooks/hooks.json",
+        "plugin/hooks/codex-hooks.json",
+        "plugin/hooks/copilot-hooks.json",
+        "plugin/README.md",
+        "docs/PLUGIN.md"
+      ],
+      "excluded_paths": [
+        "plugin/.claude-plugin/**",
+        "plugin/.codex-plugin/**",
+        "plugin/.github/**",
+        ".claude-plugin/**",
+        "plugin/slash-commands/**",
+        "plugin/codex-skills/**",
+        "plugin/pi/**",
+        "plugin/lib/tokeneconomizer",
+        "plugin/scripts/te",
+        "plugin/scripts/te-hook",
+        "plugin/package.json",
+        "experiments/**",
+        "tests/**",
+        "scripts/**",
+        "docs/assets/**",
+        "docs/ARCHITECTURE.md",
+        "CLAUDE.md"
+      ],
+      "omissions": [
+        {
+          "paths": [
+            ".claude-plugin/marketplace.json",
+            "plugin/.claude-plugin/**",
+            "plugin/.codex-plugin/**",
+            "plugin/.github/**",
+            "plugin/package.json",
+            "package.json",
+            "plugin/slash-commands/**",
+            "plugin/codex-skills/**",
+            "plugin/pi/**",
+            "plugin/scripts/te",
+            "plugin/scripts/te-hook",
+            "plugin/lib/**"
+          ],
+          "reason": "What registers and starts the original plugin on a host: manifests and the marketplace file, slash commands and Codex skills as files, the Pi extension, the POSIX te and te-hook launchers and the plugin's link to the package. They would register the original beside the coordinator and run its hooks twice; the commands' behaviour is steps 1 to 3 of token-economy, which calls the Python bootstrap directly (delivery.json; token-economy, Sources, which also records what is lost with the launcher). Activating the hooks by default, and the Pi extension with it, is an open delivery decision."
+        },
+        {
+          "paths": [
+            "pyproject.toml",
+            "scripts/build_plugin.py",
+            "tests/**",
+            "experiments/**"
+          ],
+          "reason": "Packaging, the build of the upstream plugin, the source's own tests and its benchmark experiments. Selected files name them as marker file names, in comments or as a build command for the original; no step of token-economy runs them."
+        },
+        {
+          "paths": [
+            ".gitignore",
+            "CLAUDE.md",
+            "README.md",
+            "docs/ARCHITECTURE.md",
+            "docs/assets/**"
+          ],
+          "reason": "The repository's presentation, its architecture note with its figures and its own agent instructions. plugin/probe.py writes a .gitignore in a probe folder and a tool catalogue quotes the name CLAUDE.md; docs/PLUGIN.md, which is selected, links the README. The capability opens none of them."
+        }
+      ],
+      "runtime_deps": [
+        {
+          "name": "Python 3.10+ (standard library)",
+          "license": "PSF runtime prerequisite, not bundled by Muro",
+          "bundled": false
+        },
+        {
+          "name": "The user's own agent command line (claude, codex, copilot or pi) for the loop guard's judge and the fact proposer",
+          "license": "External host application, not bundled by Muro; called only by hooks the user registered",
+          "bundled": false
+        }
+      ],
+      "intake": {
+        "goal": "Absorb TokenEconomizer's control surface and engine: the status, micro-skills, tool-pruning, settings and repository-state commands as one capability, with the engine packaged unchanged so those commands run from this plugin. Catalog its six default hooks as passive, host-approved entries and make registering or removing them an explicit user-requested action that first discloses their effects. Leave out the upstream plugin manifests, slash commands and skills as files, the Pi extension, experiments and tests."
+      },
+      "intake_only_paths": [
+        "tokeneconomizer/loopguard/README.md",
+        "tokeneconomizer/microskills/README.md",
+        "tokeneconomizer/plugin/README.md",
+        "tokeneconomizer/toolprune/README.md",
+        "tokeneconomizer/trace/README.md"
+      ]
+    },
+    {
+      "id": "i-have-adhd",
+      "repo_url": "https://github.com/ayghri/i-have-adhd.git",
+      "commit": "8347fdd7968f65f25748708f3baa59626b42dce5",
+      "pin": "release",
+      "release": "v0.5.0",
+      "license": "MIT",
+      "copyright": "Copyright (c) 2026 Ayoub Ghriss",
+      "selected_paths": [
+        "skills/i-have-adhd/SKILL.md",
+        "README.md"
+      ],
+      "excluded_paths": [
+        "skills/i-have-adhd/agents/**",
+        ".agents/**",
+        ".claude-plugin/**",
+        ".codex-plugin/**",
+        ".cursor/**",
+        ".github/**",
+        ".opencode/**",
+        "hooks/**",
+        "extensions/**",
+        "scripts/**",
+        "tests/**",
+        "evals/**",
+        "INSTALL.md",
+        "AGENTS.md",
+        "CONTRIBUTING.md",
+        "GEMINI.md",
+        "package.json",
+        "plugin.json",
+        "gemini-extension.json",
+        "qwen-extension.json",
+        "kimi.plugin.json",
+        "logo.png",
+        ".gitignore"
+      ],
+      "omissions": [
+        {
+          "paths": [
+            ".github/readme/**",
+            "AGENTS.md",
+            "INSTALL.md",
+            "logo.png"
+          ],
+          "reason": "Named only by README.md, which is read at intake and not packaged: translations of the README, the installation of the source itself and its logo. The package carries the communication policy, not the original's install paths (delivery.json)."
+        },
+        {
+          "paths": [
+            "CONTRIBUTING.md"
+          ],
+          "reason": "Contributor instructions describe maintenance. Session policy comes from the unchanged skill."
+        }
+      ],
+      "runtime_deps": [],
+      "intake": {
+        "goal": "Owner rule of 2026-11-12: carry the source's communication policy in its own words as permanent policy, active by default: the whole SKILL.md body with its rules, numeric limits, examples and exceptions. Change its wording only where coexistence with another source or the catalog requires it and record each change in delivery.json. Drop only redundant source activation/routing and source plugin installation. Preserve all supported communication outcomes without inventing an on-demand capability. Source-native hooks, transport, developer QA and installation instructions were statically inspected and are accounted for in delivery and verification evidence; none are executed or registered."
+      },
+      "intake_only_paths": [
+        "skills/i-have-adhd/SKILL.md",
+        "README.md"
+      ]
+    },
+    {
+      "id": "egm",
+      "repo_url": "https://github.com/google/elephant-goldfish-model",
+      "commit": "95a088f4348798a1e0053d026d27d9b4b81ec613",
+      "pin": "release",
+      "release": "v0.2.0",
+      "license": "Apache-2.0",
+      "copyright": "Copyright 2026 Google LLC (stated in the headers of the upstream files and on egm.dev; the upstream LICENSE carries no copyright line)",
+      "selected_paths": [
+        "skills/egm-brainstorm/SKILL.md",
+        "skills/egm-draft/SKILL.md",
+        "skills/egm-draft/references/design_doc.md",
+        "skills/egm-review/SKILL.md",
+        "skills/egm-review-loop/SKILL.md",
+        "skills/egm-resolve/SKILL.md",
+        "skills/egm-bootstrap/SKILL.md",
+        "skills/egm-bootstrap/references/templates.md",
+        "skills/egm-bootstrap/references/worker-return.schema.json",
+        "skills/egm-drift-report/SKILL.md",
+        "agents/**",
+        "resources/**",
+        "docs/claude.md",
+        "docs/codex.md",
+        "docs/harnesses.md",
+        "README.md",
+        "docs/index.md",
+        "docs/getting_started.md",
+        "docs/faq.md",
+        "docs/privacy.md",
+        ".claude-plugin/plugin.json",
+        ".claude-plugin/agents/**",
+        "skills/egm-lite/SKILL.md",
+        "openai/skills/egm-in-chat/SKILL.md"
+      ],
+      "excluded_paths": [
+        "skills/*/TEST.md",
+        "skills/*/test_scenarios.yaml",
+        "skills/*/agents/**",
+        "skills/*/assets/**",
+        "site/**",
+        "tests/**",
+        "scripts/**",
+        "adapters/**",
+        "distributions/**",
+        "docs/designs/**",
+        "docs/site/**",
+        "docs/assets/**",
+        ".github/**",
+        ".agents/**",
+        ".codex-plugin/**",
+        ".cursor-plugin/**",
+        ".windsurf/**",
+        ".gemini/**",
+        ".plugin/**",
+        "com.github.copilot/**",
+        "assets/**"
+      ],
+      "omissions": [
+        {
+          "paths": [
+            ".agents/plugins/marketplace.json",
+            ".claude-plugin/icon.png",
+            ".claude-plugin/marketplace.json",
+            ".codex-plugin/plugin.json",
+            "plugin.json",
+            "assets/icon.svg",
+            "docs/assets/**",
+            "skills/*/assets/icon.svg",
+            "skills/*/agents/openai.yaml"
+          ],
+          "reason": "Manifests, marketplace files, icons and per-skill interface metadata that package and register the source plugin itself on a host. They compete with the coordinator's routing or install another plugin (delivery.json). The reviewer definitions the skills name as agents/<file>.md are the root agents/ folder, which is selected."
+        },
+        {
+          "paths": [
+            ".github/PULL_REQUEST_TEMPLATE.md",
+            ".gitignore",
+            "AGENTS.md",
+            "TESTING.md",
+            "pyproject.toml",
+            "scripts/pack_plugin.py",
+            "tests/unit/**",
+            "skills/*/TEST.md",
+            "skills/*/test_scenarios.yaml",
+            "docs/releases.md",
+            "docs/verification/**"
+          ],
+          "reason": "Source development, QA and release tooling: none is an end-user procedure (delivery.json). The per-host docs name them as how to test or pack the original."
+        },
+        {
+          "paths": [
+            "docs/designs/**"
+          ],
+          "reason": "The project's own design records. The skills name docs/designs/ as the folder where the user's project keeps its design documents, not these files."
+        },
+        {
+          "paths": [
+            "docs/copilot.md",
+            "docs/cursor.md",
+            "docs/muse.md",
+            "docs/opencode.md",
+            "docs/directory.md"
+          ],
+          "reason": "Pages on installing and listing the source plugin on other hosts, linked from docs/harnesses.md. A capability never installs the original; this package's own adapters deliver it. Not read beyond the lines that link them."
+        },
+        {
+          "paths": [
+            "openai/skills/egm-in-chat/assets/icon.svg",
+            ".windsurf/workflows/**",
+            "docs/site/**"
+          ],
+          "reason": "Original icon, website pages and Windsurf command mirrors. MPilot registers the workflows in its existing entries."
+        }
+      ],
+      "runtime_deps": [],
+      "intake": {
+        "goal": "Trial intake of 2026-11-14. Absorb EGM's method: an idea is developed and a design document drafted in the session that holds the context, and documents are reviewed by reviewers that never saw the conversation. Carry the seven skills (brainstorm, draft, review, review loop, resolve, bootstrap, drift report) as on-demand capabilities, with the reviewer personas, the document standards and the three host guides the skills open packaged unchanged. Register nothing by itself: the source ships no hook and its always-on rule for another host is routing. Leave out the upstream manifests, per-host adapters and wrappers, the site, tests and release tooling; the README, the remaining docs and the Claude adapters are read as evidence only. Include the chat-only critique and the separately triggered EGM-Lite protocol. Never promote a same-context critique to independent review."
+      },
+      "intake_only_paths": [
+        "README.md",
+        "docs/index.md",
+        "docs/getting_started.md",
+        "docs/faq.md",
+        "docs/privacy.md",
+        "resources/README.md",
+        ".claude-plugin/plugin.json",
+        ".claude-plugin/agents/**"
+      ]
+    },
+    {
+      "id": "superpowers",
+      "repo_url": "https://github.com/obra/superpowers",
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "pin": "release",
+      "release": "v7.1.0",
+      "license": "MIT",
+      "copyright": "Copyright (c) 2025 Jesse Vincent (root LICENSE)",
+      "selected_paths": [
+        "skills/writing-plans/SKILL.md",
+        "skills/executing-plans/SKILL.md",
+        "skills/executing-plans/scripts/task-start",
+        "skills/executing-plans/scripts/task-done",
+        "skills/subagent-driven-development/SKILL.md",
+        "skills/subagent-driven-development/implementer-prompt.md",
+        "skills/subagent-driven-development/task-reviewer-prompt.md",
+        "skills/subagent-driven-development/re-review-prompt.md",
+        "skills/subagent-driven-development/references/**",
+        "skills/subagent-driven-development/scripts/**",
+        "skills/test-driven-development/SKILL.md",
+        "skills/test-driven-development/writing-good-tests.md",
+        "skills/systematic-debugging/**",
+        "skills/verification-before-completion/SKILL.md",
+        "skills/using-git-worktrees/SKILL.md",
+        "skills/finishing-a-development-branch/SKILL.md",
+        "skills/requesting-code-review/SKILL.md",
+        "skills/requesting-code-review/code-reviewer.md",
+        "skills/using-superpowers/references/**",
+        "skills/using-superpowers/SKILL.md",
+        "skills/brainstorming/SKILL.md",
+        "hooks/hooks.json",
+        "README.md"
+      ],
+      "excluded_paths": [
+        "skills/dispatching-parallel-agents/**",
+        "skills/receiving-code-review/**",
+        "skills/writing-skills/**",
+        "skills/diagnosing-superpowers/**",
+        "hooks/session-start",
+        "hooks/run-hook.cmd",
+        "hooks/hooks-cursor.json",
+        "index.js",
+        "package.json",
+        "gemini-extension.json",
+        "GEMINI.md",
+        "AGENTS.md",
+        "CODE_OF_CONDUCT.md",
+        "RELEASE-NOTES.md",
+        "scripts/**",
+        "tests/**",
+        "docs/**",
+        "assets/**"
+      ],
+      "omissions": [
+        {
+          "paths": [
+            ".gitignore",
+            "AGENTS.md",
+            "GEMINI.md",
+            "package.json"
+          ],
+          "reason": "Coincidences of name: the selected skills name files of the user's project (the workspace's .gitignore, the user's instruction files, a project's package.json), not the repository's own."
+        },
+        {
+          "paths": [
+            ".opencode/INSTALL.md",
+            "docs/README.kimi.md",
+            "docs/README.opencode.md",
+            ".version-bump.json",
+            "scripts/bump-version.sh",
+            "tests/**",
+            "skills/writing-skills/SKILL.md"
+          ],
+          "reason": "Named only by README.md, which is read at intake and not packaged: installing the source on other hosts, its release tooling, its own tests and a skill outside this intake (owner direction of 2026-11-14: the planning chain; delivery.json)."
+        },
+        {
+          "paths": [
+            "hooks/run-hook.cmd"
+          ],
+          "reason": "The launcher of the upstream SessionStart hook, which injects the using-superpowers text. That activation layer competes with the coordinator and is dropped (delivery.json); hooks.json is read at intake only."
+        },
+        {
+          "paths": [
+            "skills/brainstorming/builder-check-prompt.md",
+            "skills/brainstorming/visual-companion.md"
+          ],
+          "reason": "Parts of the brainstorming skill, whose SKILL.md is read at intake only to place the boundary of writing-plans. In this package the idea-to-brief stage is concept-brief's, from EGM; a second owner of that stage is not carried (delivery.json)."
+        }
+      ],
+      "runtime_deps": [],
+      "intake": {
+        "goal": "Intake of 2026-11-14, owner direction: the planning chain in symbiosis with EGM. A spec or design document of this package (design-doc, concept-brief) is what writing-plans argues from, and the plan it writes is what the two executors run task by task. Carry writing-plans as one capability and the two executors (inline and subagent-driven) as one, with the method texts they require \u2014 TDD, systematic debugging, verification before completion, git worktrees, finishing a branch, the code-reviewer template and the per-platform subagent notes \u2014 packaged unchanged as the files the step opens; their standalone upstream triggers are not part of this package's scope. Register nothing by itself: the upstream SessionStart hook injects skill routing and competes with the coordinator, so it and using-superpowers are read as evidence only, as are brainstorming (concept-brief's ground in this package) and the README. Leave out the remaining skills, the hook trampolines, the node packaging and the release tooling. Owner extension of 2026-12-06: expose systematic debugging for direct reports of a software failure and requests to fix its cause through mpilot-engineering. The upstream SessionStart routing stays intake-only. TDD and verification remain supporting methods of the selected procedure."
+      },
+      "intake_only_paths": [
+        "skills/using-superpowers/SKILL.md",
+        "skills/brainstorming/SKILL.md",
+        "hooks/hooks.json",
+        "README.md"
+      ]
+    }
+  ]
+}

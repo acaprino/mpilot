@@ -1,0 +1,26 @@
+{
+  "name": "mpilot",
+  "version": "0.0.7",
+  "type": "module",
+  "main": "./deepseek.mjs",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "muro": {
+    "command": "mpilot",
+    "servers": [
+      {
+        "name": "mpilot-coordinator",
+        "command": "python",
+        "args": [
+          "<package_root>/muro.py",
+          "coordinator-server"
+        ],
+        "env": {}
+      }
+    ],
+    "commands": []
+  }
+}

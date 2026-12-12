@@ -3,6 +3,7 @@ id: office-authoring
 role: document-authoring
 when: —
 after: []
+reads: ["literature_findings", "design_document"]
 outputs: ["office_file", "office_review"]
 checks: ["engine_check_clean", "office_render_reviewed", "uncached_values_disclosed", "content_from_user_material"]
 intent_checks: {"office.document-creation": ["engine_check_clean", "office_render_reviewed", "uncached_values_disclosed", "content_from_user_material"], "office.spreadsheet-creation": ["engine_check_clean", "office_render_reviewed", "uncached_values_disclosed", "content_from_user_material"]}
@@ -19,6 +20,8 @@ conflicts: []
 Creates a new Word document, Excel workbook or PDF as a real file with the locally installed `genoffice` engine, then checks it and looks at it before reporting.
 
 ## Behavior
+
+Use matching literature_findings or the approved design_document when authoring from earlier work. Preserve sources and limitations. A request to change only the format of an existing file belongs to office-files.
 
 The full version is `<package_root>/scripts/genoffice/SKILL.source.md`. It wins where this body differs, except for the changes listed in the Sources section. Open only the section a step points to.
 
@@ -58,7 +61,7 @@ Return `office_file` as JSON `{"paths": ["..."], "type": "docx|xlsx|pdf"}` and `
 ## Sources
 
 - AI intent mapping: genoffice skill → office.document-creation and office.spreadsheet-creation, from its "Commands", "Which command", "Behaviour to know" and "Before you say done" sections.
-- Source: genoffice (genspark-ai/genoffice@4b55db9e, release v0.12.852) — `skills/genoffice/SKILL.md` (skill 2.68.0, cli >=0.9.0)
+- Source: genoffice (genspark-ai/genoffice@347d9012, release v0.14.625) — `skills/genoffice/SKILL.md` (skill 2.75.0, cli >=0.9.0)
 - Runtime dependency: the GenOffice app and its `genoffice` command line (Apache-2.0), not bundled by Muro; the capability installs it from the official releases when it is missing.
 - Hooks: the selected SKILL.md defines none. The rest of the repository was not inspected for hooks.
 - Harmonized by: prompts/harmonizer.md — document and workbook creation share one role because they share the create → check → render flow; deck creation is a separate role with its own pipeline.
@@ -66,5 +69,5 @@ Return `office_file` as JSON `{"paths": ["..."], "type": "docx|xlsx|pdf"}` and `
   - Check scope and PDF handoff (2026-11-20): the source's `Commands` table explicitly renders PDF, while `Before you say "done"` defines structural checks only for DOCX and XLSX. Direct Markdown/HTML-to-PDF creation therefore keeps the actual PDF render-and-look verification and reports the structural check as not applicable. An intermediate Office file, when one exists, still receives its own check. This resolves the generated step's previously impossible DOCX/XLSX check without changing the source engine or inventing a command.
 - Changes for coexistence (ADR-0017): the frontmatter `name` and `description` are not carried (the coordinator classifies by meaning and this body is not registered as a skill); the commands that install or register the source itself (`skill list`, `skill install`, `skill path`, `mcp install`, `mcp uninstall`, `mcp list`, `install-cli`) are not followed (a capability never installs the source plugin); step 1 adds the install of a missing engine from the official releases and "do not simulate", where the source assumes GenOffice is installed and gives no method (ADR-0007); the source's "Report the path" goes through `## Output handoff` (the coordinator owns outputs); the render check may be recorded as not-tested on a host that cannot view images (a step that host cannot run); `create --type pdf` is limited to content written in this step, where the source prints "any md/html/docx/xlsx/pptx file" (a PDF of an existing file would have two owners, here and `office-files`); the deck pipeline and reading, converting, editing, `merge`, `open` and `selection` on existing files are run by `office-deck` and `office-files`, not in this step (one capability per step); `search`, `image` and `media` are not standalone uses (dropped in `delivery.json`) and no path of this capability calls them.
 - Relations:
-  - `office-deck` and `office-files` (same source, beside): decks and existing files; no shared output. Finding: genoffice works alone.
+  - `office-deck` and `office-files` (same source, beside): decks and existing files; no shared output. The approved upstream inputs are optional.
   - Evidence: the `Source:` and `Harmonized by:` records of this section and of each neighbour named here, with the bodies' boundary lines; the study of 2026-11-29 read every pair of sources from those records and reopened source files only where Antigravity or a new link touched them.

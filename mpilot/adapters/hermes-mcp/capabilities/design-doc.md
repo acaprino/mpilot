@@ -23,6 +23,8 @@ The packaged original is the full version and wins where this body differs, exce
 
 ## Behavior
 
+Before full EGM work, check the actual host capabilities in the packaged EGM integration guide. In Codex or ChatGPT read `<package_root>/scripts/egm/docs/codex.md` first. Require readable resources, writable artifacts and any necessary repository access. Independent review requires native fresh contexts. If unavailable, stop and name the gap. Offer chat-critique only for document work and wait for the user to choose it.
+
 1. **Rules of the step.** Read `execution_instructions.md` whole and apply it: design-only scope (code only in a markdown block or a scratchpad outside the project tree), explicit agreement at each step transition, one question per response, no summary or status block in the final response, and no file change in the turn in which you find a contradiction with earlier goals. Then apply `## Execution Constraints (CRITICAL)` of the original, all thirteen.
 2. **Author decides architecture** (constraint 13). For a decision with more than one defensible answer present up to three options, each with its mechanism, trade-offs and failure conditions, in a single-select gate. Do not rank them, mark a default or pick; asked to "just pick one", restate the trade-offs and present the same gate. Decide mechanical choices yourself.
 3. **Ingest the predecessor** (`### Step 1`): the named context file, else `concepts_brief.md`, else `discussion_summary.md`, in the locations the original lists, else ask the user for the problem, goals and technical context. Confirm the starting context, get approval to start, resolve the author.
@@ -53,7 +55,7 @@ Return `design_document` as JSON `{"saved_path": "...", "predecessor_used": "...
 
 ## Sources
 
-- Source: egm (google/elephant-goldfish-model@dea7761de06ce5b51c177ebb9bba0469f24af5a4, release v0.1.1, Apache-2.0) — `skills/egm-draft/SKILL.md`, `skills/egm-draft/references/design_doc.md`, `resources/execution_instructions.md`, `docs/claude.md`, packaged under `<package_root>/scripts/egm/` (the skill as `skills/egm-draft/SKILL.source.md`).
+- Source: egm (google/elephant-goldfish-model@95a088f4348798a1e0053d026d27d9b4b81ec613, release v0.2.0, Apache-2.0) — `skills/egm-draft/SKILL.md`, `skills/egm-draft/references/design_doc.md`, `resources/execution_instructions.md`, `docs/claude.md`, packaged under `<package_root>/scripts/egm/` (the skill as `skills/egm-draft/SKILL.source.md`).
 - AI mapping: egm-draft → docs.design-draft. It `reads` a recorded `concepts_brief` but does not require it: the source drafts from notes or from the user's answers too. work-map's `spec` is another document with opposite rules (no file paths, no interview), written inside an implementation route; the two outputs have separate owners and the classifying AI chooses by what the user asked for.
 - Changes for coexistence (ADR-0017):
   - `/egm-draft`, the suggestion to start `/egm-brainstorm` and the `/egm:egm-review` handoff are not carried: the coordinator classifies by meaning and each of those is another capability's step.

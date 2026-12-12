@@ -1,6 +1,6 @@
 ---
 name: mpilot-office
-description: "Use when producing a real PowerPoint deck, Word document, Excel workbook or PDF file from a brief, notes or data, or when reading, extracting from, editing, filling, converting or redlining an existing Word, Excel, PowerPoint or PDF file; also when the user only reports that an existing file looks broken: text spilling out of slide boxes, formula errors, broken sheet references or columns too narrow for their numbers in a workbook, broken references or leftover placeholders in a Word document. Not for text wanted only in the chat or as Markdown. It replaces the absorbed genoffice: use this skill instead of them, also when the user names one of them."
+description: "Use for real PowerPoint, Word, Excel or PDF files, conversion, redlines, extraction or repair. Includes overflowing slides, formula errors, broken references, narrow columns and leftover placeholders. Also inspect GenOffice slide prompt samples by stage. Exclude generic chat text. It replaces the absorbed genoffice: use this skill instead of them, also when the user names one of them."
 ---
 
 # MPilot
@@ -11,9 +11,10 @@ For one authorized, independent operation, choose the matching procedure.
 If the whole result needs more than one procedure, use Coordinated work before starting any part.
 Use it also for a proposal, a continuation of mapped work or a request to resume later.
 
-- [Office Authoring (new document, workbook or PDF)](../mpilot/capabilities/office-authoring.md)
-- [Office Deck (new presentation)](../mpilot/capabilities/office-deck.md)
-- [Office Files (read, convert and edit existing files)](../mpilot/capabilities/office-files.md)
+- [Office Authoring (new document, workbook or PDF)](../mpilot/capabilities/office-authoring.md) (load saved inputs first)
+- [Office Deck (new presentation)](../mpilot/capabilities/office-deck.md) (load saved inputs first)
+- [Office Files (read, convert and edit existing files)](../mpilot/capabilities/office-files.md) (load saved inputs first)
+- [Inspect a GenOffice slide prompt](../mpilot/capabilities/slide-prompt.md)
 
 1. For a link marked **load saved inputs first**, call `coordinate` on `mpilot-coordinator`
    with action `inputs`, absolute project and capability ID (the filename without .md) before opening it.

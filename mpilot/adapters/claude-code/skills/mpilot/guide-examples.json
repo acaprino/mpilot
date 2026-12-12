@@ -221,6 +221,71 @@
       ],
       "reason": "La richiesta si conclude con la diagnosi e le evidenze.",
       "questions": []
+    },
+    {
+      "title": "Dalla ricerca alle diapositive",
+      "task": "Cerca studi primari sul recupero attivo e prepara un PowerPoint con risultati, fonti e limiti.",
+      "stack_tokens": [],
+      "status": "selected",
+      "selections": [
+        {
+          "capability": "paper-search",
+          "intent": "research.literature-search",
+          "reason": "La ricerca fornisce risultati e limiti da riportare nelle slide."
+        },
+        {
+          "capability": "office-deck",
+          "intent": "office.presentation-creation",
+          "reason": "La ricerca fornisce risultati e limiti da riportare nelle slide."
+        }
+      ],
+      "reason": "La ricerca fornisce risultati e limiti da riportare nelle slide.",
+      "questions": []
+    },
+    {
+      "title": "Avviare una sola fase EGM-Lite",
+      "task": "/egm-lite Valuta la modifica al parser, fermati dopo la critica iniziale.",
+      "stack_tokens": [],
+      "status": "selected",
+      "selections": [
+        {
+          "capability": "egm-lite-phase",
+          "intent": "engineering.egm-lite",
+          "reason": "Il protocollo richiede una pausa dopo la prima fase."
+        }
+      ],
+      "reason": "Il protocollo richiede una pausa dopo la prima fase.",
+      "questions": []
+    },
+    {
+      "title": "Criticare una proposta in chat",
+      "task": "Valuta la proposta allegata in questa chat. Ricontrolla i numeri e dimmi se blocca il lancio, senza revisori esterni.",
+      "stack_tokens": [],
+      "status": "selected",
+      "selections": [
+        {
+          "capability": "chat-critique",
+          "intent": "docs.chat-critique",
+          "reason": "La valutazione usa soltanto il materiale condiviso in questa conversazione."
+        }
+      ],
+      "reason": "La valutazione usa soltanto il materiale condiviso in questa conversazione.",
+      "questions": []
+    },
+    {
+      "title": "Ispezionare un prompt GenOffice",
+      "task": "Con GenOffice mostrami i prompt di sistema e utente per lo stage repair di request.json. Nessuna presentazione.",
+      "stack_tokens": [],
+      "status": "selected",
+      "selections": [
+        {
+          "capability": "slide-prompt",
+          "intent": "office.slide-prompt",
+          "reason": "Il risultato è un campione di testo. Non serve generare un file di presentazione."
+        }
+      ],
+      "reason": "Il risultato è un campione di testo. Non serve generare un file di presentazione.",
+      "questions": []
     }
   ]
 }

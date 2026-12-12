@@ -13,7 +13,7 @@ For one authorized, independent operation, choose the matching procedure.
 If the whole result needs more than one procedure, use Coordinated work before starting any part.
 Use it also for a proposal, a continuation of mapped work or a request to resume later.
 
-- [Paper Search](../mpilot/capabilities/paper-search.md)
+- [Paper Search](../mpilot/capabilities/paper-search.md) (save outputs for other capabilities)
 
 1. For a link marked **load saved inputs first**, call `coordinate` on `mpilot-coordinator`
    with action `inputs`, absolute project and capability ID (the filename without .md) before opening it.

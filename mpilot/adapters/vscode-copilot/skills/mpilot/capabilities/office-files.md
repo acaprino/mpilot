@@ -3,6 +3,7 @@ id: office-files
 role: office-file-operations
 when: —
 after: []
+reads: ["design_document"]
 outputs: ["file_reading", "file_result"]
 checks: ["structure_read_before_edit", "batch_status_verified", "post_edit_check_clean", "original_preserved", "conversion_loss_reported"]
 intent_checks: {"office.file-editing": ["structure_read_before_edit", "batch_status_verified", "post_edit_check_clean", "original_preserved"], "office.format-conversion": ["original_preserved", "conversion_loss_reported"], "office.content-extraction": ["original_preserved", "conversion_loss_reported"], "office.editor-handoff": ["structure_read_before_edit", "batch_status_verified", "post_edit_check_clean", "original_preserved"]}
@@ -19,6 +20,8 @@ conflicts: []
 Works on Office and PDF files that already exist: reads their structure and text, converts formats and applies structured edits through the `genoffice` engine, keeping the file's own design.
 
 ## Behavior
+
+When converting a recorded design_document, confirm the approved source file exists and matches the requested revision. If the design is only prose, use office-authoring to create the requested document. Preserve the original.
 
 The full version is `<package_root>/scripts/genoffice/SKILL.source.md`. It wins where this body differs, except for the changes listed in the Sources section. Open only the section a step points to.
 
@@ -62,7 +65,7 @@ Return `file_reading` as JSON `{"source_path": "...", "structure_summary": "..."
 ## Sources
 
 - AI intent mapping: genoffice skill → office.file-editing, office.format-conversion, office.content-extraction and office.editor-handoff, from its "Commands", "Which command", "Workflow", "Pitfalls", "Reading the user's files", "Editing an existing deck" and "Path rules" sections.
-- Source: genoffice (genspark-ai/genoffice@4b55db9e, release v0.12.852) — `skills/genoffice/SKILL.md` (skill 2.68.0, cli >=0.9.0)
+- Source: genoffice (genspark-ai/genoffice@347d9012, release v0.14.625) — `skills/genoffice/SKILL.md` (skill 2.75.0, cli >=0.9.0)
 - Runtime dependency: the GenOffice app and its `genoffice` command line (Apache-2.0), not bundled by Muro; the capability installs it from the official releases when it is missing.
 - Not adopted: `skill list|install|path`, `mcp install|uninstall|list` and `install-cli` (installation and registration). The `genoffice mcp` server is only an equivalent way to reach the same commands; the app's own MCP server for documents open in the editor is not used.
 - Hooks: the selected SKILL.md defines none. The rest of the repository was not inspected for hooks. Side effects of the tool itself: an audit log line per command and the launcher path file written by the app.
@@ -70,5 +73,5 @@ Return `file_reading` as JSON `{"source_path": "...", "structure_summary": "..."
 - Changes for coexistence (ADR-0017): the frontmatter `name` and `description` are not carried (the coordinator classifies by meaning and this body is not registered as a skill); the commands that install or register the source itself (`skill list`, `skill install`, `skill path`, `mcp install`, `mcp uninstall`, `mcp list`, `install-cli`) are not followed (a capability never installs the source plugin); step 1 adds the install of a missing engine from the official releases and "do not simulate", where the source assumes GenOffice is installed and gives no method (ADR-0007); the source's "Report the path" goes through `## Output handoff` (the coordinator owns outputs); the render check may be recorded as not-tested on a host that cannot view images (a step that host cannot run); the deck pipeline and the creation of a new document, workbook or PDF from content are run by `office-deck` and `office-authoring`, not in this step (one capability per step); the source's "or rebuild through the staged path" for restyling a whole deck is a handoff to `office-deck`, not done here; `search`, `image` and `media` are not standalone uses (dropped in `delivery.json`).
 - Relations:
   - `office-deck` and `office-authoring` (same source): creation there, existing files here; no shared output.
-  - Other sources (none): file conversion has no counterpart in the catalog. Finding: genoffice works alone.
+  - Other sources (none): file conversion has no counterpart in the catalog. The approved upstream inputs are optional.
   - Evidence: the `Source:` and `Harmonized by:` records of this section and of each neighbour named here, with the bodies' boundary lines; the study of 2026-11-29 read every pair of sources from those records and reopened source files only where Antigravity or a new link touched them.
