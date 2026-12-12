@@ -1,6 +1,6 @@
 """Superpowers planning chain: writing-plans and the two executors, in symbiosis with EGM.
 
-Release v7.0.2 is pinned below. These tests read local package metadata only;
+Release v7.1.0 is pinned below. These tests read local package metadata only;
 the separately recorded source check/build verifies the actual pinned remote.
 Runtime selections are explicit host-AI response fixtures, never a classifier
 and never evidence that a model understands a request or its negation.
@@ -20,8 +20,8 @@ from routing_helpers import ROOT, decision
 
 from project_dir import PACKAGE  # the project file, unpacked
 SOURCE = "superpowers"
-COMMIT = "22f0b463e7a5e579904dd6211a520321035526f7"
-RELEASE = "v7.0.2"
+COMMIT = "522986dabe61efd8bee711a6ffe30df679cf6195"
+RELEASE = "v7.1.0"
 ABSORBED = ("writing-plans", "executing-plans", "subagent-driven-development")
 METHOD_TEXTS = ("test-driven-development", "systematic-debugging", "verification-before-completion",
                 "using-git-worktrees", "finishing-a-development-branch", "requesting-code-review")
@@ -172,7 +172,8 @@ def test_methods_are_discoverable_under_their_original_names_and_have_authored_e
     entries = read_json("entries.json")
     assert validate_entries(entries, list(caps.values()), read_json("sources.json")["plugin"]) == []
     entry = next(item for item in entries["entries"] if item["name"] == "mpilot-implementation")
-    assert entry["capabilities"] == list(PROCEDURES) and entry["absorbs"] == list(ABSORBED)
+    assert entry["capabilities"] == [*PROCEDURES, "egm-lite-phase"]
+    assert entry["absorbs"] == [*ABSORBED, "egm-lite"]
     examples = read_json("guide-examples.json")["examples"]
     assert set(PROCEDURES) <= {
         selection["capability"] for example in examples for selection in example["selections"]}

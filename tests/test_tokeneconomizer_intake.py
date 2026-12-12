@@ -10,9 +10,7 @@ import json
 import shutil
 from pathlib import Path
 
-import pytest
-
-from muro import build_release, parse_capabilities, parse_router
+from muro import parse_capabilities, parse_router
 from muro.entries import validate_entries
 from muro.runtime import Coordinator
 from routing_helpers import ROOT, copy_delivery, decision
@@ -83,12 +81,6 @@ def test_every_helper_path_named_by_the_capability_is_selected():
     names = set(re.findall(re.escape(HELPERS) + r"/([A-Za-z0-9_./-]+\.(?:py|json|md))", capability().body))
     assert names == {"plugin/scripts/te_bootstrap.py", "plugin/hooks/hooks.json", "docs/PLUGIN.md", "plugin/README.md"}
     assert names <= set(src["selected_paths"])
-
-
-@pytest.fixture(scope="module")
-def release(tmp_path_factory):
-    """One real build for the module: it verifies every pinned remote, so it is slow."""
-    return build_release(PACKAGE / "sources.json", PACKAGE, tmp_path_factory.mktemp("release") / "out")
 
 
 def test_release_packages_the_engine_and_keeps_the_hooks_passive(release):

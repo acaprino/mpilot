@@ -16,6 +16,7 @@ from routing_helpers import ROOT, copy_delivery, decision
 
 from project_dir import PACKAGE  # the project file, unpacked
 OFFICE = {
+    "slide-prompt": ("slide-prompt-inspection", ["office.slide-prompt"]),
     "office-deck": ("deck-authoring", ["office.presentation-creation"]),
     "office-authoring": ("document-authoring", ["office.document-creation", "office.spreadsheet-creation"]),
     "office-files": ("office-file-operations", ["office.file-editing", "office.format-conversion",
@@ -47,8 +48,8 @@ def test_genoffice_manifest_is_apache_and_scoped_to_the_cli_skill():
     manifest = json.loads((PACKAGE / "sources.json").read_text(encoding="utf-8"))
     src = next(s for s in manifest["sources"] if s["id"] == "genoffice")
     assert src["repo_url"] == "https://github.com/genspark-ai/genoffice"
-    assert src["commit"] == "4b55db9ed1994575a695160ffc6cfd0bfc866211"
-    assert (src["pin"], src["release"]) == ("release", "v0.12.852")
+    assert src["commit"] == "347d901290cd7bd946ab7aadb4aeac8df9d862b1"
+    assert (src["pin"], src["release"]) == ("release", "v0.14.625")
     assert src["license"] == "Apache-2.0"
     assert src["copyright"] == "Copyright 2026 Mainfunc, Inc."
     assert src["selected_paths"] == ["skills/genoffice/SKILL.md"]
@@ -83,7 +84,7 @@ def test_office_bodies_hand_outputs_over_install_the_engine_and_never_simulate()
         # Owner rule: a missing engine is installed by the step and never faked.
         assert "If GenOffice is not installed, install it" in instructions, name
         assert "github.com/genspark-ai/genoffice/releases" in instructions, name
-        assert "do not simulate" in instructions, name
+        assert "do not simulate" in instructions.lower(), name
         assert "genoffice --version" in instructions, name
         for forbidden in ("skill install", "mcp install", "install-cli", "npx "):
             assert forbidden not in instructions, (name, forbidden)

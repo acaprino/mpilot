@@ -113,10 +113,10 @@ def test_manifest_declares_a_mode_for_every_source():
         "open-paper-skills": ("static", None),
         "tokeneconomizer": ("release", "v0.1.0"),
         "wayfinder": ("release", "v1.3.2"),
-        "genoffice": ("release", "v0.12.852"),
-        "i-have-adhd": ("release", "v0.4.1"),
-        "egm": ("release", "v0.1.1"),
-        "superpowers": ("release", "v7.0.2"),
+        "genoffice": ("release", "v0.14.625"),
+        "i-have-adhd": ("release", "v0.5.0"),
+        "egm": ("release", "v0.2.0"),
+        "superpowers": ("release", "v7.1.0"),
     }
 
 
@@ -144,7 +144,10 @@ def test_pdf_of_existing_file_has_one_owner():
 
 
 def test_reads_declares_the_data_flow_of_the_package():
-    assert CAPS["office-files"].reads == [] and all(cap.after == [] for cap in CAPS.values())
+    assert all(cap.after == [] for cap in CAPS.values())
+    assert CAPS["office-files"].reads == ["design_document"]
+    for name in ("office-authoring", "office-deck"):
+        assert set(CAPS[name].reads) == {"literature_findings", "design_document"}
     assert "spec" in CAPS["impl-plan"].reads
     assert "implementation_plan" in CAPS["fresh-review"].reads
     assert validate_capabilities_and_router(list(CAPS.values()), parse_router(PACKAGE / "ROUTER.md")) == []
@@ -235,7 +238,7 @@ def test_the_focused_plan_of_the_whole_catalog_fits_inline_on_the_host(tmp_path)
     consumer.mkdir()
     task = "Scrivi il design document per il nuovo sistema di code e fallo revisionare."
     full = run(pkg, consumer, "plan", "--compact", "--task", task)
-    out = run(pkg, consumer, "plan", "--compact", "--focus", "concept-brief,design-doc,fresh-review,codebase-contracts,design-drift", "--task", task)
+    out = run(pkg, consumer, "plan", "--compact", "--focus", "mpilot-design-docs", "--task", task)
     assert len(out.encode("utf-8")) < INLINE_LIMIT < 30000, len(out.encode("utf-8"))
     brief_all = run(pkg, consumer, "plan", "--compact", "--brief", "--task", task)
     assert len(brief_all.encode("utf-8")) < len(out.encode("utf-8")) < len(full.encode("utf-8"))
@@ -246,6 +249,8 @@ def test_the_focused_plan_of_the_whole_catalog_fits_inline_on_the_host(tmp_path)
     assert set(entries) == set(CAPS)
     authored = json.loads((MPILOT / "entries.json").read_text(encoding="utf-8"))["entries"]
     groups = [e for e in data["catalog"] if "id" not in e]
+    focus = next(e["capabilities"] for e in authored if e["name"] == "mpilot-design-docs")
+    assert {e["id"] for e in data["catalog"] if "id" in e} == set(focus)
     assert len(groups) == len(authored) - 1
     assert all("mpilot-" not in json.dumps(group["capabilities"]) for group in groups)
     assert not (consumer / ".mpilot").exists()

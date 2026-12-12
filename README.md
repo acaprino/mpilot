@@ -5,11 +5,11 @@ MPilot is one multidomain skill package built with
 
 This repository is a plugin store. Its only source is one file, **`mpilot.mp`**,
 MPilot's Muro project: the package, its inputs at their pinned commits, the
-records, the history and the built plugin. Everything else here is generated from
+records, the history and the built plugin. The plugin and marketplaces are generated from
 that file at each release:
 
 - `mpilot/` is the plugin as the file carries it: one native adapter per host
-  under `mpilot/adapters/` (Claude Code, Codex, OpenCode, Pi, Hermes), the
+  under `mpilot/adapters/`, the
   offline guide `mpilot/GUIDE.html`, and the upstream works and their licences
   in `mpilot/NOTICE.md` and `mpilot/LICENSES/`.
 - `.claude-plugin/marketplace.json` and `.agents/plugins/marketplace.json` are the
@@ -42,8 +42,8 @@ muro project release mpilot.mp
 
 which pushes the file to this repository. The push is the release:
 [release.yml](.github/workflows/release.yml) calls Muro's store workflow at the
-tag it names, which validates the package, checks every source at its pin,
-builds it and runs `tests/` on the file, then writes `mpilot/`, the
+pinned commit, which validates the package, rebuilds from packaged inputs,
+runs the lab and `tests/`, then writes `mpilot/`, the
 marketplaces and the notes from it and publishes the tag `mpilot-v<version>`
 with `mpilot.mp`, `mpilot-<version>.zip` and the SHA-256 of each. A
 version is released once: another file under a published version is refused.
@@ -55,16 +55,20 @@ release replaces them.
 
 ## The tests
 
-`tests/` holds this repository's own tests of the package. They run on the
-unpacked file, against a checkout of Muro (`MURO` below is its path):
+After running the [local lab](AGENTS.md), use the same shell and unpacked
+project for a focused test of the exported plugin.
 
 ```sh
-PYTHONPATH=$MURO python -m muro project unpack mpilot.mp --out <folder>
-MURO_ROOT=$MURO MURO_PROJECT=<folder> python -m pytest -q tests
+python -m pytest -q tests/test_host_route.py
 ```
-
-Without both variables none is collected. Some of them read the pinned sources
-from their Git remotes.
 
 Some paths of `mpilot/` are longer than Windows allows by default: clone
 with `git clone -c core.longpaths=true`.
+
+## Store lab
+
+For each new version, the [release workflow](.github/workflows/release.yml) checks
+the project, rebuilds from packaged inputs, replays the carried plugin and runs the
+store tests before publication. The [local procedure](AGENTS.md) explains how to
+inspect missing intents and ambiguous alternatives. Replay uses declared answers.
+Evaluate model routing and activation separately.

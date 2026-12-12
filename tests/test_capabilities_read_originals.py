@@ -12,8 +12,6 @@ from pathlib import Path
 
 import pytest
 
-from muro.release import build_release
-
 from project_dir import PACKAGE  # the project file, unpacked
 CAPABILITIES = sorted((PACKAGE / "capabilities").glob("*.md"))
 ALIAS = re.compile(r"`(<[A-Z]{2,3}>|\$[A-Z]{2,3})`(?: below)?(?: stands)? (?:is|for) `(<package_root>/scripts/[^`]+)`")
@@ -28,7 +26,7 @@ def packaged_paths(text):
 
 
 def test_all_capabilities_are_covered():
-    assert len(CAPABILITIES) == 14
+    assert len(CAPABILITIES) == 17
 
 
 @pytest.mark.parametrize("path", CAPABILITIES, ids=lambda p: p.stem)
@@ -43,12 +41,6 @@ def test_capability_records_its_changes_and_no_longer_claims_a_restatement(path)
     if path.stem != "css-scroll":
         assert packaged_paths(body), "the body names no packaged original"
         assert "wins" in body               # "the original wins" or "the file wins"
-
-
-@pytest.fixture(scope="module")
-def release(tmp_path_factory):
-    """One real build: it verifies every pinned remote, so it is slow."""
-    return build_release(PACKAGE / "sources.json", PACKAGE, tmp_path_factory.mktemp("originals") / "out")
 
 
 def test_every_packaged_original_a_body_names_is_in_the_release(release):

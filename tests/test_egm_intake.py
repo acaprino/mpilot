@@ -1,6 +1,6 @@
-"""EGM (Elephant-Goldfish Model): its seven skills as five on-demand capabilities.
+"""EGM (Elephant-Goldfish Model): nine methods across document and engineering entries.
 
-Release v0.1.1 is pinned below. These tests read local package metadata only;
+Release v0.2.0 is pinned below. These tests read local package metadata only;
 the separately recorded source check/build verifies the actual pinned remote.
 Runtime selections are explicit host-AI response fixtures, never a classifier
 and never evidence that a model understands a request or its negation.
@@ -20,10 +20,10 @@ from routing_helpers import ROOT, decision
 
 from project_dir import PACKAGE  # the project file, unpacked
 SOURCE = "egm"
-COMMIT = "dea7761de06ce5b51c177ebb9bba0469f24af5a4"
-RELEASE = "v0.1.1"
+COMMIT = "95a088f4348798a1e0053d026d27d9b4b81ec613"
+RELEASE = "v0.2.0"
 SKILLS = ("egm-brainstorm", "egm-draft", "egm-review", "egm-review-loop", "egm-resolve", "egm-bootstrap",
-          "egm-drift-report")
+          "egm-drift-report", "egm-in-chat", "egm-lite")
 GUIDES = ("docs/claude.md", "docs/codex.md", "docs/harnesses.md")
 EVIDENCE = ["README.md", "docs/index.md", "docs/getting_started.md", "docs/faq.md", "docs/privacy.md",
             "resources/README.md", ".claude-plugin/plugin.json", ".claude-plugin/agents/**"]
@@ -35,8 +35,10 @@ PROCEDURES = {
                      ["egm-review", "egm-review-loop", "egm-resolve"]),
     "codebase-contracts": (["docs.codebase-contracts"], ["contract_files"], ["egm-bootstrap"]),
     "design-drift": (["docs.design-drift"], ["drift_report"], ["egm-drift-report"]),
+    "chat-critique": (["docs.chat-critique"], ["chat_assessment"], ["egm-in-chat"]),
+    "egm-lite-phase": (["engineering.egm-lite"], ["lite_phase"], ["egm-lite"]),
 }
-RESUMABLE = {"concept-brief", "design-doc", "fresh-review", "codebase-contracts"}
+RESUMABLE = {"egm-lite-phase", "concept-brief", "design-doc", "fresh-review", "codebase-contracts"}
 
 
 def read_json(name):
@@ -70,7 +72,8 @@ def test_manifest_pins_the_release_and_separates_packaged_files_from_evidence():
     assert (src["pin"], src["release"], src["commit"]) == ("release", RELEASE, COMMIT)
     assert src["license"] == "Apache-2.0" and src["copyright"].startswith("Copyright 2026 Google LLC")
     selected = set(src["selected_paths"])
-    assert {f"skills/{name}/SKILL.md" for name in SKILLS} <= selected
+    assert {f"skills/{name}/SKILL.md" for name in SKILLS if name != "egm-in-chat"} <= selected
+    assert "openai/skills/egm-in-chat/SKILL.md" in selected
     assert {"agents/**", "resources/**", *GUIDES, "skills/egm-draft/references/design_doc.md",
             "skills/egm-bootstrap/references/templates.md",
             "skills/egm-bootstrap/references/worker-return.schema.json"} <= selected
@@ -185,7 +188,10 @@ def test_methods_are_discoverable_under_their_original_names_and_have_authored_e
     entries = read_json("entries.json")
     assert validate_entries(entries, list(caps.values()), read_json("sources.json")["plugin"]) == []
     entry = next(item for item in entries["entries"] if item["name"] == "mpilot-design-docs")
-    assert entry["capabilities"] == list(PROCEDURES) and entry["absorbs"] == [SOURCE, *SKILLS]
+    assert entry["capabilities"] == [name for name in PROCEDURES if name != "egm-lite-phase"]
+    assert entry["absorbs"] == [SOURCE, *(name for name in SKILLS if name != "egm-lite")]
+    implementation = next(e for e in entries["entries"] if e["name"] == "mpilot-implementation")
+    assert "egm-lite-phase" in implementation["capabilities"] and "egm-lite" in implementation["absorbs"]
     examples = read_json("guide-examples.json")["examples"]
     assert set(PROCEDURES) - {"codebase-contracts"} <= {
         selection["capability"] for example in examples for selection in example["selections"]}
@@ -194,6 +200,8 @@ def test_methods_are_discoverable_under_their_original_names_and_have_authored_e
 
 
 @pytest.mark.parametrize("task, capability, intent", [
+    ("Use EGM in Chat for this proposal.", "chat-critique", "docs.chat-critique"),
+    ("/egm-lite Consider this refactor.", "egm-lite-phase", "engineering.egm-lite"),
     ("Stress-test my rough idea for a shared cache and keep the result as a brief; no design document yet.",
      "concept-brief", "docs.idea-brainstorm"),
     ("Draft the design document for the queue migration section by section; write no production code.",

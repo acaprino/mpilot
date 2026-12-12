@@ -1,6 +1,6 @@
 """Absorbed content is not altered, except for harmonization and coexistence (owner, 2026-11-12).
 
-MPilot carries i-have-adhd v0.4.1 and open-paper-skills' scholarly-source rule in
+MPilot carries i-have-adhd v0.5.0 and open-paper-skills' scholarly-source rule in
 their own words (Ponytail moved to MCoder on 2026-12-01). Every difference must be
 a line marked `[MPilot]` and explained in `delivery.json`.
 """

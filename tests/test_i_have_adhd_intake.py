@@ -1,6 +1,6 @@
 """Communication guidance is permanent policy, not a fabricated procedure.
 
-The local metadata checks bind the reviewed v0.4.1 selection and delivery form.
+The local metadata checks bind the reviewed v0.5.0 selection and delivery form.
 Explicit AI-response fixtures verify routing mechanics only, including a style
 request that selects no capability. No remote source or host session is opened.
 """
@@ -18,7 +18,7 @@ from routing_helpers import ROOT, decision
 
 from project_dir import PACKAGE  # the project file, unpacked
 SOURCE = "i-have-adhd"
-COMMIT = "1ecea1993b7fce257ffbd686c070948b5e07eda6"
+COMMIT = "8347fdd7968f65f25748708f3baa59626b42dce5"
 CANONICAL = "skills/i-have-adhd/SKILL.md"
 
 
@@ -42,7 +42,7 @@ def test_manifest_pins_canonical_policy_and_excludes_original_activation_code():
     manifest = read_json("sources.json")
     src = next(source for source in manifest["sources"] if source["id"] == SOURCE)
     assert src["repo_url"].removesuffix(".git") == "https://github.com/ayghri/i-have-adhd"
-    assert (src["pin"], src["release"], src["commit"]) == ("release", "v0.4.1", COMMIT)
+    assert (src["pin"], src["release"], src["commit"]) == ("release", "v0.5.0", COMMIT)
     assert src["license"] == "MIT" and src["copyright"] == "Copyright (c) 2026 Ayoub Ghriss"
     assert set(src["selected_paths"]) == {CANONICAL, "README.md"}
     assert set(src["intake_only_paths"]) == set(src["selected_paths"])
