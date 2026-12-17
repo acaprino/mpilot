@@ -93,8 +93,16 @@ def test_records_have_the_project_schema():
         assert DAY.fullmatch(record["date"]), record["id"]
         assert isinstance(record["subjects"], list) and all(isinstance(s, str) for s in record["subjects"])
         assert len(set(record["subjects"])) == len(record["subjects"]), record["id"]
-        assert record["author"] == "muro" and record["binding"] is False
+        assert record["author"] in ("muro", "you") and isinstance(record["binding"], bool)
+        assert record["author"] == "you" or record["binding"] is False   # a run never writes a binding record
         assert record["text"].strip() == record["text"] and record["text"], record["id"]
+
+
+def test_the_owner_rule_keeps_adhd_always_on():
+    """Owner, 2026-12-17: "adhd deve sempre essere attivo". Only the owner changes this record."""
+    rule = next(record for record in load("records.json")["records"] if record["id"] == "owner-adhd-always-on")
+    assert rule["author"] == "you" and rule["binding"] is True
+    assert "adhd deve sempre essere attivo" in rule["text"] and "i-have-adhd" in rule["subjects"]
 
 
 def test_a_record_that_states_a_date_has_that_date():

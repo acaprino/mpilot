@@ -78,7 +78,8 @@ def test_combined_policy_has_a_bounded_cost_and_reasoned_source_contributions():
     assert always_on_limit(document) == 3 * ALWAYS_ON_PER_SOURCE
     assert isinstance(policy, str) and policy.strip() and len(policy) <= always_on_limit(document)
     contributions = {item["source"] for item in document["decisions"] if item["form"] == "always-on"}
-    assert {SOURCE, "open-paper-skills", "custom-instructions/recap-adhd.md"} == contributions
+    assert {SOURCE, "open-paper-skills", "custom-instructions/recap-adhd.md",
+            "custom-instructions/adhd-sempre-attivo.md"} == contributions
     assert validate_delivery(document, parse_capabilities(PACKAGE / "capabilities"),
                              {source["id"] for source in manifest["sources"]}) == []
 
