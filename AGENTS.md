@@ -26,3 +26,28 @@ Author each intent, repeated step and conditional need. Keep replay, blind
 selection, activation and live-host evidence separate.
 
 Distinguish diagnosis from a requested fix. Separate document drafting, fresh review, conversion and editing. For two operations on one file, preserve both step IDs and check what the second receives.
+
+## Check context and intent boundaries
+
+Use the unpacked project and a MURO checkout supporting context evaluation.
+Keep the store's pinned build and its result separate until the workflow is
+updated. From this store, with that checkout on PYTHONPATH, run
+
+```sh
+python -m muro eval design --manifest "$MURO_PROJECT/sources.json" --cases .github/context-cases.json
+python -m muro eval check --manifest "$MURO_PROJECT/sources.json" --cases .github/context-cases.json
+python -m muro eval prepare --context --manifest "$MURO_PROJECT/sources.json" --cases .github/context-cases.json
+python -m muro review --adversarial --manifest "$MURO_PROJECT/sources.json"
+```
+
+Record what the standalone host requires to activate the original ADHD
+instructions. Test both a fresh installation and the explicitly enabled
+reference. MPilot deliberately starts its reply guidance with the session.
+Check turns without a skill, a topic change, artifact formatting, stop behavior,
+the owner's progress recap and the independent scholarly-source constraint.
+A recap alone cannot prove every communication rule was loaded. Re-read every
+marked line before changing the reviewed policy hash.
+
+Run the paired trials once alone and once beside MCoder with both folded
+and unfolded skills. Verify actual IDE loading and actions separately from
+CLI adapter registration and offline replay.

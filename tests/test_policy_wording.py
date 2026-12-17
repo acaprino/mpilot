@@ -114,3 +114,15 @@ def test_each_change_is_explained_as_coexistence_in_the_delivery_decisions(polic
     dropped = [item["content"] for item in document["decisions"]
                if item["source"] == "i-have-adhd" and item["form"] == "dropped"]
     assert not any("diagnostic opening" in content or "five-item" in content for content in dropped)
+
+
+def test_reply_rules_apply_without_invocation_in_antigravity(policy):
+    """An added scope line can override every preserved line of the source."""
+    import hashlib
+    from pathlib import Path
+
+    assert "[MPilot] These rules shape your replies to the user." in policy
+    approved = json.loads((Path(__file__).parents[1] / ".github/context-cases.json").read_text(encoding="utf-8"))
+    assert hashlib.sha256(policy.encode()).hexdigest() == approved["policy_sha256"]
+    rules = PACKAGE / "release/mpilot/adapters/antigravity/rules/AGENTS.md"
+    assert rules.read_text(encoding="utf-8").endswith(policy)
