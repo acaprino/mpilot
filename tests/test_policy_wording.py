@@ -69,15 +69,16 @@ def test_the_originals_keep_their_order_and_their_strict_rules(originals, policy
 
 def test_everything_else_in_the_policy_is_marked_as_marionettes(originals, policy):
     source_lines = {line for text in originals.values() for line in lines(text)}
-    owner = (PACKAGE / "custom-instructions" / "recap-adhd.md").read_text(encoding="utf-8")
-    assert owner.strip() in policy
-    source_lines.update(lines(owner))
+    for name in ("recap-adhd.md", "adhd-sempre-attivo.md"):
+        owner = (PACKAGE / "custom-instructions" / name).read_text(encoding="utf-8")
+        assert owner.strip() in policy, name
+        source_lines.update(lines(owner))
     own = [line for line in lines(policy) if line not in source_lines]
     header = own[:2]
     assert header[0] == "# MPilot session policy" and "each in its own words" in header[1]
     assert all(MARK in line for line in own[2:]), own[2:]
-    # Header (2), ADHD scope and two boundaries, scholarly heading/binding (2), recap line.
-    assert len(own) == 8
+    # Header (2), ADHD scope and two boundaries, scholarly heading/binding (2), always-on scope line, recap line.
+    assert len(own) == 9
 
 
 def test_an_explanation_request_defers_neutrally_to_any_active_explainer_skill(policy):
@@ -104,7 +105,12 @@ def test_each_change_is_explained_as_coexistence_in_the_delivery_decisions(polic
     document = read_json("delivery.json")
     assert len(policy) <= always_on_limit(document)
     reasons = {item["source"]: item for item in document["decisions"] if item["form"] == "always-on"}
-    assert set(reasons) == {"i-have-adhd", "open-paper-skills", "custom-instructions/recap-adhd.md"}
+    assert set(reasons) == {"i-have-adhd", "open-paper-skills", "custom-instructions/recap-adhd.md",
+                            "custom-instructions/adhd-sempre-attivo.md"}
+    # Owner, 2026-12-17: always on. The standalone original is opt-in, and the record says so.
+    assert "opt-in" in reasons["i-have-adhd"]["reason"] and ".i-have-adhd-always" in reasons["i-have-adhd"]["reason"]
+    assert "loads in every session" not in reasons["i-have-adhd"]["reason"]
+    assert "does not widen the rules" in reasons["custom-instructions/adhd-sempre-attivo.md"]["reason"]
     assert "not altered except for harmonization and coexistence" in reasons["i-have-adhd"]["reason"]
     assert MARK in reasons["i-have-adhd"]["reason"] and "coexistence" in reasons["i-have-adhd"]["reason"]
     assert "artifact" in reasons["i-have-adhd"]["reason"]
@@ -122,6 +128,7 @@ def test_reply_rules_apply_without_invocation_in_antigravity(policy):
     from pathlib import Path
 
     assert "[MPilot] These rules shape your replies to the user." in policy
+    assert "Applica le regole i-have-adhd dal primo turno di ogni sessione" in policy
     approved = json.loads((Path(__file__).parents[1] / ".github/context-cases.json").read_text(encoding="utf-8"))
     assert hashlib.sha256(policy.encode()).hexdigest() == approved["policy_sha256"]
     rules = PACKAGE / "release/mpilot/adapters/antigravity/rules/AGENTS.md"
