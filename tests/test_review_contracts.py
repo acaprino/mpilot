@@ -102,4 +102,4 @@ def test_scholarly_source_rule_is_delivered_without_activating_paper_search(pack
     rule = [item for item in delivery["decisions"]
             if item["source"] == "open-paper-skills" and item["form"] == "always-on"]
     assert len(rule) == 1 and not rule[0]["targets"]
-    assert not delivery.get("hooks")
+    assert all(wiring["capability"] == "pragmatic-mode" for wiring in delivery.get("hooks", []))

@@ -16,7 +16,7 @@ from pathlib import Path
 from muro import project
 from muro.cli import main
 from muro.core import parse_router
-from muro.sources import license_files, notice_paths
+from muro.sources import license_files, license_undeclared, notice_paths
 
 from project_dir import PACKAGE  # the project file, unpacked
 REPOSITORY = Path(__file__).resolve().parent.parent
@@ -195,10 +195,11 @@ def test_the_package_still_validates_with_the_project_files(capsys):
 
 
 def fake_sources_cache(root):
-    """A sources cache with what a cache hit needs of each real pin: its license and its declared notice files."""
+    """A sources cache with what a cache hit needs of each real pin: a selected file, its license if present and its notices."""
     for src in manifest()["sources"]:
         snapshot = root / src["id"] / src["commit"]
-        for relative in [license_files(src)[0], *notice_paths(src)]:
+        originals = ["SKILL.md"] if license_undeclared(src) else [license_files(src)[0]]
+        for relative in [*originals, *notice_paths(src)]:
             target = snapshot / relative
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_text(f"{src['id']}: stand-in for a pinned file\n", encoding="utf-8")
@@ -219,7 +220,12 @@ def test_muro_project_pack_of_mpilot_carries_the_four_files_and_reads_back_as_a_
     assert json.loads((folder / "project.json").read_text(encoding="utf-8")) == packed
     sources = manifest()["sources"]
     for src in sources:
-        assert (folder / "inputs" / src["id"] / license_files(src)[0]).is_file(), src["id"]
+        inputs = folder / "inputs" / src["id"]
+        license_path = inputs / license_files(src)[0]
+        if license_undeclared(src):
+            assert (inputs / "SKILL.md").is_file() and not license_path.exists()
+        else:
+            assert license_path.is_file(), src["id"]
 
     shown = project.info(mp, tmp_path / "cache")
     assert shown["project"] == packed

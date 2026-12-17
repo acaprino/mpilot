@@ -189,6 +189,27 @@
       "positive": "inspect-slide-prompt",
       "negative": "new-deck",
       "why": "Inspect prompts for one slide generation stage. A new deck is a deliverable rather than a prompt inspection."
+    },
+    {
+      "capability": "pragmatic-mode",
+      "intent": "session.mode",
+      "positive": "pragmatic-off",
+      "negative": "pragmatic-literal",
+      "why": "A standalone command changes mode. Translating that same text does not."
+    },
+    {
+      "capability": "pragmatic-review",
+      "intent": "engineering.review",
+      "positive": "pragmatic-price-review",
+      "negative": "pragmatic-discount-why",
+      "why": "A concrete diff needs a verdict. A reported failure needs investigation."
+    },
+    {
+      "capability": "engineering-estimate",
+      "intent": "engineering.estimate",
+      "positive": "pragmatic-estimate",
+      "negative": "pragmatic-implement",
+      "why": "An estimate quantifies the scope. Implementing it changes the project."
     }
   ],
   "cases": [

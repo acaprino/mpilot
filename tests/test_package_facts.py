@@ -111,6 +111,7 @@ def test_manifest_declares_a_mode_for_every_source():
     modes = {src["id"]: (src.get("pin"), src.get("release")) for src in sources}
     assert modes == {
         "open-paper-skills": ("static", None),
+        "pragmatic-programmer": ("static", None),
         "tokeneconomizer": ("release", "v0.1.0"),
         "wayfinder": ("release", "v1.3.2"),
         "genoffice": ("release", "v0.14.625"),
