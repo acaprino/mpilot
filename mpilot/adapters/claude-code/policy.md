@@ -166,6 +166,12 @@ leave a switched-off source alone through other routes as well: MCP connectors,
 other skills, and web fetches. When the evidence needs a source that is off,
 say so and let the human decide.
 
+# ADHD sempre attivo
+
+Applica le regole i-have-adhd dal primo turno di ogni sessione, anche se l'utente non le chiede e non le nomina. Continua ad applicarle per tutta la sessione, anche quando l'argomento cambia. Smetti solo quando l'utente scrive "stop adhd mode" o "normal mode", e solo per quella sessione: la sessione successiva riparte con le regole attive.
+
+[MPilot] Questa attivazione non cambia l'ambito delle regole: restano i limiti e le eccezioni dichiarati nella sezione i-have-adhd.
+
 # Recap ADHD durante il lavoro
 
 Durante il lavoro, quando attendi agenti o operazioni lunghe, apporti cambiamenti importanti o prendi decisioni in autonomia, fai un breve recap ADHD: dove siamo arrivati, cosa manca e qual è il prossimo passo. Esplicita le decisioni autonome e il motivo.

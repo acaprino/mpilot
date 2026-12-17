@@ -45,7 +45,7 @@ Merges and edges need source-grounded reasons. GUIDE.html illustrates, never cla
 - `genoffice` (`v0.12.852`): `office-deck`, `office-authoring`, `office-files`. Office authors can read paper findings and approved designs. Conversion accepts an existing design file.
 - `open-paper-skills` (head `ece1b294`): `paper-search` only; cross-route source switches travel in `always_on` (`delivery.json`).
 - `tokeneconomizer` (`v0.1.0`): `token-economy` with 6 passive `host-approved` hooks; works alone.
-- `i-have-adhd` (`v0.4.1`) + `custom-instructions/recap-adhd.md`: verbatim permanent communication policy in `always_on`; adds no capability or hook.
+- `i-have-adhd` (`v0.5.0`) + `custom-instructions/recap-adhd.md` + `custom-instructions/adhd-sempre-attivo.md` (owner, 2026-12-17: active from the first turn of every session): verbatim permanent communication policy in `always_on`; adds no capability or hook.
 - `egm` (`v0.1.1`): 5 on-demand `docs.*` capabilities (`concept-brief`, `design-doc`, `fresh-review`, `codebase-contracts`, `design-drift`); nothing session-wide.
 - `superpowers` (`v7.0.2`): `impl-plan` and `plan-execution` in symbiosis with EGM (`impl-plan` reads `design_document`, `concepts_brief`, and `work-map` `spec`; `fresh-review` reads `implementation_plan`; `plan-execution` `needs` `impl-plan` only when no plan exists).
 - `systematic-debugging` is discovered through `mpilot-engineering` for direct diagnosis and defect repair. `work-map` reads the report for separate engineering work, while a running `plan-execution` step opens the same original in place for failures in that plan.

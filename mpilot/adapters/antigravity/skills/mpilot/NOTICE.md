@@ -1,4 +1,4 @@
-MPilot v0.0.7 — Aggregated NOTICE
+MPilot v0.0.8 — Aggregated NOTICE
 
 The following upstream works are adapted and merged into MPilot:
 

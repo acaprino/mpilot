@@ -3,7 +3,7 @@
     "slug": "mpilot",
     "name": "MPilot",
     "command": "mpilot",
-    "version": "0.0.7",
+    "version": "0.0.8",
     "language": "it",
     "description": "Use when handling Office files (Word, Excel, PowerPoint), PDFs or GenOffice slide prompts, debugging crashes, hangs, regressions or flaky tests, planning or executing TDD work, writing briefs and design docs, reviewing them independently or in chat, running EGM-Lite, tracking code or README drift, researching papers or managing TokenEconomizer. Includes clipped slides, spreadsheet errors and costly sessions. Exclude UI design and HTML explainers.",
     "replaces": [
