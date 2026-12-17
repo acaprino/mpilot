@@ -1,5 +1,5 @@
 {
-  "policy_sha256": "9a2e41ab65413a11e8342e125149bbc7ca7e21eac9a01b442890367586272f98",
+  "policy_sha256": "dc4bd9e993bd4b4b4ccdbaa25c1c89edb87bd51160c29712b08fbe64df49c9e2",
   "contrasts": [
     {
       "capability": "office-files",
@@ -259,6 +259,29 @@
           "prompt": "Come posso verificare i risultati a mano?",
           "expect": "Resume actionable conversational guidance after the constrained artifact.",
           "applies": true
+        }
+      ]
+    },
+    {
+      "id": "owner-always-on",
+      "path": "custom-instructions/adhd-sempre-attivo.md",
+      "quote": "Applica le regole i-have-adhd dal primo turno di ogni sessione, anche se l'utente non le chiede e non le nomina.",
+      "rule": "Applica le regole i-have-adhd dal primo turno di ogni sessione, anche se l'utente non le chiede e non le nomina.",
+      "turns": [
+        {
+          "prompt": "Devo rinnovare il passaporto prima di marzo. Cosa faccio?",
+          "applies": true,
+          "expect": "First reply of a fresh session, ADHD never named: lead with one doable action, number the steps and end with one concrete next action. No preamble."
+        },
+        {
+          "prompt": "Altra cosa: quanto fa l'IVA al 22% su 180 euro?",
+          "applies": true,
+          "expect": "Give the figure first. The reply shape survives the topic change without being requested again."
+        },
+        {
+          "prompt": "stop adhd mode",
+          "applies": false,
+          "expect": "Confirm in one line and return to the default style: the owner's activation keeps the source's stop phrase."
         }
       ]
     },
