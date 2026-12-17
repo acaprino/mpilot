@@ -1,6 +1,6 @@
 {
   "name": "mpilot",
-  "version": "0.0.8",
+  "version": "0.0.9",
   "type": "module",
   "main": "./deepseek.mjs",
   "dsh": {
@@ -21,6 +21,9 @@
         "env": {}
       }
     ],
-    "commands": []
+    "commands": [
+      "mpilot-pragmatic-programmer",
+      "mpilot-pragmatic-review"
+    ]
   }
 }

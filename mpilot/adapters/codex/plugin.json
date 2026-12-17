@@ -1,6 +1,11 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "mpilot",
-  "version": "0.0.8",
-  "description": "MPilot \u2014 unified multi-host coordinator plugin"
+  "version": "0.0.9",
+  "description": "MPilot \u2014 unified multi-host coordinator plugin",
+  "extensions": {
+    "com.openai": {
+      "hooks": "./hooks/hooks.json"
+    }
+  }
 }

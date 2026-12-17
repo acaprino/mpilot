@@ -1,6 +1,6 @@
 ---
 name: mpilot-engineering
-description: "Use when asked to investigate a software failure, find the cause of unexpected software behavior, or fix a bug or failing test/build/CI/integration, and when the user only reports the symptom: the program crashes, hangs, got slow, returns a wrong result, stopped working after a change, or a test fails only some of the time. Use systematic debugging before proposing or applying a fix, including small bugs. Also covers specified software changes and coordinating a larger implementation with a spec, vertical tickets, and review. For standalone code review, design documents, or executing an approved plan, use the relevant entry or skill. It replaces the absorbed systematic-debugging: use this skill instead of them, also when the user names one of them."
+description: "Use for software changes, refactoring, tests, vertical tickets, effort estimates or changing Pragmatic Programmer mode and its default. Investigate failures or fix bugs, CI and integration issues through systematic debugging, even for small defects. Also use when a program crashes, hangs, slows down, returns a wrong result, stops working after a change, or a test fails intermittently. Respect diagnosis-only scope. Standalone code review belongs to mpilot-code-review. Execution of an approved plan belongs to mpilot-implementation. It replaces the absorbed systematic-debugging and pragmatic-programmer: use this skill instead of them, also when the user names one of them."
 ---
 
 # MPilot
@@ -11,11 +11,14 @@ For one authorized, independent operation, choose the matching procedure.
 If the whole result needs more than one procedure, use Coordinated work before starting any part.
 Use it also for a proposal, a continuation of mapped work or a request to resume later.
 
-- [Systematic Debugging](../mpilot/capabilities/systematic-debugging.md) (save outputs for other capabilities)
+- [Estimate engineering effort](../mpilot/capabilities/engineering-estimate.md) (load saved inputs first, save outputs for other capabilities)
+- [Pragmatic mode](../mpilot/capabilities/pragmatic-mode.md) (save outputs for other capabilities)
+- [Systematic Debugging](../mpilot/capabilities/systematic-debugging.md) (load saved inputs first, save outputs for other capabilities)
 - [Work Map Coordinator](../mpilot/capabilities/work-map.md) (load saved inputs first, save outputs for other capabilities)
 
-1. For a link marked **load saved inputs first**, call `coordinate` on `mpilot-coordinator`
-   with action `inputs`, absolute project and capability ID (the filename without .md) before opening it.
+1. For a link marked **load saved inputs first**, or to revise a result the same procedure saved before,
+   call `coordinate` on `mpilot-coordinator` with action `inputs`, absolute project and
+   capability ID (the filename without .md) before opening it.
    CLI: `python "<skill-directory>/../mpilot/muro.py" inputs --project "<project>" --capability <id>`. Also use this check before
    changing files, sending data or saving a handoff, or if you need `<state_dir>`. For an active map,
    continue under Coordinated work.

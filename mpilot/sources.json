@@ -3,9 +3,9 @@
     "slug": "mpilot",
     "name": "MPilot",
     "command": "mpilot",
-    "version": "0.0.8",
+    "version": "0.0.9",
     "language": "it",
-    "description": "Use when handling Office files (Word, Excel, PowerPoint), PDFs or GenOffice slide prompts, debugging crashes, hangs, regressions or flaky tests, planning or executing TDD work, writing briefs and design docs, reviewing them independently or in chat, running EGM-Lite, tracking code or README drift, researching papers or managing TokenEconomizer. Includes clipped slides, spreadsheet errors and costly sessions. Exclude UI design and HTML explainers.",
+    "description": "Use when handling Office files (Word, Excel, PowerPoint), PDFs or GenOffice slide prompts, debugging crashes, hangs, regressions or flaky tests, planning or executing TDD work, estimating software changes, controlling Pragmatic Programmer mode, reviewing code or pull requests, writing briefs and design docs, reviewing them independently or in chat, running EGM-Lite, tracking code or README drift, researching papers or managing TokenEconomizer. Includes clipped slides, spreadsheet errors and costly sessions. Exclude UI design and HTML explainers.",
     "replaces": [
       "genoffice",
       "paper-search",
@@ -24,7 +24,9 @@
       "subagent-driven-development",
       "systematic-debugging",
       "egm-lite",
-      "egm-in-chat"
+      "egm-in-chat",
+      "pragmatic-programmer",
+      "pragmatic-review"
     ]
   },
   "stack": {
@@ -574,6 +576,44 @@
         "skills/brainstorming/SKILL.md",
         "hooks/hooks.json",
         "README.md"
+      ]
+    },
+    {
+      "id": "pragmatic-programmer",
+      "repo_url": "https://github.com/malwarebo/pragmatic-programmer.git",
+      "pin": "static",
+      "commit": "4ba3a50dd2e5e3b4978ebd1996ed43b53732c5ce",
+      "license": "NOASSERTION",
+      "selected_paths": [
+        "*"
+      ],
+      "excluded_paths": [],
+      "runtime_deps": [
+        {
+          "name": "Node.js",
+          "version": ">=18",
+          "license": "MIT",
+          "bundled": false
+        }
+      ],
+      "intake": {
+        "goal": "Integrate both Pragmatic Programmer skills into MPilot. Preserve the 61 rules, session control and independent code review. Reuse the current owners of debugging, scoped changes, TDD plans, Lite work and document review. Keep communication and scholarly-source policy independent."
+      },
+      "intake_only_paths": [
+        ".agents",
+        ".claude-plugin",
+        ".codex-plugin",
+        ".cursor",
+        ".github",
+        ".gitignore",
+        "AGENTS.md",
+        "INSTALL.md",
+        "README.md",
+        "evals",
+        "scripts",
+        "tests",
+        "hooks/hooks.json",
+        "hooks/copilot-hooks.json"
       ]
     }
   ]

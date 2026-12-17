@@ -6,6 +6,9 @@ Merges and edges need source-grounded reasons. GUIDE.html illustrates, never cla
 
 | id | role | when | after | outputs | intents |
 |---|---|---|---|---|---|
+| pragmatic-mode | session-control | — | — | mode_update | session.mode |
+| engineering-estimate | effort-estimation | — | — | effort_estimate | engineering.estimate |
+| pragmatic-review | code-review | — | — | review_verdict | engineering.review |
 | work-map | coordinator | — | — | task_map, spec, step_sequence | engineering.work-coordination |
 | systematic-debugging | software-debugging | — | — | debugging_report | engineering.diagnose, engineering.debug-fix |
 | slide-prompt | slide-prompt-inspection | — | — | slide_prompt_sample | office.slide-prompt |
@@ -52,3 +55,10 @@ Merges and edges need source-grounded reasons. GUIDE.html illustrates, never cla
 - 2026-11-30 & 2026-12-01 portfolio splits (owner decisions): Design/UX/UI moved to `muiux`; `text-humanizer` moved to its standalone plugin; `explain-this` + `explain-anything-html` removed from MPilot (HTML explainers owned exclusively by `mxplain`, break-rule 1 coexistence line neutralized); `ponytail` moved to `mcoder` (policy + 3 capabilities removed from MPilot); `html-deck` permanently closed as removed.
 - 2026-12-01 ADR-0041/0042 pass: added explicit JSON output handoff shapes across all 13 capabilities, trimmed intents >280 chars, and added `trigger-eval-cases.json`.
 <!-- Dependencies are judged at runtime (ADR-0007). Open gaps: EGM's Claude reviewer adapters (omitClaudeMd, read-only tools) are not carried. -->
+
+## Pragmatic Programmer integration
+
+- pragmatic-programmer at 4ba3a50dd2e5e3b4978ebd1996ed43b53732c5ce (static, NOASSERTION). Keep mode changes separate from ordinary work. An explicit mode command with a task precedes that task. An engineering estimate can stand alone.
+- Use work-map for specified changes and systematic-debugging for investigating a failure or repairing its cause. Reuse the current engineering owner for the 61 rules when enabled. Keep plan execution and Lite approvals inside their original workflows.
+- A separate code verdict belongs to pragmatic-review, including with mode off. Read the actual target after any requested change. A later request to implement a supported finding goes to the appropriate engineering owner. Document review, in-chat critique, plan-internal review and a standalone repository audit remain distinct.
+- The ADHD communication rules and the scholarly source switches retain their own scope. Never change them as a side effect of a Pragmatic command.

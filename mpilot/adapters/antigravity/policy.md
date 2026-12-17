@@ -3,11 +3,12 @@
 MPilot is a plugin built with Muro. It is installed so that the work of the skills and plugins it absorbs is done with them, through these skills:
 
 - `mpilot-office`: Office Deck (new presentation); Office Authoring (new document, workbook or PDF); Office Files (read, convert and edit existing files); Inspect a GenOffice slide prompt
-- `mpilot-engineering`: Work Map Coordinator; Systematic Debugging
+- `mpilot-engineering`: Work Map Coordinator; Systematic Debugging; Pragmatic mode; Estimate engineering effort
 - `mpilot-papers`: Paper Search
 - `mpilot-token-economy`: Token Economy
 - `mpilot-design-docs`: Concept Brief; Design Document; Fresh-Context Review; Codebase Contracts; Design Drift Report; Chat Critique
 - `mpilot-implementation`: Implementation Plan; Plan Execution; Egm Lite Phase
+- `mpilot-code-review`: Pragmatic review
 - `mpilot`: the whole catalog, when the work spans several of the skills above or none of them fits
 
 1. Before you do work one of these skills covers, invoke that skill: when the work is the request, when it comes up inside a larger task, and for each later change to it. Do not do it by hand first. Skip invocation only for a trivial, self-contained edit whose exact change the user already specified and that needs none of a skill's method, craft or coordination.

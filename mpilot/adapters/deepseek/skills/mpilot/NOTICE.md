@@ -1,4 +1,4 @@
-MPilot v0.0.8 — Aggregated NOTICE
+MPilot v0.0.9 — Aggregated NOTICE
 
 The following upstream works are adapted and merged into MPilot:
 
@@ -109,8 +109,12 @@ and development tooling and are not shipped in the application.
   Copyright (c) 2025 Jesse Vincent
   Modified and merged into MPilot.
 
+- pragmatic-programmer — No license declared. No permission to redistribute is implied.
+  Modified and merged into MPilot.
+
 Runtime Dependencies (Not Bundled):
   - GenOffice desktop app with its genoffice command line (>=0.9.0): Apache-2.0 (external application, not bundled by Muro; installed at runtime from the official releases when missing)
   - uv, or Python 3.11+ (standard library; optional truststore) (): External runtime, not bundled by Muro; installed at runtime from astral.sh when missing and wanted
   - Python 3.10+ (standard library) (): PSF runtime prerequisite, not bundled by Muro
   - The user's own agent command line (claude, codex, copilot or pi) for the loop guard's judge and the fact proposer (): External host application, not bundled by Muro; called only by hooks the user registered
+  - Node.js (>=18): MIT

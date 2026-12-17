@@ -286,6 +286,86 @@
       ],
       "reason": "Il risultato è un campione di testo. Non serve generare un file di presentazione.",
       "questions": []
+    },
+    {
+      "title": "Attivare la modalità Pragmatic",
+      "task": "Attiva la modalità Pragmatic Programmer per questa sessione.",
+      "stack_tokens": [],
+      "status": "selected",
+      "selections": [
+        {
+          "capability": "pragmatic-mode",
+          "intent": "session.mode",
+          "reason": "Attivazione esplicita, senza modifiche al progetto."
+        }
+      ],
+      "reason": "Attivazione esplicita, senza modifiche al progetto.",
+      "questions": []
+    },
+    {
+      "title": "Correggere uno sconto alla soglia",
+      "task": "Il 10% di sconto pubblicizzato da 100 euro in su non scatta a 100 euro. Correggi il calcolo e il banner.",
+      "stack_tokens": [],
+      "status": "selected",
+      "selections": [
+        {
+          "capability": "systematic-debugging",
+          "intent": "engineering.debug-fix",
+          "reason": "Il difetto alla soglia richiede prova di regressione, correzione e verifica di entrambe le occorrenze."
+        }
+      ],
+      "reason": "Il difetto alla soglia richiede prova di regressione, correzione e verifica di entrambe le occorrenze.",
+      "questions": []
+    },
+    {
+      "title": "Rivedere una modifica senza applicarla",
+      "task": "Rivedi solo il diff di pricing.py relativo allo sconto. Riporta rilievi verificabili e lascia intatto il codice.",
+      "stack_tokens": [],
+      "status": "selected",
+      "selections": [
+        {
+          "capability": "pragmatic-review",
+          "intent": "engineering.review",
+          "reason": "Serve un verdetto sul diff. Nessuna modifica è autorizzata."
+        }
+      ],
+      "reason": "Serve un verdetto sul diff. Nessuna modifica è autorizzata.",
+      "questions": []
+    },
+    {
+      "title": "Correggere e poi rivedere il nuovo diff",
+      "task": "Correggi il bug dello sconto a 100 euro e poi fai una revisione Pragmatic separata del diff risultante.",
+      "stack_tokens": [],
+      "status": "selected",
+      "selections": [
+        {
+          "capability": "systematic-debugging",
+          "intent": "engineering.debug-fix",
+          "reason": "Il secondo passaggio controlla il diff dopo la correzione verificata."
+        },
+        {
+          "capability": "pragmatic-review",
+          "intent": "engineering.review",
+          "reason": "Il secondo passaggio controlla il diff dopo la correzione verificata."
+        }
+      ],
+      "reason": "Il secondo passaggio controlla il diff dopo la correzione verificata.",
+      "questions": []
+    },
+    {
+      "title": "Stimare un intervento",
+      "task": "Quanto lavoro serve per sostituire il parser CSV? Dammi una stima per intervalli con le ipotesi. Senza modifiche.",
+      "stack_tokens": [],
+      "status": "selected",
+      "selections": [
+        {
+          "capability": "engineering-estimate",
+          "intent": "engineering.estimate",
+          "reason": "Stima con unità e ipotesi, senza avviare il lavoro."
+        }
+      ],
+      "reason": "Stima con unità e ipotesi, senza avviare il lavoro.",
+      "questions": []
     }
   ]
 }

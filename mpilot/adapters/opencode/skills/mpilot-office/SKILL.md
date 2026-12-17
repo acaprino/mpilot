@@ -16,8 +16,9 @@ Use it also for a proposal, a continuation of mapped work or a request to resume
 - [Office Files (read, convert and edit existing files)](../mpilot/capabilities/office-files.md) (load saved inputs first)
 - [Inspect a GenOffice slide prompt](../mpilot/capabilities/slide-prompt.md)
 
-1. For a link marked **load saved inputs first**, call `coordinate` on `mpilot-coordinator`
-   with action `inputs`, absolute project and capability ID (the filename without .md) before opening it.
+1. For a link marked **load saved inputs first**, or to revise a result the same procedure saved before,
+   call `coordinate` on `mpilot-coordinator` with action `inputs`, absolute project and
+   capability ID (the filename without .md) before opening it.
    CLI: `python "<skill-directory>/../mpilot/muro.py" inputs --project "<project>" --capability <id>`. Also use this check before
    changing files, sending data or saving a handoff, or if you need `<state_dir>`. For an active map,
    continue under Coordinated work.

@@ -1,4 +1,41 @@
 {
+  "description": "MPilot: registered from this release's delivery.json",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|clear|compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python -c \"import base64,json,os,shutil,string,subprocess,sys;p=json.loads(base64.b64decode('eyJydW4iOiBbIm5vZGUiLCAiLWUiLCAiY29uc3Qgcm9vdD1wcm9jZXNzLmFyZ3ZbMV0sIHI9cmVxdWlyZShyb290KycvaG9va3MvcnVudGltZS5qcycpOyByLnJ1bGVzPSgpPT5yLlJVTEVTX0hFQURFUisnXFxuXFxuJytyZXF1aXJlKCdmcycpLnJlYWRGaWxlU3luYyhyb290KycvU0tJTEwuc291cmNlLm1kJywndXRmOCcpLnJlcGxhY2UoL14tLS1cXHI/XFxuW1xcc1xcU10qP1xccj9cXG4tLS1cXHI/XFxuLywnJykudHJpbSgpKydcXG5cXG5bTVBpbG90XSBQcmVzZXJ2ZSB0aGUgYWN0aXZlIHdvcmtmbG93IGFuZCBpdHMgYXBwcm92YWxzLiBQcmFnbWF0aWMgbW9kZSBhbmQgQURIRCBjb250cm9scyBhcmUgaW5kZXBlbmRlbnQuIFVzZSB0aGUgc291cmNlIHJlcG9ydCBmb3IgY29kZSBjaGFuZ2VzIGFuZCB0aGUgcmV2aWV3IHZlcmRpY3QgZm9yIHN0YW5kYWxvbmUgY29kZSByZXZpZXcuIEtlZXAgc2Nob2xhcmx5IHNvdXJjZSBzd2l0Y2hlcyBpbnRhY3QuJzsgcmVxdWlyZShyb290KycvaG9va3MvJytwcm9jZXNzLmFyZ3ZbMl0pOyIsICI8cGFja2FnZV9yb290Pi9zY3JpcHRzL3ByYWdtYXRpYy1wcm9ncmFtbWVyIiwgImFjdGl2YXRlLmpzIl0sICJyb290IjogIiR7Q0xBVURFX1BMVUdJTl9ST09UfS9za2lsbHMvbXBpbG90In0='));root=string.Template(p['root']).substitute(os.environ);argv=[part.replace('<package_root>',root) for part in p['run']];program=shutil.which(argv[0]) or argv[0];sys.exit('Windows batch hooks require an explicit executable and script') if os.name=='nt' and os.path.splitext(program)[1].lower() in ('.bat','.cmd') else None;argv[0]=program;sys.exit(subprocess.run(argv,shell=False).returncode)\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python -c \"import base64,json,os,shutil,string,subprocess,sys;p=json.loads(base64.b64decode('eyJydW4iOiBbIm5vZGUiLCAiLWUiLCAiY29uc3Qgcm9vdD1wcm9jZXNzLmFyZ3ZbMV0sIHI9cmVxdWlyZShyb290KycvaG9va3MvcnVudGltZS5qcycpLCBwYXJzZT1yLnBhcnNlQ29tbWFuZDsgci5wYXJzZUNvbW1hbmQ9cD0+cGFyc2UodHlwZW9mIHA9PT0nc3RyaW5nJz9wLnJlcGxhY2UoL15cXHMqW1xcLyRAXSg/Om1waWxvdDopP21waWxvdC1wcmFnbWF0aWMtcHJvZ3JhbW1lcig/PVxcc3wkKS9pLCcvcHJhZ21hdGljLXByb2dyYW1tZXInKTpwKTsgcmVxdWlyZShyb290KycvaG9va3MvbW9kZS10cmFja2VyLmpzJyk7IiwgIjxwYWNrYWdlX3Jvb3Q+L3NjcmlwdHMvcHJhZ21hdGljLXByb2dyYW1tZXIiXSwgInJvb3QiOiAiJHtDTEFVREVfUExVR0lOX1JPT1R9L3NraWxscy9tcGlsb3QifQ=='));root=string.Template(p['root']).substitute(os.environ);argv=[part.replace('<package_root>',root) for part in p['run']];program=shutil.which(argv[0]) or argv[0];sys.exit('Windows batch hooks require an explicit executable and script') if os.name=='nt' and os.path.splitext(program)[1].lower() in ('.bat','.cmd') else None;argv[0]=program;sys.exit(subprocess.run(argv,shell=False).returncode)\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "SubagentStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python -c \"import base64,json,os,shutil,string,subprocess,sys;p=json.loads(base64.b64decode('eyJydW4iOiBbIm5vZGUiLCAiLWUiLCAiY29uc3Qgcm9vdD1wcm9jZXNzLmFyZ3ZbMV0sIHI9cmVxdWlyZShyb290KycvaG9va3MvcnVudGltZS5qcycpOyByLnJ1bGVzPSgpPT5yLlJVTEVTX0hFQURFUisnXFxuXFxuJytyZXF1aXJlKCdmcycpLnJlYWRGaWxlU3luYyhyb290KycvU0tJTEwuc291cmNlLm1kJywndXRmOCcpLnJlcGxhY2UoL14tLS1cXHI/XFxuW1xcc1xcU10qP1xccj9cXG4tLS1cXHI/XFxuLywnJykudHJpbSgpKydcXG5cXG5bTVBpbG90XSBQcmVzZXJ2ZSB0aGUgYWN0aXZlIHdvcmtmbG93IGFuZCBpdHMgYXBwcm92YWxzLiBQcmFnbWF0aWMgbW9kZSBhbmQgQURIRCBjb250cm9scyBhcmUgaW5kZXBlbmRlbnQuIFVzZSB0aGUgc291cmNlIHJlcG9ydCBmb3IgY29kZSBjaGFuZ2VzIGFuZCB0aGUgcmV2aWV3IHZlcmRpY3QgZm9yIHN0YW5kYWxvbmUgY29kZSByZXZpZXcuIEtlZXAgc2Nob2xhcmx5IHNvdXJjZSBzd2l0Y2hlcyBpbnRhY3QuJzsgcmVxdWlyZShyb290KycvaG9va3MvJytwcm9jZXNzLmFyZ3ZbMl0pOyIsICI8cGFja2FnZV9yb290Pi9zY3JpcHRzL3ByYWdtYXRpYy1wcm9ncmFtbWVyIiwgInN1YmFnZW50LmpzIl0sICJyb290IjogIiR7Q0xBVURFX1BMVUdJTl9ST09UfS9za2lsbHMvbXBpbG90In0='));root=string.Template(p['root']).substitute(os.environ);argv=[part.replace('<package_root>',root) for part in p['run']];program=shutil.which(argv[0]) or argv[0];sys.exit('Windows batch hooks require an explicit executable and script') if os.name=='nt' and os.path.splitext(program)[1].lower() in ('.bat','.cmd') else None;argv[0]=program;sys.exit(subprocess.run(argv,shell=False).returncode)\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  },
   "modules": [
     "./policy.mjs"
   ]

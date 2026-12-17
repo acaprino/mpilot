@@ -29,6 +29,8 @@ The packaged original is the full version and wins where this body differs, exce
 5. **Self-review** (`## Self-Review`): run all five points yourself — spec coverage, step scan, type consistency across tasks, Review Focus coverage, proportion — and fix findings inline, without a subagent and without a re-review.
 6. **Save and hand off** (`## Execution Handoff`): save to `docs/superpowers/plans/YYYY-MM-DD-<feature>.md` (the user's preferred location overrides), link the plan, ask the user to review it and choose the execution method with the original's wording — subagent-driven or native/inline, with the recommendation sentence — unless they already supplied one; wait for that review before any implementation. In this package both methods are plan-execution's step.
 
+When pragmatic mode is active, use `<package_root>/scripts/pragmatic-programmer/SKILL.source.md`, sections Precedence, Work loop and Rules (PLAN, DES, TEST). Use the approved scope and plan template. Include thin verifiable paths and regression boundaries. A requested standalone effort range belongs to engineering-estimate.
+
 ## Output handoff
 
 Return `implementation_plan` as JSON `{"plan_path": "...", "spec_path": "...", "task_count": 0, "execution_method": "subagent-driven|inline|not chosen"}`. For a mapped step, submit it through the coordinator's `step` or `record` command with the step's `map_id` and `capability`; for a direct step, run the returned `record --direct` line. Do not edit `<state_dir>/map.md` or `<state_dir>/state.json`; the coordinator is their only writer.
@@ -61,3 +63,6 @@ Return `implementation_plan` as JSON `{"plan_path": "...", "spec_path": "...", "
   - `plan-execution` (same source, downstream): `needs` this only when no plan document exists.
   - `fresh-review` (complementary across sources, downstream): reviews the plan as a document.
   - Evidence: the `Source:` and `Harmonized by:` records of this section and of each neighbour named here, with the bodies' boundary lines; the study of 2026-11-29 read every pair of sources from those records and reopened source files only where Antigravity or a new link touched them.
+- Source: pragmatic-programmer (malwarebo/pragmatic-programmer@4ba3a50dd2e5e3b4978ebd1996ed43b53732c5ce, static, NOASSERTION). `skills/pragmatic-programmer/SKILL.md` contributes its engineering rules while enabled.
+- Relations: PLAN complements plan writing. Execution still consumes implementation_plan and requires its own authorization.
+- Changes for coexistence (ADR-0017): keep the current procedure as the sole owner of its outputs. The mode adds engineering checks within the authorized scope. Its off switch leaves the existing procedure intact.
