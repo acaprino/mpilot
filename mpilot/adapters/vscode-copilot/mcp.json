@@ -1,6 +1,6 @@
 {
   "servers": {
-    "mpilot-coordinator": {
+    "mpilot": {
       "type": "stdio",
       "command": "python",
       "args": [

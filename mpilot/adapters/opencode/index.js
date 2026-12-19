@@ -84,7 +84,7 @@ const serverRoot = fileURLToPath(new URL("./skills/mpilot", import.meta.url));
 const place = (value) => value.replaceAll("<package_root>", () => serverRoot);
 const servers = [
   {
-    "name": "mpilot-coordinator",
+    "name": "mpilot",
     "command": "python",
     "args": [
       "<package_root>/muro.py",

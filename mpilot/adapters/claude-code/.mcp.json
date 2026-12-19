@@ -1,6 +1,6 @@
 {
   "mcpServers": {
-    "mpilot-coordinator": {
+    "mpilot": {
       "command": "python",
       "args": [
         "${CLAUDE_PLUGIN_ROOT}/skills/mpilot/muro.py",

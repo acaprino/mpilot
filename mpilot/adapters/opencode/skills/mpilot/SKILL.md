@@ -1,6 +1,6 @@
 ---
 name: mpilot
-description: Use when work spans multiple MPilot areas (handling Office files (Word, Excel, PowerPoint), PDFs or GenOffice slide prompts, debugging crashes, hangs, regressions or flaky tests, planning or executing TDD work, estimating software changes, controlling Pragmatic Programmer mode, reviewing code or pull requests, writing briefs and design docs, reviewing them independently or in chat, running EGM-Lite, tracking code or README drift, researching papers or managing TokenEconomizer. Includes clipped slides, spreadsheet errors and costly sessions. Exclude UI design and HTML explainers) or fits no single mpilot-* skill. MPilot multi-area coordinator; for one area invoke that mpilot-* skill instead. Never invoke a skill it absorbs; its entries name them.
+description: Use when work spans multiple MPilot areas (handling Office files (Word, Excel, PowerPoint), PDFs or GenOffice slide prompts, debugging crashes, hangs, regressions or flaky tests, planning or executing TDD work, estimating software changes, controlling Pragmatic Programmer mode, reviewing code or pull requests, writing briefs and design docs, reviewing them independently or in chat, running EGM-Lite, tracking code or README drift, researching papers or managing TokenEconomizer. Includes clipped slides, spreadsheet errors and costly sessions. Exclude UI design and HTML explainers) or fits no single mpilot-* skill. For one area of MPilot, invoke the matching mpilot-* skill. Never invoke a skill it absorbs; its entries name them.
 ---
 
 # MPilot
@@ -23,7 +23,7 @@ by hand, however small the task and however short the file: size is no reason to
 capability takes two calls to reach its instructions (the catalog, then your decision), with no map and no
 approval, and one to hand its result over.
 
-Use the `coordinate` tool of the `mpilot-coordinator` server for the actions below. Its
+Use the `coordinate` tool of the `mpilot` server for the actions below. Its
 arguments, with `project` the absolute project directory in every call:
 
 - read the catalog: `{"action": "plan", "project": "<project>", "task": "<user task>", "focus": ["<mpilot- skill>", "<another mpilot- skill>"]}`
