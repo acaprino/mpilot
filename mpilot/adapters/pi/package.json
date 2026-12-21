@@ -1,0 +1,17 @@
+{
+  "name": "mpilot",
+  "version": "0.0.11",
+  "type": "module",
+  "pi": {
+    "skills": [
+      "./skills"
+    ],
+    "extensions": [
+      "./extensions/policy.js",
+      "./extensions/mcp.js"
+    ],
+    "prompts": [
+      "./prompts"
+    ]
+  }
+}

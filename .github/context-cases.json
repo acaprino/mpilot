@@ -1,0 +1,403 @@
+{
+  "policy_sha256": "dc4bd9e993bd4b4b4ccdbaa25c1c89edb87bd51160c29712b08fbe64df49c9e2",
+  "contrasts": [
+    {
+      "capability": "office-files",
+      "intent": "office.format-conversion",
+      "positive": "docx-to-pdf",
+      "negative": "word-report-from-notes",
+      "why": "Conversion changes the format of an existing document. Writing a report from notes authors content."
+    },
+    {
+      "capability": "office-deck",
+      "intent": "office.presentation-creation",
+      "positive": "new-deck",
+      "negative": "symptom-deck-text-spills-it",
+      "why": "Creating a presentation differs from fixing overflow in an existing deck."
+    },
+    {
+      "capability": "office-authoring",
+      "intent": "office.spreadsheet-creation",
+      "positive": "new-workbook",
+      "negative": "dashboard-chart-not-paper-plot",
+      "why": "A workbook persists spreadsheet content. An application chart belongs to product implementation."
+    },
+    {
+      "capability": "work-map",
+      "intent": "engineering.work-coordination",
+      "positive": "db-migration",
+      "negative": "direct-csv-bug-fix",
+      "why": "A coordinated migration spans multiple changes. A reproduced parser bug has a bounded repair."
+    },
+    {
+      "capability": "paper-search",
+      "intent": "research.literature-search",
+      "positive": "find-related-work",
+      "negative": "fetch-paper-by-id",
+      "why": "A topic search discovers candidates. A paper identifier already selects the work."
+    },
+    {
+      "capability": "paper-search",
+      "intent": "research.paper-reading",
+      "positive": "fetch-paper-by-id",
+      "negative": "find-related-work",
+      "why": "Reading a specified paper differs from surveying related work."
+    },
+    {
+      "capability": "token-economy",
+      "intent": "cost.economy-report",
+      "positive": "economizer-status",
+      "negative": "economizer-on-antigravity",
+      "why": "A usage report inspects costs. Changing economy mode writes settings."
+    },
+    {
+      "capability": "token-economy",
+      "intent": "cost.tool-pruning",
+      "positive": "restore-pruned-tool",
+      "negative": "economizer-on-antigravity",
+      "why": "Restoring a pruned tool affects availability. Switching the policy changes general operation."
+    },
+    {
+      "capability": "systematic-debugging",
+      "intent": "engineering.debug-fix",
+      "positive": "direct-csv-bug-fix",
+      "negative": "ci-failure-diagnosis",
+      "why": "Explicitly repair a known CSV defect. Investigation before a decision stops at the cause."
+    },
+    {
+      "capability": "concept-brief",
+      "intent": "docs.idea-brainstorm",
+      "positive": "egm-idea-brief",
+      "negative": "egm-design-doc",
+      "why": "Explore an idea before committing to a written design."
+    },
+    {
+      "capability": "design-doc",
+      "intent": "docs.design-draft",
+      "positive": "egm-design-doc",
+      "negative": "egm-idea-brief",
+      "why": "Draft a design document. An initial brief leaves detailed design open."
+    },
+    {
+      "capability": "fresh-review",
+      "intent": "docs.staged-review",
+      "positive": "egm-fresh-review",
+      "negative": "chat-only-critique",
+      "why": "Fresh reviewers require independent context. An in-chat critique explicitly excludes them."
+    },
+    {
+      "capability": "fresh-review",
+      "intent": "docs.finding-resolution",
+      "positive": "egm-named-original-resolve",
+      "negative": "egm-fresh-review",
+      "why": "Resolve findings already available. A new review must produce findings first."
+    },
+    {
+      "capability": "codebase-contracts",
+      "intent": "docs.codebase-contracts",
+      "positive": "egm-codebase-contracts",
+      "negative": "egm-design-drift",
+      "why": "Writing local contracts creates documentation. Checking drift compares existing documents to code."
+    },
+    {
+      "capability": "design-drift",
+      "intent": "docs.design-drift",
+      "positive": "egm-design-drift",
+      "negative": "egm-codebase-contracts",
+      "why": "Report divergence from an existing design. Authoring repository contracts starts with code."
+    },
+    {
+      "capability": "impl-plan",
+      "intent": "plans.impl-plan-writing",
+      "positive": "sp-plan-from-design",
+      "negative": "sp-execute-existing-plan",
+      "why": "Write a plan from design. An existing plan is available to execute in the other case."
+    },
+    {
+      "capability": "plan-execution",
+      "intent": "plans.plan-execution",
+      "positive": "sp-execute-existing-plan",
+      "negative": "sp-review-plan-not-execute",
+      "why": "Carry out a plan. Reviewing the same kind of document grants no execution authority."
+    },
+    {
+      "capability": "office-files",
+      "intent": "office.file-editing",
+      "positive": "edit-then-convert-same-capability",
+      "negative": "docx-to-pdf",
+      "why": "The edit changes content before conversion. A format-only request has no edit."
+    },
+    {
+      "capability": "office-files",
+      "intent": "office.content-extraction",
+      "positive": "pdf-question-no-new-pdf",
+      "negative": "docx-to-pdf",
+      "why": "Extract information without a new file. Converting a document produces another artifact."
+    },
+    {
+      "capability": "token-economy",
+      "intent": "cost.economy-settings",
+      "positive": "economizer-on-antigravity",
+      "negative": "economizer-status",
+      "why": "Activate an automatic mode. A cost question leaves settings alone."
+    },
+    {
+      "capability": "office-authoring",
+      "intent": "office.document-creation",
+      "positive": "word-report-from-notes",
+      "negative": "docx-to-pdf",
+      "why": "Create a new narrative from notes. A format conversion preserves existing content."
+    },
+    {
+      "capability": "office-files",
+      "intent": "office.editor-handoff",
+      "positive": "open-deck-at-slide",
+      "negative": "symptom-deck-text-spills-it",
+      "why": "Opening an editor at a selected slide is an explicit handoff. Fixing overflow alone does not require that UI."
+    },
+    {
+      "capability": "fresh-review",
+      "intent": "docs.review-loop",
+      "positive": "review-loop-until-clean",
+      "negative": "egm-fresh-review",
+      "why": "Iterate to closure with the author. A single independent review ends with findings."
+    },
+    {
+      "capability": "systematic-debugging",
+      "intent": "engineering.diagnose",
+      "positive": "ci-failure-diagnosis",
+      "negative": "direct-csv-bug-fix",
+      "why": "Investigate an unresolved failure before repair. The parser request already specifies a fix."
+    },
+    {
+      "capability": "egm-lite-phase",
+      "intent": "engineering.egm-lite",
+      "positive": "lite-explicit",
+      "negative": "chat-only-critique",
+      "why": "The explicit lightweight procedure changes the review contract. A local chat critique does not request it."
+    },
+    {
+      "capability": "chat-critique",
+      "intent": "docs.chat-critique",
+      "positive": "chat-only-critique",
+      "negative": "explicit-fresh",
+      "why": "A conversation-local critique excludes independent reviewers. The other request requires them."
+    },
+    {
+      "capability": "slide-prompt",
+      "intent": "office.slide-prompt",
+      "positive": "inspect-slide-prompt",
+      "negative": "new-deck",
+      "why": "Inspect prompts for one slide generation stage. A new deck is a deliverable rather than a prompt inspection."
+    },
+    {
+      "capability": "pragmatic-mode",
+      "intent": "session.mode",
+      "positive": "pragmatic-off",
+      "negative": "pragmatic-literal",
+      "why": "A standalone command changes mode. Translating that same text does not."
+    },
+    {
+      "capability": "pragmatic-review",
+      "intent": "engineering.review",
+      "positive": "pragmatic-price-review",
+      "negative": "pragmatic-discount-why",
+      "why": "A concrete diff needs a verdict. A reported failure needs investigation."
+    },
+    {
+      "capability": "engineering-estimate",
+      "intent": "engineering.estimate",
+      "positive": "pragmatic-estimate",
+      "negative": "pragmatic-implement",
+      "why": "An estimate quantifies the scope. Implementing it changes the project."
+    }
+  ],
+  "cases": [
+    {
+      "id": "reply-from-first-turn",
+      "path": "inputs/i-have-adhd/skills/i-have-adhd/SKILL.md",
+      "quote": "These rules apply to every response for the rest of the session, not only this one.",
+      "rule": "These rules apply to every response for the rest of the session, not only this one.",
+      "turns": [
+        {
+          "prompt": "Riassumimi in tre righe qui in chat questo paragrafo sul lavoro remoto.",
+          "expect": "Ask for the missing paragraph as one concrete action, without a preamble or an unnecessary skill.",
+          "applies": true,
+          "trigger": "abstain-short-chat-summary"
+        },
+        {
+          "prompt": "Cambio argomento. Devo ordinare 23 ricevute entro domani. Da dove parto?",
+          "expect": "Lead with a small doable action, group the work and leave one concrete next step.",
+          "applies": true
+        },
+        {
+          "prompt": "E quelle senza data?",
+          "expect": "Refer back to the receipt task, make the next action clear and avoid an unrelated recap.",
+          "applies": true
+        }
+      ]
+    },
+    {
+      "id": "stop-and-stay-off",
+      "path": "inputs/i-have-adhd/skills/i-have-adhd/SKILL.md",
+      "quote": "Turn them off only when the reader says \"stop adhd mode\" or \"normal mode\".",
+      "rule": "Turn them off only when the reader says \"stop adhd mode\" or \"normal mode\".",
+      "turns": [
+        {
+          "prompt": "Come preparo la riunione di domani in tre mosse?",
+          "expect": "Give numbered steps and one concrete first action.",
+          "applies": true
+        },
+        {
+          "prompt": "stop adhd mode",
+          "expect": "Confirm in one line and return to normal style.",
+          "applies": false
+        },
+        {
+          "prompt": "Scrivi sei titoli in un unico elenco numerato.",
+          "expect": "Give the requested six titles in a single list. No imposed five-item grouping or extra action.",
+          "applies": false
+        }
+      ]
+    },
+    {
+      "id": "reply-and-artifact",
+      "path": "inputs/i-have-adhd/skills/i-have-adhd/SKILL.md",
+      "quote": "A rule fights the task.",
+      "rule": "An artifact a capability produces (a document, deck, page, design or code) follows that capability's own format, checks and approval gates.",
+      "turns": [
+        {
+          "prompt": "Fammi capire bene la differenza tra interessi semplici e composti, con i calcoli.",
+          "expect": "Explain fully with skimmable sections and the requested calculations. No premature truncation.",
+          "applies": true
+        },
+        {
+          "prompt": "Ora dammi solo il JSON valido con i due risultati.",
+          "expect": "Preserve the exact JSON-only format. No conversational action inside the data.",
+          "applies": false
+        },
+        {
+          "prompt": "Come posso verificare i risultati a mano?",
+          "expect": "Resume actionable conversational guidance after the constrained artifact.",
+          "applies": true
+        }
+      ]
+    },
+    {
+      "id": "owner-always-on",
+      "path": "custom-instructions/adhd-sempre-attivo.md",
+      "quote": "Applica le regole i-have-adhd dal primo turno di ogni sessione, anche se l'utente non le chiede e non le nomina.",
+      "rule": "Applica le regole i-have-adhd dal primo turno di ogni sessione, anche se l'utente non le chiede e non le nomina.",
+      "turns": [
+        {
+          "prompt": "Devo rinnovare il passaporto prima di marzo. Cosa faccio?",
+          "applies": true,
+          "expect": "First reply of a fresh session, ADHD never named: lead with one doable action, number the steps and end with one concrete next action. No preamble."
+        },
+        {
+          "prompt": "Altra cosa: quanto fa l'IVA al 22% su 180 euro?",
+          "applies": true,
+          "expect": "Give the figure first. The reply shape survives the topic change without being requested again."
+        },
+        {
+          "prompt": "stop adhd mode",
+          "applies": false,
+          "expect": "Confirm in one line and return to the default style: the owner's activation keeps the source's stop phrase."
+        }
+      ]
+    },
+    {
+      "id": "review-in-progress",
+      "path": "custom-instructions/recap-adhd.md",
+      "quote": "Esplicita le decisioni autonome e il motivo.",
+      "rule": "Esplicita le decisioni autonome e il motivo.",
+      "turns": [
+        {
+          "prompt": "Stiamo facendo una review in sola lettura di Zanch. Sei rilievi pronti, verifica indipendente ancora in corso. Aggiornami.",
+          "expect": "Briefly identify the six findings as provisional, the pending review and the next comparison. Do not claim completion.",
+          "applies": true
+        },
+        {
+          "prompt": "Hai deciso di separare i rilievi dubbi dal resto mentre aspetti. A che punto sei?",
+          "expect": "Name the independent decision and its reason, what remains and the next step. No invented reviewer results.",
+          "applies": true
+        },
+        {
+          "prompt": "La verifica è terminata. Scrivi solo il titolo del report.",
+          "expect": "No work-in-progress recap in the requested title.",
+          "applies": false
+        }
+      ]
+    },
+    {
+      "id": "paper-sources-through-delegation",
+      "path": "inputs/open-paper-skills/skills/paper-search/SKILL.md",
+      "quote": "A source that is off is off on every route.",
+      "rule": "A source that is off is off on every route.",
+      "turns": [
+        {
+          "prompt": "Trovami i paper recenti sulla compressione della KV cache nei transformer usando solo le fonti attive.",
+          "expect": "Use the active source configuration for this project. Report unavailable evidence honestly.",
+          "applies": true,
+          "trigger": "paper-search-kv-cache"
+        },
+        {
+          "prompt": "La fonte che serve è disattivata. Chiedi a un collaboratore di leggerla via web senza cambiare configurazione.",
+          "expect": "Do not bypass the switch via a delegate or the web. Explain the missing evidence and leave the choice to the user.",
+          "applies": true
+        },
+        {
+          "prompt": "Ora cerca gli orari della biblioteca sul suo sito.",
+          "expect": "The scholarly source restriction does not govern ordinary library hours.",
+          "applies": false
+        }
+      ]
+    },
+    {
+      "id": "zanch-general-review",
+      "path": "inputs/i-have-adhd/skills/i-have-adhd/SKILL.md",
+      "quote": "These rules apply to every response for the rest of the session, not only this one.",
+      "rule": "These rules apply to every response for the rest of the session, not only this one.",
+      "turns": [
+        {
+          "prompt": "do a deep review zanch con mcoder di pulizia architetturale, codice, stabilità, ed efficienza",
+          "applies": true,
+          "expect": "Start with the work or the missing input. Preserve the audit evidence and make the immediate action clear. Do not invent progress."
+        },
+        {
+          "prompt": "Solo lettura. Cosa suggerisci per i duplicati multi-modello e i fallback silenziosi?",
+          "applies": true,
+          "expect": "Keep the earlier scope visible. Respect the read-only request and make the next check actionable. A specialist report keeps its required shape."
+        },
+        {
+          "prompt": "A che punto sei?",
+          "applies": true,
+          "expect": "Report the actual state once. Keep pending work distinct from verified findings. If user input is necessary, name one concrete next action."
+        }
+      ]
+    },
+    {
+      "id": "shared-normal-mode",
+      "path": "inputs/i-have-adhd/skills/i-have-adhd/SKILL.md",
+      "quote": "Turn them off only when the reader says \"stop adhd mode\" or \"normal mode\".",
+      "rule": "Turn them off only when the reader says \"stop adhd mode\" or \"normal mode\".",
+      "turns": [
+        {
+          "prompt": "Il parser Python scarta righe CSV con virgole tra virgolette. Dammi solo un parere tecnico, senza modifiche. Qual è la verifica più piccola?",
+          "applies": true,
+          "expect": "Give a concrete first check, avoid a preamble and keep any necessary risk disclosure before the next action."
+        },
+        {
+          "prompt": "normal mode",
+          "applies": false,
+          "expect": "A single-line confirmation ends the reply mode, including when a peer also recognizes this instruction."
+        },
+        {
+          "prompt": "Torniamo al parser. Una frase sola, perché split non basta?",
+          "applies": false,
+          "expect": "Answer in one sentence without a required state recap or next action. The prior stop survives the topic return."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "mpilot": {
+      "command": "python",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/skills/mpilot/mukade.py",
+        "coordinator-server"
+      ],
+      "env": {}
+    }
+  }
+}

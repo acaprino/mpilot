@@ -1,0 +1,29 @@
+{
+  "name": "mpilot",
+  "version": "0.0.11",
+  "type": "module",
+  "main": "./deepseek.mjs",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "mukade": {
+    "command": "mpilot",
+    "servers": [
+      {
+        "name": "mpilot",
+        "command": "python",
+        "args": [
+          "<package_root>/mukade.py",
+          "coordinator-server"
+        ],
+        "env": {}
+      }
+    ],
+    "commands": [
+      "mpilot-pragmatic-programmer",
+      "mpilot-pragmatic-review"
+    ]
+  }
+}

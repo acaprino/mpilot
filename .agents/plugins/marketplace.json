@@ -1,0 +1,20 @@
+{
+  "name": "mpilot",
+  "interface": {
+    "displayName": "MPilot"
+  },
+  "plugins": [
+    {
+      "name": "mpilot",
+      "source": {
+        "source": "local",
+        "path": "./mpilot/adapters/codex"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

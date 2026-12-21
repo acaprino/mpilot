@@ -1,0 +1,117 @@
+{
+  "policies": [
+    "i-have-adhd/skills/i-have-adhd"
+  ],
+  "intents": [
+    {
+      "id": "progetto-idea",
+      "goal": "Esplorare opzioni e vincoli di una funzione prima di scegliere una soluzione.",
+      "exclude": "Specifiche già approvate da eseguire.",
+      "command": "progetto-idea",
+      "steps": [
+        "superpowers/skills/brainstorming"
+      ]
+    },
+    {
+      "id": "progetto-piano",
+      "goal": "Trasformare requisiti approvati in un piano di implementazione verificabile.",
+      "exclude": "Proposta ancora da definire o esecuzione immediata.",
+      "command": "progetto-piano",
+      "steps": [
+        "superpowers/skills/writing-plans"
+      ]
+    },
+    {
+      "id": "progetto-esegui",
+      "goal": "Eseguire un piano scritto e verificare il risultato prima di dichiararlo concluso.",
+      "exclude": "Richiesta di commentare il piano senza modifiche.",
+      "command": "progetto-esegui",
+      "steps": [
+        "superpowers/skills/executing-plans",
+        "superpowers/skills/verification-before-completion"
+      ]
+    },
+    {
+      "id": "progetto-diagnosi",
+      "goal": "Isolare la causa di un guasto, test intermittente o regressione osservata.",
+      "exclude": "Revisione preventiva o sviluppo di una funzione nuova.",
+      "command": "progetto-diagnosi",
+      "steps": [
+        "superpowers/skills/systematic-debugging"
+      ]
+    },
+    {
+      "id": "progetto-tdd",
+      "goal": "Costruire una modifica partendo da un test fallito e verificare la regressione.",
+      "exclude": "Analisi della sola copertura disponibile.",
+      "command": "progetto-tdd",
+      "steps": [
+        "superpowers/skills/test-driven-development",
+        "superpowers/skills/verification-before-completion"
+      ]
+    },
+    {
+      "id": "progetto-verifica",
+      "goal": "Controllare le prove di completamento di una modifica prima della consegna.",
+      "exclude": "Analisi indipendente della qualità del codice.",
+      "command": "progetto-verifica",
+      "steps": [
+        "superpowers/skills/verification-before-completion"
+      ]
+    },
+    {
+      "id": "progetto-termini",
+      "goal": "Concordare termini e confini di dominio con esempi e glossario.",
+      "exclude": "Redigere il piano tecnico completo.",
+      "command": "progetto-termini",
+      "steps": [
+        "wayfinder/skills/domain-modeling"
+      ]
+    },
+    {
+      "id": "progetto-critica",
+      "goal": "Mettere alla prova un documento di progetto in chat con una revisione leggera.",
+      "exclude": "Revisione del codice o comandi EGM espliciti.",
+      "command": "progetto-critica",
+      "steps": [
+        "egm/skills/egm-in-chat"
+      ]
+    },
+    {
+      "id": "progetto-revisione",
+      "goal": "Valutare una modifica secondo i principi del Pragmatic Programmer.",
+      "exclude": "Revisione generica del diff senza quel metodo.",
+      "command": "progetto-revisione",
+      "steps": [
+        "pragmatic-programmer/skills/pragmatic-review"
+      ]
+    },
+    {
+      "id": "ufficio-crea",
+      "goal": "Creare da dati o appunti un documento Office, foglio di calcolo o presentazione.",
+      "exclude": "Sola bozza in chat o pagina HTML interattiva.",
+      "command": "ufficio-crea",
+      "steps": [
+        "genoffice/skills/genoffice"
+      ]
+    },
+    {
+      "id": "ufficio-modifica",
+      "goal": "Leggere, convertire o aggiornare file Office e PDF esistenti.",
+      "exclude": "Scrivere codice per una libreria documentale.",
+      "command": "ufficio-modifica",
+      "steps": [
+        "genoffice/skills/genoffice"
+      ]
+    },
+    {
+      "id": "ricerca-paper",
+      "goal": "Trovare pubblicazioni scientifiche, lavori correlati o il codice di un articolo.",
+      "exclude": "Documentazione di una API o spiegazione di un articolo già fornito.",
+      "command": "ricerca-paper",
+      "steps": [
+        "open-paper-skills/skills/paper-search"
+      ]
+    }
+  ]
+}

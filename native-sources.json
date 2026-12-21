@@ -1,0 +1,101 @@
+{
+  "wayfinder": {
+    "repository": "https://github.com/mattpocock/skills.git",
+    "commit": "d1478fcb140db0b93c0c8df17bcfd311844749d0",
+    "skills": {
+      "domain-modeling": "skills/engineering/domain-modeling/SKILL.md"
+    },
+    "disable_model_invocation": [
+      "implement",
+      "to-spec",
+      "to-tickets",
+      "wayfinder"
+    ]
+  },
+  "genoffice": {
+    "repository": "https://github.com/genspark-ai/genoffice",
+    "commit": "347d901290cd7bd946ab7aadb4aeac8df9d862b1",
+    "skills": {
+      "genoffice": "skills/genoffice/SKILL.md"
+    }
+  },
+  "open-paper-skills": {
+    "repository": "https://github.com/pengqianhan/open-paper-skills",
+    "commit": "ece1b2946bc406353cbbab93e74be685b281b9aa",
+    "skills": {
+      "paper-search": "skills/paper-search/SKILL.md"
+    }
+  },
+  "tokeneconomizer": {
+    "repository": "https://github.com/microsoft/TokenEconomizer",
+    "commit": "ec8ff5ec7ed5924520ee71b705a920ee64fe2918",
+    "hooks": {
+      "plugin/hooks/hooks.json": [
+        "PostToolUse",
+        "PostToolUseFailure",
+        "SessionEnd",
+        "SessionStart",
+        "Stop",
+        "UserPromptSubmit"
+      ]
+    }
+  },
+  "i-have-adhd": {
+    "repository": "https://github.com/ayghri/i-have-adhd.git",
+    "commit": "8347fdd7968f65f25748708f3baa59626b42dce5",
+    "skills": {
+      "i-have-adhd": "skills/i-have-adhd/SKILL.md"
+    },
+    "disable_model_invocation": [
+      "i-have-adhd"
+    ]
+  },
+  "egm": {
+    "repository": "https://github.com/google/elephant-goldfish-model",
+    "commit": "95a088f4348798a1e0053d026d27d9b4b81ec613",
+    "skills": {
+      "egm-in-chat": "openai/skills/egm-in-chat/SKILL.md"
+    },
+    "disable_model_invocation": [
+      "egm-bootstrap",
+      "egm-brainstorm",
+      "egm-draft",
+      "egm-drift-report",
+      "egm-lite",
+      "egm-resolve",
+      "egm-review",
+      "egm-review-loop"
+    ]
+  },
+  "superpowers": {
+    "repository": "https://github.com/obra/superpowers",
+    "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+    "skills": {
+      "brainstorming": "skills/brainstorming/SKILL.md",
+      "executing-plans": "skills/executing-plans/SKILL.md",
+      "systematic-debugging": "skills/systematic-debugging/SKILL.md",
+      "test-driven-development": "skills/test-driven-development/SKILL.md",
+      "verification-before-completion": "skills/verification-before-completion/SKILL.md",
+      "writing-plans": "skills/writing-plans/SKILL.md"
+    },
+    "hooks": {
+      "hooks/hooks.json": [
+        "SessionStart"
+      ]
+    }
+  },
+  "pragmatic-programmer": {
+    "repository": "https://github.com/malwarebo/pragmatic-programmer.git",
+    "commit": "4ba3a50dd2e5e3b4978ebd1996ed43b53732c5ce",
+    "skills": {
+      "pragmatic-review": "skills/pragmatic-review/SKILL.md"
+    },
+    "hooks": {
+      "hooks/hooks.json": [
+        "SessionStart",
+        "SubagentStart",
+        "UserPromptSubmit"
+      ]
+    }
+  }
+}

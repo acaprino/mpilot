@@ -1,0 +1,17 @@
+{
+  "name": "mpilot",
+  "owner": {
+    "name": "Mukade contributors"
+  },
+  "metadata": {
+    "description": "MPilot, installed from this folder"
+  },
+  "plugins": [
+    {
+      "name": "mpilot",
+      "source": "./",
+      "description": "Use when handling Office files (Word, Excel, PowerPoint), PDFs or GenOffice slide prompts, debugging crashes, hangs, regressions or flaky tests, planning or executing TDD work, estimating software changes, controlling Pragmatic Programmer mode, reviewing code or pull requests, writing briefs and design docs, reviewing them independently or in chat, running EGM-Lite, tracking code or README drift, researching papers or managing TokenEconomizer. Includes clipped slides, spreadsheet errors and costly sessions. Exclude UI design and HTML explainers.",
+      "version": "0.0.11"
+    }
+  ]
+}
